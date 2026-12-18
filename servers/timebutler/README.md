@@ -1,77 +1,137 @@
-# Timebutler MCP by UsefulAPI
+# Timebutler MCP server
 
-> UsefulAPI is an independent service. It is not affiliated with or endorsed by Timebutler.
+> Read absences, time entries and balances; run the time clock and request absences in Timebutler. A hosted remote MCP server by usefulapi.io, an independent service (not affiliated with or endorsed by Timebutler).
 
-Use your [Timebutler](https://timebutler.com) account from Claude, Cursor, or any MCP client. It reads absences, time entries, time-off balances and, for managers, team requests, and it can run the time clock and request absences. Hosted, no local install: connect with your own credentials.
+- Server URL: https://timebutler.usefulapi.io/mcp
+- Transport: Streamable HTTP, OAuth sign-in
+- Status: live
+- Page: https://usefulapi.io/timebutler/
 
-**Live endpoint:** `https://timebutler.usefulapi.io/mcp` · **Homepage:** https://usefulapi.io
+## Connect Timebutler to Claude, ChatGPT and other clients
 
-## Connect
+- Claude (claude.ai, Desktop): Customize → Connectors → Add custom connector, name Timebutler by UsefulAPI, URL https://timebutler.usefulapi.io/mcp. Prefilled dialog: https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Timebutler%20by%20UsefulAPI&connectorUrl=https%3A%2F%2Ftimebutler.usefulapi.io%2Fmcp
+- Claude Code: `claude mcp add --transport http timebutler https://timebutler.usefulapi.io/mcp`, then run `/mcp` to log in. As a plugin: `claude plugin marketplace add https://usefulapi.io/claude/marketplace.json`, then `claude plugin install timebutler@usefulapi`. As a claude.ai connector (Claude Code 2.1.335 or later, signed in with a claude.ai Pro, Max or Ultra plan): `claude mcp add --web 'Timebutler by UsefulAPI' https://timebutler.usefulapi.io/mcp` opens claude.ai with the form filled in; add and connect it there.
+- Codex: `codex mcp add timebutler --url https://timebutler.usefulapi.io/mcp`, then `codex mcp login timebutler`.
+- ChatGPT (chatgpt.com): Plugins → + → Add custom MCP server, name Timebutler by UsefulAPI, URL https://timebutler.usefulapi.io/mcp, authentication OAuth.
+- Perplexity (Pro, Max, Enterprise): Plugins → Add custom → Add MCP connector → Remote, name Timebutler by UsefulAPI, URL https://timebutler.usefulapi.io/mcp, Advanced: OAuth, Streamable HTTP.
+- Gemini (gemini.google.com; personal Google Account in the US, 18 or over, English, History on): Settings → Connected Apps (https://gemini.google.com/apps) → Custom apps → paste the URL https://timebutler.usefulapi.io/mcp (or Add a custom app) → Next, then sign in.
+- Grok Build (formerly Cursor), VS Code and other MCP clients: add the URL as a remote MCP server.
 
-- **Claude** (claude.ai, Desktop): open **Customize → Connectors**, click **+ Add → Add custom connector**, and paste `https://timebutler.usefulapi.io/mcp`.
-- **Claude Code:** `claude mcp add --transport http timebutler https://timebutler.usefulapi.io/mcp`, then run `/mcp` to log in.
-- **VS Code:** [Add to VS Code](https://vscode.dev/redirect/mcp/install?name=timebutler&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Ftimebutler.usefulapi.io%2Fmcp%22%7D).
-- **Cursor and other clients:** add the URL as a remote MCP server:
+Add only the URL. Do not add an `Authorization` header or an API key to the client config. The server signs you in with OAuth: the login page asks for your **Timebutler personal access token**. If the config has such a header, remove it: some clients then send that header instead of the login token, and every call fails with 401.
 
-```json
-{
-  "mcpServers": {
-    "timebutler": {
-      "url": "https://timebutler.usefulapi.io/mcp"
-    }
-  }
-}
-```
+## Before you connect
 
-Add only the URL. Do not add an `Authorization` header or an API key to the client config: the server signs you in with OAuth, and the login page asks for your Timebutler credentials.
+Create it in Timebutler → your account settings → **personal access tokens**. We never ask for your password or a 2FA code. The token acts as your user only; it is used just to call the API for you and to derive a private account id.
 
-Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.io/timebutler/
+## Example requests
 
-<!-- connect:end (generated above, edit below) -->
-
-On first connect you provide a **Timebutler personal access token** (it starts with tb_; create it in your Timebutler account settings under personal access tokens). The server validates it and stores it per user. No keys go in config files.
-
-## Tools
-
-| Tool | Type | What it does |
-|------|------|--------------|
-| `timebutler_get_profile` | read | Get my profile |
-| `timebutler_list_employees` | read | List employees |
-| `timebutler_list_absence_types` | read | List absence types |
-| `timebutler_list_categories` | read | List time categories |
-| `timebutler_list_projects` | read | List projects |
-| `timebutler_list_my_absence_requests` | read | List my absence requests |
-| `timebutler_list_team_absence_requests` | read | List team absence requests |
-| `timebutler_get_absence_pending_count` | read | Count pending absence requests |
-| `timebutler_list_my_time_entries` | read | List my time entries |
-| `timebutler_get_time_entry_pending_count` | read | Count pending time entries |
-| `timebutler_list_time_entry_requests` | read | List time entry requests |
-| `timebutler_get_time_clock_status` | read | Get time clock status |
-| `timebutler_get_work_summary` | read | Get today's work summary |
-| `timebutler_get_time_off_summary` | read | Get time-off summary |
-| `timebutler_clock_start` | **write** | Start time clock |
-| `timebutler_clock_pause` | **write** | Pause time clock |
-| `timebutler_clock_resume` | **write** | Resume time clock |
-| `timebutler_clock_stop` | **write** | Stop time clock and save |
-| `timebutler_submit_clock_entry` | **write** | Submit a finished time entry |
-| `timebutler_create_absence_request` | **write** | Request absence |
-| `timebutler_usage_status` | meta | Usage status (free-tier meter) |
-| `timebutler_request_feature` | meta | Request a missing feature |
-| `timebutler_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `timebutler_cancel_subscription` | meta | Cancel the Pro subscription |
-
-`read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
+- Who is on holiday next week, and who still needs to approve a request?
+- How many vacation days do I have left this year?
+- Start my time clock on project Website, category Development.
+- Request two days of vacation from 2026-12-21 to 2026-12-22.
 
 ## Pricing
 
-| Plan | Price | Limit |
-|------|-------|-------|
-| **Free** | $0 | 50 tool calls / month |
-| **Pro** (per user) | **$9/mo** or **$90/yr** (2 months free) | 10,000 tool calls / month |
-| **Pro+** (per user) | **$39/mo** or **$390/yr** (2 months free) | 100,000 tool calls / month |
+- Free: $0, 50 tool calls / month
+- Pro: $15/mo · $150/yr per user, 10,000 tool calls / month
+- Pro+: $45/mo · $450/yr per user, 100,000 tool calls / month
+- Max: $95/mo · $950/yr per user, 1,000,000 tool calls / month
 
-Each paid plan covers this server only. Ask your AI to run `timebutler_upgrade` and choose Pro or Pro+, billed monthly or yearly (it returns a Stripe Checkout link). If you already have Pro, ask to change it to Pro+. The change requires your confirmation, keeps your billing interval and charges the price difference for the rest of the period immediately. Cancel any time with `timebutler_cancel_subscription`: your paid plan continues to the end of the paid period, with no refund for the current period, and asking to resume the same plan with `timebutler_upgrade` before then undoes the cancel. Or write to support@usefulapi.io.
+Each paid plan covers this Timebutler server only.
 
-## License
+## Tools (24)
 
-MIT — see [LICENSE](../LICENSE). Documentation only; the server is hosted.
+### Read only (14)
+
+- `timebutler_get_profile`: Get my profile. Get the profile of the user behind the token: id, name, email, role (USER, MANAGER or ADMIN), department, branch office, and whether business trips and time tracking are enabled.
+- `timebutler_list_employees`: List employees. List the employees the caller can see (manager or admin only), with ids, names, role, department, manager ids and active flag. Use the ids in other tools.
+- `timebutler_list_absence_types`: List absence types. List the absence types the company configured (vacation, sickness and others), with whether each needs approval, a medical certificate, or allows half days. Use the id in timebutler\_create\_absence\_request.
+- `timebutler_list_categories`: List time categories. List the time-tracking categories and the default category id. Use an id in the clock and time-entry tools.
+- `timebutler_list_projects`: List projects. List the time-tracking projects, the default project id, and whether a project is mandatory. Use an id in the clock and time-entry tools.
+- `timebutler_list_my_absence_requests`: List my absence requests. List the caller's own absence requests with dates, days or hours, half-day setting, and status (pending, approved or rejected).
+- `timebutler_list_team_absence_requests`: List team absence requests. List absence requests of the employees the caller manages (manager or admin only). Shows status and employee names.
+- `timebutler_get_absence_pending_count`: Count pending absence requests. Count the open absence requests and open cancellation requests for the caller's team (manager or admin only).
+- `timebutler_list_my_time_entries`: List my time entries. List the caller's recorded time entries, sorted by date and start time. Without year and month it returns the current month; year alone returns a whole year. Optional filters: project, category and status.
+- `timebutler_get_time_entry_pending_count`: Count pending time entries. Count the time entries of the caller's team that wait for approval (manager or admin only).
+- `timebutler_list_time_entry_requests`: List time entry requests. List the pending time entry requests of the caller's team with date, start and end time, worked minutes, project and remarks (manager or admin only).
+- `timebutler_get_time_clock_status`: Get time clock status. Get the caller's time clock state: idle, running, paused or waiting, with the start time, elapsed work seconds and break seconds.
+- `timebutler_get_work_summary`: Get today's work summary. Get today's working-time summary for the caller: commitment, worked, remaining minutes, percent done and break minutes.
+- `timebutler_get_time_off_summary`: Get time-off summary. Get the caller's vacation and sickness balance: vacation days total, remaining, approved and pending, and illness days taken.
+
+### Changes data (6)
+
+- `timebutler_clock_start`: Start time clock. Start the caller's time clock. Fails with HTTP 409 when the clock already runs. The clock can enter the waiting state first if the company sets a minimum start interval.
+- `timebutler_clock_pause`: Pause time clock. Pause the running time clock of the caller (starts a break).
+- `timebutler_clock_resume`: Resume time clock. Resume the paused time clock of the caller (ends the break).
+- `timebutler_clock_stop`: Stop time clock and save. Stop the running or paused time clock and save the resulting time entry. Optional project id, category id and remarks. A waiting clock is discarded (HTTP 204).
+- `timebutler_submit_clock_entry`: Submit a finished time entry. Create a finished time entry from a start and end time on the same calendar day. Timestamps are Unix milliseconds. If the company needs manager approval, the entry starts as pending.
+- `timebutler_create_absence_request`: Request absence. Submit an absence or vacation request for the caller. The status is pending when the absence type needs manager approval, otherwise approved.
+
+### Your UsefulAPI plan (4)
+
+- `timebutler_usage_status`: Usage status (free-tier meter). Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter.
+- `timebutler_request_feature`: Request a missing feature. Tell UsefulAPI that the user needs something the Timebutler tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter.
+- `timebutler_upgrade`: Upgrade to Pro, Pro+ or Max. Get a paid plan for Timebutler (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan "monthly" or "yearly". Pro+: 100,000 tool calls a month, for automations and heavy use — plan "plus" or "plus\_yearly". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan "max" or "max\_yearly", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan "monthly". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter.
+- `timebutler_cancel_subscription`: Cancel the paid plan. Cancel every paid Timebutler subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run timebutler\_upgrade later to undo the cancel before the period ends. Does not count against the meter.
+
+## FAQ
+
+### What can I do with Timebutler in Claude or ChatGPT?
+
+Check my vacation balance. Request vacation days. Start and stop the time clock. Add a finished time entry. Review today's work and my time entries. See the team's absence requests. See [what you can do](https://usefulapi.io/timebutler/#uses) for the details.
+
+### Is this an official Timebutler product?
+
+No. UsefulAPI is an independent service. It is not affiliated with or endorsed by Timebutler. The server calls the Timebutler API with your own Timebutler access, so it sees only the data that your account can see.
+
+### How do I connect Timebutler to Claude?
+
+In Claude (claude.ai or Desktop), open Customize → Connectors → + Add → Add custom connector. Enter the name **Timebutler by UsefulAPI** and the URL `https://timebutler.usefulapi.io/mcp`, click Continue, keep the detected options and confirm. Claude opens the login page: enter your **Timebutler personal access token**. Then turn on **Timebutler by UsefulAPI** in a chat with + → Connectors. The Claude Free plan allows one custom connector. On Team and Enterprise plans, an Owner adds the connector for the organization first. Claude Code: run `claude mcp add --transport http timebutler https://timebutler.usefulapi.io/mcp`, then `/mcp` to log in. See [the setup steps](https://usefulapi.io/timebutler/#connect).
+
+### How do I connect Timebutler to ChatGPT?
+
+In ChatGPT (chatgpt.com), open Plugins, click + and then Add custom MCP server. Enter the name **Timebutler by UsefulAPI** and the URL `https://timebutler.usefulapi.io/mcp`, choose OAuth, confirm the warning and create it. ChatGPT opens the login page: enter your **Timebutler personal access token**. Then install **Timebutler by UsefulAPI** in Plugins and choose it in a chat. No Add custom MCP server option? It depends on your account or workspace settings: see [OpenAI's guide](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
+
+### How is this different from a self-hosted Timebutler MCP server?
+
+This server runs on UsefulAPI's infrastructure. You add its URL to your AI client and log in. You do not install or run anything, and you do not put a key in a config file. Because it is a remote server, Claude on the web and on mobile and ChatGPT on the web (on plans and workspaces that allow custom MCP servers) can connect to it directly. When we add or fix tools, the server changes for every user. Some clients must refresh the connection to show new tools. A self-hosted server runs on a computer or server that you manage, so you control where your credentials are kept. You install, update and host it yourself. Web clients such as claude.ai and ChatGPT can use it only through a public HTTPS address or a tunnel.
+
+### What do I need to connect?
+
+The login page asks for your **Timebutler personal access token**. See [Before you connect](https://usefulapi.io/timebutler/#setup) for where to find it.
+
+### Do I put my Timebutler key or an Authorization header in the client config?
+
+No. Add only the URL. Do not add an `Authorization` header or an API key to the client config. The server signs you in with OAuth: the login page asks for your **Timebutler personal access token**. If the config has such a header, remove it: some clients then send that header instead of the login token, and every call fails with 401.
+
+### How do you keep my Timebutler credentials?
+
+The login stores them encrypted in the authorization grant of your connection. The server uses them to call the Timebutler API for you and to derive a private account id for usage metering. UsefulAPI does not show them on any page or in any reply. To stop all access, remove the connector and change or delete these credentials in Timebutler.
+
+### Can the AI change my Timebutler data?
+
+Yes, if you approve it. 6 of the 20 Timebutler tools can create or change data. The other 14 are marked read-only. Most MCP clients ask you to approve a tool call before it runs.
+
+### What does it cost?
+
+The Free plan gives 50 tool calls / month. Pro costs $15/mo or $150/yr, with 10,000 tool calls / month. Pro+ costs $45/mo or $450/yr, with 100,000 tool calls / month. Max costs $95/mo or $950/yr, with 1,000,000 tool calls / month. These limits count tool calls to this UsefulAPI server (`timebutler_usage_status` is free). They do not change the limits of the Timebutler API, which still apply. Each subscription covers this Timebutler server only. Cancel any time: your paid plan then runs to the end of the paid period. Run `timebutler_usage_status` to see how many calls you used.
+
+### How do I subscribe or cancel?
+
+Ask the AI to run `timebutler_upgrade` and choose Pro or Pro+ (or ask for Max), billed monthly or yearly: it returns a Stripe Checkout link. If you already have Pro, ask to change it to Pro+ or Max. After you confirm, your existing subscription changes in place, keeps its billing interval and charges the price difference for the rest of the period immediately. To cancel, run `timebutler_cancel_subscription`. Your paid plan continues to the end of the paid period.
+
+### What if a Timebutler tool that I need is missing?
+
+Tell the AI what you wanted to do. It can send the request with `timebutler_request_feature`. We store the text with the server name, the type of AI client and the tool you tried, not with your account, and read every request when we plan new tools. You can send up to 5 requests per day.
+
+### Which AI clients can I use?
+
+Any client that supports remote MCP servers (Streamable HTTP) with OAuth login: Claude (web and desktop), Claude Code, ChatGPT, Codex, Gemini, Perplexity, Grok Build (Cursor), VS Code, Windsurf and others.
+
+## Links
+
+- [Timebutler MCP server page](https://usefulapi.io/timebutler/)
+- [All servers](https://usefulapi.io/llms.txt)
+- [Terms of Service](https://usefulapi.io/terms/)
+- [Privacy Policy](https://usefulapi.io/privacy/)
+- Support: support@usefulapi.io

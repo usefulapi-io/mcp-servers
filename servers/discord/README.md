@@ -1,67 +1,127 @@
-# Discord MCP by UsefulAPI
+# Discord MCP server
 
-> UsefulAPI is an independent service. It is not affiliated with or endorsed by Discord.
+> Read servers, channels, messages and pins; post messages as a bot in Discord. A hosted remote MCP server by usefulapi.io, an independent service (not affiliated with or endorsed by Discord).
 
-Use your [Discord](https://discord.com) account from Claude, Cursor, or any MCP client. Read servers, channels, messages, pinned messages and public user profiles, and post a message as the bot. Hosted, no local install: connect with your own credentials.
+- Server URL: https://discord.usefulapi.io/mcp
+- Transport: Streamable HTTP, OAuth sign-in
+- Status: live
+- Page: https://usefulapi.io/discord/
 
-**Live endpoint:** `https://discord.usefulapi.io/mcp` · **Homepage:** https://usefulapi.io
+## Connect Discord to Claude, ChatGPT and other clients
 
-## Connect
+- Claude (claude.ai, Desktop): Customize → Connectors → Add custom connector, name Discord by UsefulAPI, URL https://discord.usefulapi.io/mcp. Prefilled dialog: https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Discord%20by%20UsefulAPI&connectorUrl=https%3A%2F%2Fdiscord.usefulapi.io%2Fmcp
+- Claude Code: `claude mcp add --transport http discord https://discord.usefulapi.io/mcp`, then run `/mcp` to log in. As a plugin: `claude plugin marketplace add https://usefulapi.io/claude/marketplace.json`, then `claude plugin install discord@usefulapi`. As a claude.ai connector (Claude Code 2.1.335 or later, signed in with a claude.ai Pro, Max or Ultra plan): `claude mcp add --web 'Discord by UsefulAPI' https://discord.usefulapi.io/mcp` opens claude.ai with the form filled in; add and connect it there.
+- Codex: `codex mcp add discord --url https://discord.usefulapi.io/mcp`, then `codex mcp login discord`.
+- ChatGPT (chatgpt.com): Plugins → + → Add custom MCP server, name Discord by UsefulAPI, URL https://discord.usefulapi.io/mcp, authentication OAuth.
+- Perplexity (Pro, Max, Enterprise): Plugins → Add custom → Add MCP connector → Remote, name Discord by UsefulAPI, URL https://discord.usefulapi.io/mcp, Advanced: OAuth, Streamable HTTP.
+- Gemini (gemini.google.com; personal Google Account in the US, 18 or over, English, History on): Settings → Connected Apps (https://gemini.google.com/apps) → Custom apps → paste the URL https://discord.usefulapi.io/mcp (or Add a custom app) → Next, then sign in.
+- Grok Build (formerly Cursor), VS Code and other MCP clients: add the URL as a remote MCP server.
 
-- **Claude** (claude.ai, Desktop): open **Customize → Connectors**, click **+ Add → Add custom connector**, and paste `https://discord.usefulapi.io/mcp`.
-- **Claude Code:** `claude mcp add --transport http discord https://discord.usefulapi.io/mcp`, then run `/mcp` to log in.
-- **VS Code:** [Add to VS Code](https://vscode.dev/redirect/mcp/install?name=discord&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fdiscord.usefulapi.io%2Fmcp%22%7D).
-- **Cursor and other clients:** add the URL as a remote MCP server:
+Add only the URL. Do not add an `Authorization` header or an API key to the client config. The server signs you in with OAuth: the login page asks for your **Discord bot token**. If the config has such a header, remove it: some clients then send that header instead of the login token, and every call fails with 401.
 
-```json
-{
-  "mcpServers": {
-    "discord": {
-      "url": "https://discord.usefulapi.io/mcp"
-    }
-  }
-}
-```
+## Before you connect
 
-Add only the URL. Do not add an `Authorization` header or an API key to the client config: the server signs you in with OAuth, and the login page asks for your Discord credentials.
+Create the bot in the Discord Developer Portal → **your application → Bot**, copy its token, invite the bot to your servers, and turn on the **Message Content** intent to read message text. Use a bot token, not a user token. The token is used only to call the API on your behalf.
 
-Step-by-step setup, where to find your credentials, and FAQ: https://usefulapi.io/discord/
+## Example requests
 
-<!-- connect:end (generated above, edit below) -->
-
-On first connect you provide a Discord **bot token** (Developer Portal, your application, Bot). The server validates it and stores it per user. No keys go in config files.
-
-## Tools
-
-| Tool | Type | What it does |
-|------|------|--------------|
-| `discord_get_bot_user` | read | Get the bot user |
-| `discord_list_guilds` | read | List servers |
-| `discord_get_guild` | read | Get a server |
-| `discord_list_guild_channels` | read | List server channels |
-| `discord_get_channel` | read | Get a channel |
-| `discord_list_messages` | read | List messages |
-| `discord_get_message` | read | Get a message |
-| `discord_list_pinned_messages` | read | List pinned messages |
-| `discord_get_user` | read | Get a user |
-| `discord_send_message` | **write** | Send a message |
-| `discord_usage_status` | meta | Usage status (free-tier meter) |
-| `discord_request_feature` | meta | Request a missing feature |
-| `discord_upgrade` | meta | Upgrade to Pro or Pro+ |
-| `discord_cancel_subscription` | meta | Cancel the Pro subscription |
-
-`read` tools are read-only; `write` tools mutate data (clients should confirm them); `meta` tools report usage, manage your subscription or send a feature request.
+- Which channels does our Discord server have, and which ones are for support?
+- Show the last 50 messages in #announcements.
+- Reply in #general that the release is delayed until Friday.
+- List the pinned messages in #faq.
 
 ## Pricing
 
-| Plan | Price | Limit |
-|------|-------|-------|
-| **Free** | $0 | 50 tool calls / month |
-| **Pro** (per user) | **$9/mo** or **$90/yr** (2 months free) | 10,000 tool calls / month |
-| **Pro+** (per user) | **$39/mo** or **$390/yr** (2 months free) | 100,000 tool calls / month |
+- Free: $0, 50 tool calls / month
+- Pro: $15/mo · $150/yr per user, 10,000 tool calls / month
+- Pro+: $45/mo · $450/yr per user, 100,000 tool calls / month
+- Max: $95/mo · $950/yr per user, 1,000,000 tool calls / month
 
-Each paid plan covers this server only. Ask your AI to run `discord_upgrade` and choose Pro or Pro+, billed monthly or yearly (it returns a Stripe Checkout link). If you already have Pro, ask to change it to Pro+. The change requires your confirmation, keeps your billing interval and charges the price difference for the rest of the period immediately. Cancel any time with `discord_cancel_subscription`: your paid plan continues to the end of the paid period, with no refund for the current period, and asking to resume the same plan with `discord_upgrade` before then undoes the cancel. Or write to support@usefulapi.io.
+Each paid plan covers this Discord server only.
 
-## License
+## Tools (14)
 
-MIT — see [LICENSE](../LICENSE). Documentation only; the server is hosted.
+### Read only (9)
+
+- `discord_get_bot_user`: Get the bot user. Return the bot user this server connects as (id, username). Call it first to confirm the token works.
+- `discord_list_guilds`: List servers. List the Discord servers (guilds) the bot is a member of. Use the ids with the other discord\_ tools.
+- `discord_get_guild`: Get a server. Get one server by id: name, owner, features, and optionally approximate member counts.
+- `discord_list_guild_channels`: List server channels. List the channels of one server (text, voice, categories, forums). Threads are not included.
+- `discord_get_channel`: Get a channel. Get one channel or thread by id: type, name, parent, topic.
+- `discord_list_messages`: List messages. List recent messages in a channel, newest first. Use before, after, or around to page; pass only one of them. Message text is empty unless the bot has the MESSAGE\_CONTENT intent.
+- `discord_get_message`: Get a message. Get one message by id in a channel, with its author, text, embeds, and reactions.
+- `discord_list_pinned_messages`: List pinned messages. List the pinned messages of a channel, with the time each was pinned.
+- `discord_get_user`: Get a user. Get a public user object by id (username, global name, avatar, bot flag). No email or private data.
+
+### Changes data (1)
+
+- `discord_send_message`: Send a message. Post a text message to a channel as the bot. Visible to everyone in the channel. Mentions do not ping @everyone or roles. Optionally reply to a message.
+
+### Your UsefulAPI plan (4)
+
+- `discord_usage_status`: Usage status (free-tier meter). Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter.
+- `discord_request_feature`: Request a missing feature. Tell UsefulAPI that the user needs something the Discord tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter.
+- `discord_upgrade`: Upgrade to Pro, Pro+ or Max. Get a paid plan for Discord (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan "monthly" or "yearly". Pro+: 100,000 tool calls a month, for automations and heavy use — plan "plus" or "plus\_yearly". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan "max" or "max\_yearly", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan "monthly". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter.
+- `discord_cancel_subscription`: Cancel the paid plan. Cancel every paid Discord subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run discord\_upgrade later to undo the cancel before the period ends. Does not count against the meter.
+
+## FAQ
+
+### What can I do with Discord in Claude or ChatGPT?
+
+Read recent messages in a channel. Map servers and channels. Read pinned messages. Look up a public user profile. Post a message as the bot. See [what you can do](https://usefulapi.io/discord/#uses) for the details.
+
+### Is this an official Discord product?
+
+No. UsefulAPI is an independent service. It is not affiliated with or endorsed by Discord. The server calls the Discord API with your own Discord access, so it sees only the data that your account can see.
+
+### How do I connect Discord to Claude?
+
+In Claude (claude.ai or Desktop), open Customize → Connectors → + Add → Add custom connector. Enter the name **Discord by UsefulAPI** and the URL `https://discord.usefulapi.io/mcp`, click Continue, keep the detected options and confirm. Claude opens the login page: enter your **Discord bot token**. Then turn on **Discord by UsefulAPI** in a chat with + → Connectors. The Claude Free plan allows one custom connector. On Team and Enterprise plans, an Owner adds the connector for the organization first. Claude Code: run `claude mcp add --transport http discord https://discord.usefulapi.io/mcp`, then `/mcp` to log in. See [the setup steps](https://usefulapi.io/discord/#connect).
+
+### How do I connect Discord to ChatGPT?
+
+In ChatGPT (chatgpt.com), open Plugins, click + and then Add custom MCP server. Enter the name **Discord by UsefulAPI** and the URL `https://discord.usefulapi.io/mcp`, choose OAuth, confirm the warning and create it. ChatGPT opens the login page: enter your **Discord bot token**. Then install **Discord by UsefulAPI** in Plugins and choose it in a chat. No Add custom MCP server option? It depends on your account or workspace settings: see [OpenAI's guide](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
+
+### How is this different from a self-hosted Discord MCP server?
+
+This server runs on UsefulAPI's infrastructure. You add its URL to your AI client and log in. You do not install or run anything, and you do not put a key in a config file. Because it is a remote server, Claude on the web and on mobile and ChatGPT on the web (on plans and workspaces that allow custom MCP servers) can connect to it directly. When we add or fix tools, the server changes for every user. Some clients must refresh the connection to show new tools. A self-hosted server runs on a computer or server that you manage, so you control where your credentials are kept. You install, update and host it yourself. Web clients such as claude.ai and ChatGPT can use it only through a public HTTPS address or a tunnel.
+
+### What do I need to connect?
+
+The login page asks for your **Discord bot token**. See [Before you connect](https://usefulapi.io/discord/#setup) for where to find it.
+
+### Do I put my Discord key or an Authorization header in the client config?
+
+No. Add only the URL. Do not add an `Authorization` header or an API key to the client config. The server signs you in with OAuth: the login page asks for your **Discord bot token**. If the config has such a header, remove it: some clients then send that header instead of the login token, and every call fails with 401.
+
+### How do you keep my Discord credentials?
+
+The login stores them encrypted in the authorization grant of your connection. The server uses them to call the Discord API for you and to derive a private account id for usage metering. UsefulAPI does not show them on any page or in any reply. To stop all access, remove the connector and change or delete these credentials in Discord.
+
+### Can the AI change my Discord data?
+
+Yes, if you approve it. 1 of the 10 Discord tools can create or change data. The other 9 are marked read-only. Most MCP clients ask you to approve a tool call before it runs.
+
+### What does it cost?
+
+The Free plan gives 50 tool calls / month. Pro costs $15/mo or $150/yr, with 10,000 tool calls / month. Pro+ costs $45/mo or $450/yr, with 100,000 tool calls / month. Max costs $95/mo or $950/yr, with 1,000,000 tool calls / month. These limits count tool calls to this UsefulAPI server (`discord_usage_status` is free). They do not change the limits of the Discord API, which still apply. Each subscription covers this Discord server only. Cancel any time: your paid plan then runs to the end of the paid period. Run `discord_usage_status` to see how many calls you used.
+
+### How do I subscribe or cancel?
+
+Ask the AI to run `discord_upgrade` and choose Pro or Pro+ (or ask for Max), billed monthly or yearly: it returns a Stripe Checkout link. If you already have Pro, ask to change it to Pro+ or Max. After you confirm, your existing subscription changes in place, keeps its billing interval and charges the price difference for the rest of the period immediately. To cancel, run `discord_cancel_subscription`. Your paid plan continues to the end of the paid period.
+
+### What if a Discord tool that I need is missing?
+
+Tell the AI what you wanted to do. It can send the request with `discord_request_feature`. We store the text with the server name, the type of AI client and the tool you tried, not with your account, and read every request when we plan new tools. You can send up to 5 requests per day.
+
+### Which AI clients can I use?
+
+Any client that supports remote MCP servers (Streamable HTTP) with OAuth login: Claude (web and desktop), Claude Code, ChatGPT, Codex, Gemini, Perplexity, Grok Build (Cursor), VS Code, Windsurf and others.
+
+## Links
+
+- [Discord MCP server page](https://usefulapi.io/discord/)
+- [All servers](https://usefulapi.io/llms.txt)
+- [Terms of Service](https://usefulapi.io/terms/)
+- [Privacy Policy](https://usefulapi.io/privacy/)
+- Support: support@usefulapi.io

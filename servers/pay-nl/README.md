@@ -1,0 +1,117 @@
+# Pay.nl MCP server
+
+> Browse and find transactions; read transaction statistics in Pay.nl. A hosted remote MCP server by usefulapi.io, an independent service (not affiliated with or endorsed by Pay.nl).
+
+- Server URL: https://pay-nl.usefulapi.io/mcp
+- Transport: Streamable HTTP, OAuth sign-in
+- Status: live
+- Page: https://usefulapi.io/pay-nl/
+
+## Connect Pay.nl to Claude, ChatGPT and other clients
+
+- Claude (claude.ai, Desktop): Customize → Connectors → Add custom connector, name Pay.nl by UsefulAPI, URL https://pay-nl.usefulapi.io/mcp. Prefilled dialog: https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Pay.nl%20by%20UsefulAPI&connectorUrl=https%3A%2F%2Fpay-nl.usefulapi.io%2Fmcp
+- Claude Code: `claude mcp add --transport http pay-nl https://pay-nl.usefulapi.io/mcp`, then run `/mcp` to log in. As a plugin: `claude plugin marketplace add https://usefulapi.io/claude/marketplace.json`, then `claude plugin install pay-nl@usefulapi`. As a claude.ai connector (Claude Code 2.1.335 or later, signed in with a claude.ai Pro, Max or Ultra plan): `claude mcp add --web 'Pay.nl by UsefulAPI' https://pay-nl.usefulapi.io/mcp` opens claude.ai with the form filled in; add and connect it there.
+- Codex: `codex mcp add pay-nl --url https://pay-nl.usefulapi.io/mcp`, then `codex mcp login pay-nl`.
+- ChatGPT (chatgpt.com): Plugins → + → Add custom MCP server, name Pay.nl by UsefulAPI, URL https://pay-nl.usefulapi.io/mcp, authentication OAuth.
+- Perplexity (Pro, Max, Enterprise): Plugins → Add custom → Add MCP connector → Remote, name Pay.nl by UsefulAPI, URL https://pay-nl.usefulapi.io/mcp, Advanced: OAuth, Streamable HTTP.
+- Gemini (gemini.google.com; personal Google Account in the US, 18 or over, English, History on): Settings → Connected Apps (https://gemini.google.com/apps) → Custom apps → paste the URL https://pay-nl.usefulapi.io/mcp (or Add a custom app) → Next, then sign in.
+- Grok Build (formerly Cursor), VS Code and other MCP clients: add the URL as a remote MCP server.
+
+Add only the URL. Do not add an `Authorization` header or an API key to the client config. The server signs you in with OAuth: the login page asks for your **Pay. API token code** and **Pay. API token**. If the config has such a header, remove it: some clients then send that header instead of the login token, and every call fails with 401.
+
+## Before you connect
+
+Use your API token code (AT-…) as the username and the matching API token as the password. Transaction detail access requires an AT token. Credentials are used only to make API calls for your account.
+
+## Example requests
+
+- Show me the latest Pay. transactions.
+- Find the transaction with reference 12345.
+- Show monthly transaction statistics grouped by payment method.
+
+## Pricing
+
+- Free: $0, 50 tool calls / month
+- Pro: $15/mo · $150/yr per user, 10,000 tool calls / month
+- Pro+: $45/mo · $450/yr per user, 100,000 tool calls / month
+- Max: $95/mo · $950/yr per user, 1,000,000 tool calls / month
+
+Each paid plan covers this Pay.nl server only.
+
+## Tools (8)
+
+### Read only (4)
+
+- `paynl_list_transactions`: List transactions. List transactions for the authenticated Pay. merchant account. Supports paging and an optional date range. Each page contains at most 100 records; Pay. documents a maximum of 100 pages.
+- `paynl_get_transaction`: Get transaction details. Get details for one Pay. transaction by its EX transaction code or order ID.
+- `paynl_find_transaction`: Find transactions. Search Pay. transactions by a keyword, transaction ID, reference, or partial transaction detail.
+- `paynl_get_transaction_statistics`: Get transaction statistics. Retrieve Pay.'s own transaction statistics for a date range, grouped by one or two dimensions. This returns the vendor's report directly (no local aggregation). Dates must be YYYY-MM-DD. GET https://gms.pay.nl/v2/statistics/management.
+
+### Your UsefulAPI plan (4)
+
+- `paynl_usage_status`: Usage status (free-tier meter). Report the caller's current usage: the plan, calls used this month, the limit of the plan (the free monthly cap or the Pro fair use limit), remaining, and whether the limit is reached. Read-only; does not count against the meter.
+- `paynl_request_feature`: Request a missing feature. Tell UsefulAPI that the user needs something the Pay.nl tools cannot do yet (a missing tool, field or filter). Call it only when the user asks for something none of the tools can do, and tell the user that you send the request. Do not call it for errors or for normal requests. Do not include personal data, credentials or customer records. Stored with the product name and the client type (for example Claude or Cursor), without the user's account. At most 5 requests per day. Does not count against the meter.
+- `paynl_upgrade`: Upgrade to Pro, Pro+ or Max. Get a paid plan for Pay.nl (the free tier caps monthly usage). Pro: 10,000 tool calls a month, for normal use — plan "monthly" or "yearly". Pro+: 100,000 tool calls a month, for automations and heavy use — plan "plus" or "plus\_yearly". Max: 1,000,000 tool calls a month, for unattended actions (Autonomous access) and very heavy use — plan "max" or "max\_yearly", only when the user asks for Max or for Unattended actions. Each reply shows the price; the price list is at https://usefulapi.io/pricing/ Without a plan, a free account gets both Pro and Pro+, each with a payment link, for the user to choose, a Pro subscriber gets the Pro+ and Max links (each changes the subscription in place) and a Pro+ subscriber the Max link; with a plan, one link. Exception: a free account at the free limit (and below Pro's) with no earlier subscription or trial for this server also gets a free 7-day Pro trial link, without a plan or next to the Pro link with plan "monthly". An existing subscription changes to a higher plan in place: the reply gives a link to Stripe's page, which shows the exact charge (the price difference for the rest of the period; in a free Pro trial the full price of the new plan, as the trial ends) and changes the plan only when the user confirms there. This tool never charges. Cancel any time: the plan then runs to the end of the paid period, so it also suits a one-time job. A link opens Stripe Checkout in the browser; after payment the account upgrades automatically. Does not count against the meter.
+- `paynl_cancel_subscription`: Cancel the paid plan. Cancel every paid Pay.nl subscription of the caller (Pro, Pro+ or Max) at the end of the paid period (no refund for the current period; the plan continues until then, then the free tier applies). Requires confirm: true. Run paynl\_upgrade later to undo the cancel before the period ends. Does not count against the meter.
+
+## FAQ
+
+### What can I do with Pay.nl in Claude or ChatGPT?
+
+Browse the latest transactions. Find one transaction by code, reference or order ID. Review payment statistics for a date range. See [what you can do](https://usefulapi.io/pay-nl/#uses) for the details.
+
+### Is this an official Pay.nl product?
+
+No. UsefulAPI is an independent service. It is not affiliated with or endorsed by Pay.nl. The server calls the Pay.nl API with your own Pay.nl access, so it sees only the data that your account can see.
+
+### How do I connect Pay.nl to Claude?
+
+In Claude (claude.ai or Desktop), open Customize → Connectors → + Add → Add custom connector. Enter the name **Pay.nl by UsefulAPI** and the URL `https://pay-nl.usefulapi.io/mcp`, click Continue, keep the detected options and confirm. Claude opens the login page: enter your **Pay. API token code** and **Pay. API token**. Then turn on **Pay.nl by UsefulAPI** in a chat with + → Connectors. The Claude Free plan allows one custom connector. On Team and Enterprise plans, an Owner adds the connector for the organization first. Claude Code: run `claude mcp add --transport http pay-nl https://pay-nl.usefulapi.io/mcp`, then `/mcp` to log in. See [the setup steps](https://usefulapi.io/pay-nl/#connect).
+
+### How do I connect Pay.nl to ChatGPT?
+
+In ChatGPT (chatgpt.com), open Plugins, click + and then Add custom MCP server. Enter the name **Pay.nl by UsefulAPI** and the URL `https://pay-nl.usefulapi.io/mcp`, choose OAuth, confirm the warning and create it. ChatGPT opens the login page: enter your **Pay. API token code** and **Pay. API token**. Then install **Pay.nl by UsefulAPI** in Plugins and choose it in a chat. No Add custom MCP server option? It depends on your account or workspace settings: see [OpenAI's guide](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
+
+### How is this different from a self-hosted Pay.nl MCP server?
+
+This server runs on UsefulAPI's infrastructure. You add its URL to your AI client and log in. You do not install or run anything, and you do not put a key in a config file. Because it is a remote server, Claude on the web and on mobile and ChatGPT on the web (on plans and workspaces that allow custom MCP servers) can connect to it directly. When we add or fix tools, the server changes for every user. Some clients must refresh the connection to show new tools. A self-hosted server runs on a computer or server that you manage, so you control where your credentials are kept. You install, update and host it yourself. Web clients such as claude.ai and ChatGPT can use it only through a public HTTPS address or a tunnel.
+
+### What do I need to connect?
+
+The login page asks for your **Pay. API token code** and **Pay. API token**. See [Before you connect](https://usefulapi.io/pay-nl/#setup) for where to find them.
+
+### Do I put my Pay.nl key or an Authorization header in the client config?
+
+No. Add only the URL. Do not add an `Authorization` header or an API key to the client config. The server signs you in with OAuth: the login page asks for your **Pay. API token code** and **Pay. API token**. If the config has such a header, remove it: some clients then send that header instead of the login token, and every call fails with 401.
+
+### How do you keep my Pay.nl credentials?
+
+The login stores them encrypted in the authorization grant of your connection. The server uses them to call the Pay.nl API for you and to derive a private account id for usage metering. UsefulAPI does not show them on any page or in any reply. To stop all access, remove the connector and change or delete these credentials in Pay.nl.
+
+### Can the AI change my Pay.nl data?
+
+All 4 Pay.nl tools are marked read-only.
+
+### What does it cost?
+
+The Free plan gives 50 tool calls / month. Pro costs $15/mo or $150/yr, with 10,000 tool calls / month. Pro+ costs $45/mo or $450/yr, with 100,000 tool calls / month. Max costs $95/mo or $950/yr, with 1,000,000 tool calls / month. These limits count tool calls to this UsefulAPI server (`paynl_usage_status` is free). They do not change the limits of the Pay.nl API, which still apply. Each subscription covers this Pay.nl server only. Cancel any time: your paid plan then runs to the end of the paid period. Run `paynl_usage_status` to see how many calls you used.
+
+### How do I subscribe or cancel?
+
+Ask the AI to run `paynl_upgrade` and choose Pro or Pro+ (or ask for Max), billed monthly or yearly: it returns a Stripe Checkout link. If you already have Pro, ask to change it to Pro+ or Max. After you confirm, your existing subscription changes in place, keeps its billing interval and charges the price difference for the rest of the period immediately. To cancel, run `paynl_cancel_subscription`. Your paid plan continues to the end of the paid period.
+
+### What if a Pay.nl tool that I need is missing?
+
+Tell the AI what you wanted to do. It can send the request with `paynl_request_feature`. We store the text with the server name, the type of AI client and the tool you tried, not with your account, and read every request when we plan new tools. You can send up to 5 requests per day.
+
+### Which AI clients can I use?
+
+Any client that supports remote MCP servers (Streamable HTTP) with OAuth login: Claude (web and desktop), Claude Code, ChatGPT, Codex, Gemini, Perplexity, Grok Build (Cursor), VS Code, Windsurf and others.
+
+## Links
+
+- [Pay.nl MCP server page](https://usefulapi.io/pay-nl/)
+- [All servers](https://usefulapi.io/llms.txt)
+- [Terms of Service](https://usefulapi.io/terms/)
+- [Privacy Policy](https://usefulapi.io/privacy/)
+- Support: support@usefulapi.io

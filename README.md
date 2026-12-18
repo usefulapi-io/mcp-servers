@@ -1,107 +1,2084 @@
 # UsefulAPI hosted MCP servers
 
-Hosted remote MCP servers by [UsefulAPI](https://usefulapi.io) for Claude, ChatGPT, Cursor and other MCP clients. Each server uses OAuth sign-in with your own account or API key for the service. Nothing to install.
+Hosted remote MCP servers by [UsefulAPI](https://usefulapi.io) for 2,069 business apps. Connect them to Claude, ChatGPT, Codex, Gemini, Perplexity, Grok Build (Cursor), VS Code and other MCP clients. Each server uses OAuth sign-in with your own account or API key for the service. Nothing to install: add the server URL `https://<slug>.usefulapi.io/mcp` to your client.
 
-Free plan: 50 tool calls / month per server. Plans: https://usefulapi.io/pricing/. Full catalog: https://usefulapi.io/servers/.
+- Free plan: 50 tool calls / month per server, no card.
+- Pro: $15/mo or $150/yr per server (10,000 tool calls / month). Pro+: $45/mo or $450/yr (100,000). Max: $95/mo or $950/yr (1,000,000). Current prices: https://usefulapi.io/pricing/
+- Full catalog: https://usefulapi.io/servers/ · Machine-readable list: https://usefulapi.io/llms.txt
+- Official MCP Registry namespace: `io.usefulapi`
 
 UsefulAPI is an independent service. It is not affiliated with or endorsed by the vendors named here.
 
-This repository holds the public documentation for the servers listed below. The server code is not public.
+This repository holds the public documentation for each server: its URL, setup for each AI client, what you need before you connect, example requests, pricing, the full tool list and an FAQ. The server code is not public. Support: support@usefulapi.io
 
-| Server | What it does | Remote MCP URL |
-| --- | --- | --- |
-| [17TRACK](servers/17track/) | Track parcels across 3000+ carriers with 17TRACK: register numbers, read tracking events and quota. | `https://17track.usefulapi.io/mcp` |
-| [ABRA Flexi](servers/abra-flexi/) | MCP server for ABRA Flexi — accounting, contacts, stock and draft-checked invoice creation. | `https://abra-flexi.usefulapi.io/mcp` |
-| [Acuity Scheduling](servers/acuity-scheduling/) | Read appointments, types, calendars and availability; create, cancel or reschedule bookings. | `https://acuity-scheduling.usefulapi.io/mcp` |
-| [AdminPulse](servers/adminpulse/) | Read relations, invoices, tasks and documents; create tasks and log interactions in AdminPulse. | `https://adminpulse.usefulapi.io/mcp` |
-| [AgencyBloc](servers/agencybloc/) | Read and update AgencyBloc individuals, groups, policies and agents; log activities and notes. | `https://agencybloc.usefulapi.io/mcp` |
-| [bexio](servers/bexio/) | Read bexio contacts, invoices, quotes, bills, projects and journal; log time, draft invoices. | `https://bexio.usefulapi.io/mcp` |
-| [Billdu](servers/billdu/) | Read clients, products and documents; create clients and send documents by e-mail in Billdu. | `https://billdu.usefulapi.io/mcp` |
-| [Booqable](servers/booqable/) | Browse rental orders, customers, products and availability, and create bookings in Booqable. | `https://booqable.usefulapi.io/mcp` |
-| [Breeze ChMS](servers/breeze-chms/) | Manage Breeze ChMS people, tags, events, check-ins, volunteers and contributions. | `https://breeze-chms.usefulapi.io/mcp` |
-| [BrightHR](servers/brighthr/) | Read employees, clock-ins and absences; set employee external references in BrightHR. | `https://brighthr.usefulapi.io/mcp` |
-| [Buildium](servers/buildium/) | Read Buildium properties, units, leases, tenants, balances and bills; manage work orders. | `https://buildium.usefulapi.io/mcp` |
-| [Bukku](servers/bukku/) | Read Bukku contacts, accounts, invoices, bills and journals; create contacts and sales invoices. | `https://bukku.usefulapi.io/mcp` |
-| [Cegid Business](servers/cegid-business/) | Read sales and purchase documents in Cegid Business. | `https://cegid-business.usefulapi.io/mcp` |
-| [CentralStationCRM](servers/centralstationcrm/) | Read CentralStationCRM people, companies, deals, tasks; create and update people, companies, deals. | `https://centralstationcrm.usefulapi.io/mcp` |
-| [Chatwoot](servers/chatwoot/) | Read conversations and contacts; add replies or notes, set status and assign in Chatwoot. | `https://chatwoot.usefulapi.io/mcp` |
-| [ChurchSuite](servers/churchsuite/) | Read ChurchSuite contacts, children, small groups, rotas, events and attendance; add contact notes. | `https://churchsuite.usefulapi.io/mcp` |
-| [Cin7 Core](servers/cin7-core/) | Read Cin7 Core products, stock by location, sales, purchases, customers, suppliers and transfers. | `https://cin7-core.usefulapi.io/mcp` |
-| [Clio](servers/clio/) | Read Clio matters, contacts, time, tasks, calendar and bills; add matters, time entries, notes. | `https://clio.usefulapi.io/mcp` |
-| [Discord](servers/discord/) | Read servers, channels, messages and pins; post messages as a bot in Discord. | `https://discord.usefulapi.io/mcp` |
-| [Docketwise](servers/docketwise/) | Read contacts, matters, invoices and documents; create contacts, matters and notes in Docketwise. | `https://docketwise.usefulapi.io/mcp` |
-| [easybill](servers/easybill/) | Read customers, documents and time entries, and create customers and tasks in easybill. | `https://easybill.usefulapi.io/mcp` |
-| [eDesk](servers/edesk/) | Work with eDesk support tickets, replies, internal notes, contacts and sales orders. | `https://edesk.usefulapi.io/mcp` |
-| [Enchant](servers/enchant/) | Work with Enchant help desk tickets: list, read, reply, add notes and labels, manage customers. | `https://enchant.usefulapi.io/mcp` |
-| [ExakTime / Arcoro](servers/exaktime/) | MCP server for Arcoro and ExakTime — workforce data, jobs, cost codes and locations. | `https://exaktime.usefulapi.io/mcp` |
-| [Facturama](servers/facturama/) | Read CFDI invoices, clients, products and SAT codes; create clients and products in Facturama. | `https://facturama.usefulapi.io/mcp` |
-| [Facturapi](servers/facturapi/) | Read customers, invoices and receipts; create customers, products and draft invoices in Facturapi. | `https://facturapi.usefulapi.io/mcp` |
-| [Fatture in Cloud](servers/fatture-in-cloud/) | Read invoices, clients, suppliers and cashbook; create invoices and clients in Fatture in Cloud. | `https://fatture-in-cloud.usefulapi.io/mcp` |
-| [Fiken](servers/fiken/) | Read invoices, bills, contacts, ledger and bank balances; create drafts and contacts in Fiken. | `https://fiken.usefulapi.io/mcp` |
-| [Finale Inventory](servers/finale-inventory/) | Read Finale Inventory products, stock, orders and shipments; create draft purchase orders. | `https://finale-inventory.usefulapi.io/mcp` |
-| [Follow Up Boss](servers/follow-up-boss/) | Search Follow Up Boss leads, review calls and deals, and add notes, tasks and deal updates. | `https://follow-up-boss.usefulapi.io/mcp` |
-| [FreeAgent](servers/freeagent/) | Read FreeAgent contacts, invoices, bills, banking and reports; add contacts, draft invoices, time. | `https://freeagent.usefulapi.io/mcp` |
-| [Freshdesk](servers/freshdesk/) | Read tickets, contacts, companies, agents and groups; create, update and reply to tickets. | `https://freshdesk.usefulapi.io/mcp` |
-| [Freshsales](servers/freshsales/) | Manage Freshsales contacts, accounts, deals, tasks and appointments; add notes. | `https://freshsales.usefulapi.io/mcp` |
-| [Gavel](servers/gavel/) | List workflows and variables; create sessions and list session documents in Gavel. | `https://gavel.usefulapi.io/mcp` |
-| [Gelato](servers/gelato/) | Browse the Gelato catalog, prices, orders and shipping; quote, create draft orders and products. | `https://gelato.usefulapi.io/mcp` |
-| [Hiboutik](servers/hiboutik/) | Read Hiboutik products, stock, customers, sales and turnover; edit customers and sale comments. | `https://hiboutik.usefulapi.io/mcp` |
-| [Homebase](servers/homebase/) | Read Homebase locations, employees, shifts, timecards, labor costs and time clock status. | `https://homebase.usefulapi.io/mcp` |
-| [Hostaway](servers/hostaway/) | Manage Hostaway listings, reservations, calendar, guest messages, reviews and tasks. | `https://hostaway.usefulapi.io/mcp` |
-| [Housecall Pro](servers/housecall-pro/) | Manage Housecall Pro customers, jobs, estimates and leads; schedule and dispatch jobs. | `https://housecall-pro.usefulapi.io/mcp` |
-| [inv.bg](servers/inv-bg/) | Read inv.bg invoices, clients, items, payments and banking; create clients, items, invoices. | `https://inv-bg.usefulapi.io/mcp` |
-| [Jackrabbit Class](servers/jackrabbit-class/) | Read Jackrabbit Class beta data, create students and add class waitlist entries. | `https://jackrabbit-class.usefulapi.io/mcp` |
-| [JobNimbus](servers/jobnimbus/) | Manage JobNimbus contacts, jobs, tasks, estimates and invoices from chat. | `https://jobnimbus.usefulapi.io/mcp` |
-| [keyCRM](servers/keycrm/) | Read orders, buyers, products and pipeline cards; add or remove order tags in keyCRM. | `https://keycrm.usefulapi.io/mcp` |
-| [Employment Hero Payroll](servers/keypay/) | Read Employment Hero Payroll pay runs, payslips, timesheets and leave; approve or decline leave. | `https://keypay.usefulapi.io/mcp` |
-| [Kommo](servers/kommo/) | List leads, contacts, companies and tasks; create and update leads in Kommo. | `https://kommo.usefulapi.io/mcp` |
-| [Lalamove](servers/lalamove/) | Read Lalamove cities, vehicles, quotations and orders; quote, place, tip and cancel deliveries. | `https://lalamove.usefulapi.io/mcp` |
-| [Lemon Squeezy](servers/lemonsqueezy/) | MCP server for Lemon Squeezy — stores, products, orders, subscriptions, license keys. | `https://lemonsqueezy.usefulapi.io/mcp` |
-| [Less Annoying CRM](servers/less-annoying-crm/) | Read and write Less Annoying CRM contacts, notes, tasks, events, pipelines and groups. | `https://less-annoying-crm.usefulapi.io/mcp` |
-| [Lightspeed Retail (R-Series)](servers/lightspeed-r-series/) | Read Lightspeed R-Series items, stock, sales, customers and POs; create customers and set stock. | `https://lightspeed-r-series.usefulapi.io/mcp` |
-| [Loox](servers/loox/) | Read Loox product and store reviews, reviewer details and rating summaries. Read-only. | `https://loox.usefulapi.io/mcp` |
-| [Metricool](servers/metricool/) | Read scheduled posts, best times and metrics; create or delete posts in Metricool. | `https://metricool.usefulapi.io/mcp` |
-| [noCRM.io](servers/nocrm-io/) | Read noCRM.io leads, pipeline steps, comments and client folders; create, update and assign leads. | `https://nocrm-io.usefulapi.io/mcp` |
-| [Oblio](servers/oblio/) | Read Oblio clients, products and documents; create proformas, issue, collect and cancel invoices. | `https://oblio.usefulapi.io/mcp` |
-| [Papershift](servers/papershift/) | Read Papershift absences, vacation, time tracking and shifts; request and review absences. | `https://papershift.usefulapi.io/mcp` |
-| [Plausible](servers/plausible-analytics/) | Query site stats, realtime visitors, breakdowns and goals from Plausible Analytics. | `https://plausible-analytics.usefulapi.io/mcp` |
-| [PlentyONE](servers/plentymarkets/) | Review PlentyONE orders, items, stock and contacts; add comments and update order status. | `https://plentymarkets.usefulapi.io/mcp` |
-| [Propertyware](servers/propertyware/) | Read Propertyware properties, leases and work orders; add maintenance tasks and comments. | `https://propertyware.usefulapi.io/mcp` |
-| [Rackbeat](servers/rackbeat/) | Read Rackbeat products, location stock, sales orders and customer summaries. | `https://rackbeat.usefulapi.io/mcp` |
-| [rapidmail](servers/rapidmail/) | Read rapidmail lists, recipients, mailings and stats; add, update or unsubscribe one recipient. | `https://rapidmail.usefulapi.io/mcp` |
-| [Re:amaze](servers/re-amaze/) | Manage Re:amaze conversations, messages, contacts and help articles. | `https://re-amaze.usefulapi.io/mcp` |
-| [Recruitee](servers/recruitee/) | Search Recruitee candidates, jobs, pipelines and interviews, and add notes, tags and tasks. | `https://recruitee.usefulapi.io/mcp` |
-| [Rex Software](servers/rex-software/) | Read contacts, listings, tenancies and tasks; create a person contact, note or reminder. | `https://rex-software.usefulapi.io/mcp` |
-| [RotaCloud](servers/rotacloud/) | Read RotaCloud shifts, attendance, leave, availability and payroll; create shifts and handle leave. | `https://rotacloud.usefulapi.io/mcp` |
-| [RunCloud](servers/runcloud/) | Read RunCloud servers, web apps, databases and logs; deploy, restart services, renew SSL. | `https://runcloud.usefulapi.io/mcp` |
-| [Sapo](servers/sapo/) | Read Sapo store products, orders, customers and stock levels; edit order notes and stock. | `https://sapo.usefulapi.io/mcp` |
-| [Service Fusion](servers/service-fusion/) | Read Service Fusion customers, jobs, estimates, invoices and schedule; create customers and jobs. | `https://service-fusion.usefulapi.io/mcp` |
-| [sevdesk](servers/sevdesk/) | Look up contacts, invoices, vouchers, orders and bank transactions, create drafts and send invoices. | `https://sevdesk.usefulapi.io/mcp` |
-| [Shiftbase](servers/shiftbase/) | Read Shiftbase rosters, timesheets, absences and availability; schedule shifts and review absences. | `https://shiftbase.usefulapi.io/mcp` |
-| [Shopmonkey](servers/shopmonkey/) | Look up shop customers, vehicles, work orders and parts, and create orders or book appointments. | `https://shopmonkey.usefulapi.io/mcp` |
-| [Smoobu](servers/smoobu/) | Check vacation-rental reservations, rates, availability and guest messages, and update bookings. | `https://smoobu.usefulapi.io/mcp` |
-| [SOS Inventory](servers/sos-inventory/) | Read SOS Inventory stock and orders; create customers, items and purchase or sales orders. | `https://sos-inventory.usefulapi.io/mcp` |
-| [Spoke Dispatch](servers/spoke-dispatch/) | Read Spoke Dispatch plans, stops, routes and drivers; create and optimize plans; send routes. | `https://spoke-dispatch.usefulapi.io/mcp` |
-| [STEL Order](servers/stel-order/) | Read clients, invoices, orders and stock; create or update clients, add contacts in STEL Order. | `https://stel-order.usefulapi.io/mcp` |
-| [Street.co.uk](servers/street-co-uk/) | Read Street.co.uk properties, applicants, viewings, tenancies, jobs; create enquiries, notes, tasks. | `https://street-co-uk.usefulapi.io/mcp` |
-| [Superchat](servers/superchat/) | Read conversations, messages, contacts, channels and templates in Superchat. | `https://superchat.usefulapi.io/mcp` |
-| [SuperFaktura](servers/superfaktura/) | Read SuperFaktura invoices, clients, expenses, bank and stock; create clients, expenses and drafts. | `https://superfaktura.usefulapi.io/mcp` |
-| [Teamleader Focus](servers/teamleader-focus/) | Read Teamleader Focus contacts, companies, deals, invoices, projects; create deals, tasks. | `https://teamleader-focus.usefulapi.io/mcp` |
-| [Teamup Calendar](servers/teamup-calendar/) | Read and search Teamup Calendar events and sub-calendars; create, update, delete and undo events. | `https://teamup-calendar.usefulapi.io/mcp` |
-| [tefacturo](servers/tefacturo/) | Read SUNAT status, XML, PDF and CDR; emit invoices, receipts, notes and voids in tefacturo. | `https://tefacturo.usefulapi.io/mcp` |
-| [Telegram](servers/telegram/) | Read chats and members; send, edit and delete messages with a bot in Telegram. | `https://telegram.usefulapi.io/mcp` |
-| [Text Request](servers/text-request/) | Read inboxes, messages, contacts, groups, tags and scheduled messages. | `https://text-request.usefulapi.io/mcp` |
-| [Timebutler](servers/timebutler/) | Read absences, time entries and balances; run the time clock and request absences in Timebutler. | `https://timebutler.usefulapi.io/mcp` |
-| [X (Twitter)](servers/twitter-x/) | Look up users, search and read posts, and publish or delete your own posts in X. | `https://twitter-x.usefulapi.io/mcp` |
-| [Unleashed Software](servers/unleashed-software/) | Check products, stock on hand, customers, orders, invoices and quotes, and create records. | `https://unleashed-software.usefulapi.io/mcp` |
-| [urlscan.io](servers/urlscan/) | Submit URL scans, search past scans, and read scan verdicts and infrastructure in urlscan.io. | `https://urlscan.usefulapi.io/mcp` |
-| [Wagepoint](servers/wagepoint/) | Read people, time entries and time off; create, approve or reject time entries in Wagepoint. | `https://wagepoint.usefulapi.io/mcp` |
-| [webCRM](servers/webcrm/) | Search persons; read organisations and opportunities; create activities and notes in webCRM. | `https://webcrm.usefulapi.io/mcp` |
-| [Webfleet](servers/webfleet/) | Read vehicle positions, trips, events, drivers and orders; create addresses in Webfleet. | `https://webfleet.usefulapi.io/mcp` |
-| [WeFact](servers/wefact/) | Look up customers, invoices, products and subscriptions in WeFact. | `https://wefact.usefulapi.io/mcp` |
-| [When I Work](servers/when-i-work/) | Check shifts, time clock entries, time-off requests, swaps and availability, and manage shifts. | `https://when-i-work.usefulapi.io/mcp` |
-| [WHOOP](servers/whoop/) | Read WHOOP recovery, sleep, cycles, workouts and body measurements. | `https://whoop.usefulapi.io/mcp` |
-| [Wincher](servers/wincher/) | Read Wincher keyword rankings, SERPs, competitors and history; add keywords, groups and notes. | `https://wincher.usefulapi.io/mcp` |
-| [WooCommerce](servers/woocommerce/) | Read orders, products and sales reports; change prices, stock and order status in WooCommerce. | `https://woocommerce.usefulapi.io/mcp` |
-| [Workyard](servers/workyard/) | Read Workyard employees, projects, time cards and geofences; approve time cards and add notes. | `https://workyard.usefulapi.io/mcp` |
-| [Yuki](servers/yuki/) | Read Yuki administrations, open invoices, ledger balances, contacts and documents. | `https://yuki.usefulapi.io/mcp` |
+## Servers (2,069)
+
+- [15Five MCP server](servers/15five/) — Read people, check-ins, objectives, high fives and review cycles in 15Five.
+- [17TRACK MCP server](servers/17track/) — Track parcels across 3000+ carriers with 17TRACK: register numbers, read tracking events and quota.
+- [1CRM MCP server](servers/1crm/) — Read module records and their links; create or update records in 1CRM.
+- [360Learning MCP server](servers/360learning/) — Read users, groups, courses and learning paths; add or remove group roles in 360Learning.
+- [46elks MCP server](servers/46elks/) — Read SMS and call records, report SMS activity, and send one SMS in 46elks.
+- [7shifts MCP server](servers/7shifts/) — Read locations, employees, roles, shifts and time punches of a restaurant in 7shifts.
+- [A-Cube MCP server](servers/acube/) — Read Italian invoices, receipts and SDI notices; validate, prepare and submit agreed drafts.
+- [A2X MCP server](servers/a2x-accounting/) — Read accounts, SKU costs, products and subledger queries, and create data exports in A2X.
+- [Abacus POS MCP server](servers/abacus-pos/) — Read products, stock, customers, invoices and orders; add reward points in Abacus POS.
+- [AbaNinja MCP server](servers/abaninja/) — Read invoices, customers, products and employees in AbaNinja.
+- [Abby MCP server](servers/abby/) — Read invoices, contacts, suppliers, payments and accounts; create contacts in Abby.
+- [Ablefy (elopage) MCP server](servers/elopage/) — Read products, orders, payments, invoices and funnels in Ablefy (elopage).
+- [AbleSign MCP server](servers/ablesign/) — Read screens, playlists and media plays, and add media to a screen playlist in AbleSign.
+- [Ably MCP server](servers/ably/) — MCP server for Ably — channel history, presence, occupancy, stats, publish, and app management.
+- [ABRA Flexi MCP server](servers/abra-flexi/) — MCP server for ABRA Flexi — accounting, contacts, stock and draft-checked invoice creation.
+- [absence.io MCP server](servers/absence-io/) — List and read absence records and users in absence.io.
+- [Abstract API MCP server](servers/abstract-api/) — Validate emails, phones, IBAN, VAT; look up IPs and companies; rates, holidays, time via Abstract.
+- [AbuseIPDB MCP server](servers/abuseipdb/) — Check IP addresses and networks for abuse reports and confidence scores in AbuseIPDB.
+- [Academy of Mine MCP server](servers/academy-of-mine/) — Read courses, learning paths, learners, orders and certificates in Academy of Mine.
+- [AcademyOcean MCP server](servers/academyocean/) — List learners, courses, teams, progress, quiz results and certificates in AcademyOcean.
+- [Accelevents MCP server](servers/accelevents/) — Read attendees, sales, sessions and speakers; add speakers, remove bookmarks in Accelevents.
+- [Accelo MCP server](servers/accelo/) — Manage Accelo companies, contacts, jobs, tasks, tickets and time.
+- [Accredible MCP server](servers/accredible/) — Read Accredible credentials, groups, designs, analytics, skills; issue one credential as a draft.
+- [AccuRanker MCP server](servers/accuranker/) — Read domains, keyword rankings and landing pages; search keywords by rank filters in AccuRanker.
+- [ACS Courier MCP server](servers/acs-courier/) — Track shipments, find areas, quote Greece shipping, and create or delete vouchers in ACS Courier.
+- [Action1 MCP server](servers/action1/) — Read endpoints, missing updates, CVE vulnerabilities, installed software and reports in Action1.
+- [actiTIME MCP server](servers/actitime/) — Read time entries, leave and projects; log time, record leave and create projects in actiTIME.
+- [Actito MCP server](servers/actito/) — Read entities, profiles and email campaign click results in Actito.
+- [ActiveTrail MCP server](servers/activetrail/) — Read contacts, groups, campaigns and automations; add contacts to groups in ActiveTrail.
+- [Acuity Scheduling MCP server](servers/acuity-scheduling/) — Read appointments, types, calendars and availability; create, cancel or reschedule bookings.
+- [Acumbamail MCP server](servers/acumbamail/) — Read subscriber lists, campaign stats and automations; add or unsubscribe subscribers in Acumbamail.
+- [Adafruit IO MCP server](servers/adafruit-io/) — Read Adafruit IO feeds, data, groups and dashboards; publish a data point or create a feed.
+- [AddEvent MCP server](servers/addevent/) — Read AddEvent calendars, events, RSVPs and subscribers; create and update calendars and events.
+- [Addigy MCP server](servers/addigy/) — List Mac devices, policies and alerts, and assign devices or acknowledge alerts in Addigy.
+- [Addressfinder MCP server](servers/addressfinder/) — Autocomplete and verify NZ and AU addresses, and search NZ and AU locations in Addressfinder.
+- [AdminPulse MCP server](servers/adminpulse/) — Read relations, invoices, tasks and documents; create tasks and log interactions in AdminPulse.
+- [AFAS Software MCP server](servers/afas-software/) — Browse AFAS connectors, read their fields and records in AFAS Software.
+- [Affilink MCP server](servers/affilink/) — Read offers, clicks and conversion reports in Affilink.
+- [Affinda MCP server](servers/affinda/) — Read documents, extracted data, document types and credit usage in Affinda.
+- [Afosto MCP server](servers/afosto/) — Read orders, stock, deliveries, parcels and invoices in Afosto.
+- [Africa's Talking MCP server](servers/africas-talking/) — Read Africa's Talking balance, incoming SMS, transactions; send SMS, airtime, data and voice calls.
+- [AgencyAnalytics MCP server](servers/agencyanalytics/) — List clients and rankings, and create or update clients, users and backlinks in AgencyAnalytics.
+- [AgencyBloc MCP server](servers/agencybloc/) — Read and update AgencyBloc individuals, groups, policies and agents; log activities and notes.
+- [AgencyZoom MCP server](servers/agencyzoom/) — Read leads, customers, policies and tasks; add notes, tasks and leads in AgencyZoom.
+- [AgendaPro MCP server](servers/agendapro/) — Read AgendaPro bookings, slots, clients, services and sales; create, update and cancel bookings.
+- [Agendor MCP server](servers/agendor/) — Read people, organizations, deals and tasks; create records and move or close deals in Agendor.
+- [Agiled MCP server](servers/agiled/) — List CRM contacts, deals, invoices and projects, and create contacts in Agiled.
+- [Agiliron MCP server](servers/agiliron/) — Read leads, accounts, orders and stock; add and update CRM records in Agiliron.
+- [Agiloft MCP server](servers/agiloft/) — List tables, read records and search a knowledgebase in Agiloft.
+- [Agro API MCP server](servers/agro-api/) — Read satellite, NDVI, weather and soil data; create and delete fields in Agro API.
+- [Airbrake MCP server](servers/airbrake/) — Read Airbrake projects, error groups, notices, deploys and stats; mute or unmute error groups.
+- [Aircall MCP server](servers/aircall/) — Read calls, contacts, users, teams and numbers; tag calls and create or update contacts.
+- [Airtable MCP server](servers/airtable/) — Read bases, tables and records, and create or update records in Airtable.
+- [AiSensy MCP server](servers/aisensy/) — Read AiSensy contacts, templates and campaigns; add contacts, send WhatsApp messages on approval.
+- [Akute Health MCP server](servers/akute-health/) — Read Akute Health patients, appointments, tasks, notes, medications, allergies and observations.
+- [Aladtec MCP server](servers/aladtec/) — Read schedules, open shifts, time off, time clock and payroll reports in Aladtec.
+- [AlexisHR MCP server](servers/alexishr/) — List employees, leave, vacation balances and timesheets in AlexisHR.
+- [Algolia MCP server](servers/algolia/) — Search indices, read records and synonyms, and add, change or delete records in Algolia.
+- [All Quiet MCP server](servers/all-quiet/) — Manage incidents and on-call: list/create/update incidents, who is on call, on-call overrides.
+- [Alma MCP server](servers/alma-pay/) — Read payments, balance transactions, and payment activity in Alma.
+- [AlterEstate MCP server](servers/alterestate/) — Search contacts, deals and listings, move deals through stages, and send leads in AlterEstate.
+- [Alveno MCP server](servers/alveno/) — Read employees, records and headcount; disable or enable employees in Alveno.
+- [Amberflo MCP server](servers/amberflo/) — Query and manage Amberflo metering & billing: customers, meters, usage, plans, invoices, prepaid.
+- [amego MCP server](servers/amego/) — Look up invoices, allowances and number ranges, and check government upload status in amego.
+- [Amenitiz MCP server](servers/amenitiz/) — Read properties, unit groups, bookings, invoices, rate plans and availability in Amenitiz.
+- [Amiqus MCP server](servers/amiqus/) — Read clients, verification records, cases and steps, and get case status summaries in Amiqus.
+- [Amplitude MCP server](servers/amplitude/) — Read events, funnels, retention, users and revenue from one project in Amplitude.
+- [Annature MCP server](servers/annature/) — Read envelopes, templates and accounts, run status reports, and create draft envelopes in Annature.
+- [Anvil MCP server](servers/anvil/) — Hosted MCP server for Anvil — fill & generate PDFs and run Etch e-signature packets for AI agents.
+- [apaleo MCP server](servers/apaleo/) — Read reservations, availability, folios and invoices of hotel properties in apaleo.
+- [api.video MCP server](servers/apivideo/) — Manage videos and live streams, inspect captions, players and webhooks, and read play analytics.
+- [Api2Pdf MCP server](servers/api2pdf/) — MCP server for Api2Pdf — generate PDFs & images from HTML, URLs or office files; merge, barcodes.
+- [Apicbase MCP server](servers/apicbase/) — Read recipes, ingredients, suppliers, stock and purchase orders in Apicbase.
+- [ApiFlash MCP server](servers/apiflash/) — Capture website screenshots and extract page HTML or text with ApiFlash; check your quota.
+- [Apilo MCP server](servers/apilo/) — Read orders, shipments, products and stock; set order status, notes and stock quantity in Apilo.
+- [APITemplate.io MCP server](servers/apitemplate/) — Generate PDFs and images with APITemplate.io from templates, HTML, Markdown or a URL.
+- [Appntmnts MCP server](servers/appntmnts/) — Read event types, open slots and bookings; create and cancel bookings in Appntmnts.
+- [Appointedd MCP server](servers/appointedd/) — Read Appointedd bookings, customers and availability; create, change and cancel bookings.
+- [Appointo MCP server](servers/appointo/) — Read Appointo bookings, availability and subscriptions; create, reschedule and cancel bookings.
+- [ApprovalMax MCP server](servers/approvalmax/) — Read approval requests, users and Xero reference data; submit requests for approval in ApprovalMax.
+- [Appstle MCP server](servers/appstle/) — Read subscriptions, orders and groups; skip orders, move billing dates, pause or cancel in Appstle.
+- [Apptivo MCP server](servers/apptivo/) — Search customers, leads and records; create or update records and delete customers in Apptivo.
+- [APRO POS MCP server](servers/apro-pos/) — Read APRO locations and fiscal receipts with payments, tax, staff and tables in APRO POS.
+- [Aqarsas MCP server](servers/aqarsas/) — Search Saudi deals, get market stats, rank top sales and look up property histories in Aqarsas.
+- [ArborNote MCP server](servers/arbornote/) — Read proposals and work orders; create clients and update proposals in ArborNote.
+- [Areye MCP server](servers/areye-business/) — Estimate fares, book and cancel rides and deliveries, and list trips and batches in Areye.
+- [Arketa MCP server](servers/arketa/) — Read classes, reservations, clients and purchases; book and check in clients in Arketa.
+- [Artesa MCP server](servers/artesa/) — Read customers, assignments, staff, time entries and absences; create customers in Artesa.
+- [Arthur Online MCP server](servers/arthur-online/) — Read Arthur properties, units and tenancies; track maintenance and add tasks or notes.
+- [Aryeo MCP server](servers/aryeo/) — Manage real-estate media orders, appointments, listings, customers and tasks in Aryeo.
+- [Ascora MCP server](servers/ascora/) — Read customers, quotes, jobs, bookings and price list; create quotes, jobs and bookings in Ascora.
+- [AskNicely MCP server](servers/asknicely/) — Read NPS scores, survey responses and contacts; add contacts and send surveys in AskNicely.
+- [ASPSMS MCP server](servers/aspsms/) — Check credits and delivery status; send SMS and unlock senders in ASPSMS.
+- [AssemblyAI MCP server](servers/assemblyai/) — Start transcription jobs; read transcripts, paragraphs, subtitles and word matches in AssemblyAI.
+- [AssetTiger MCP server](servers/assettiger/) — Find assets and stock, read asset events; create assets and check them in or out in AssetTiger.
+- [Assignar MCP server](servers/assignar/) — Read orders, clients, timesheets and allocations; create clients and orders in Assignar.
+- [Atendize MCP server](servers/atendize/) — Read conversations, contacts and deals; create contacts and deals, add tags in Atendize.
+- [Atera MCP server](servers/atera/) — Check devices, alerts and tickets in Atera, and open tickets, comment or resolve alerts.
+- [Atlassian Confluence MCP server](servers/confluence/) — Search and read spaces, pages and comments; create and update pages, add comments in Confluence.
+- [Atlassian Jira MCP server](servers/atlassian-jira/) — Search issues, read history, and create issues, add comments or move issues in Atlassian Jira.
+- [Attentive MCP server](servers/attentive/) — Check subscriber opt-ins, read and change segments, and unsubscribe contacts in Attentive.
+- [Attio MCP server](servers/attio/) — Query records, lists and tasks; create records, notes and tasks, and update records in Attio.
+- [AuftragsDesk MCP server](servers/auftragsdesk/) — Read orders and customers; create orders, customers and status changes in AuftragsDesk.
+- [Aurora Solar MCP server](servers/aurora-solar/) — Read projects, designs, pricing and financings; update projects and notes in Aurora Solar.
+- [Ausha MCP server](servers/ausha/) — Read shows, episodes and campaigns; manage playlists of episodes in Ausha.
+- [Authorize.Net MCP server](servers/authorize-net/) — Read settlement batches, transactions, customer profile IDs and daily totals in Authorize.Net.
+- [Autohost MCP server](servers/autohost/) — Read reservations, ID-check status and listings; approve or decline verification in Autohost.
+- [Autumn MCP server](servers/autumn/) — MCP server for Autumn — read customers, plans, balances & invoices; track usage and attach plans.
+- [Auvik MCP server](servers/auvik/) — Read devices, networks, alerts and statistics; dismiss alerts in Auvik.
+- [Auvo MCP server](servers/auvo/) — List tasks, customers and receivables; create tasks and customers in Auvo.
+- [Avanti MCP server](servers/avanti/) — Read employee records, pay statements, pay codes and reports in Avanti.
+- [Avaza MCP server](servers/avaza/) — Read projects, tasks, timesheets and invoices; log time and add companies in Avaza.
+- [Aventra MCP server](servers/aventra/) — Read companies, contacts, tasks and offers; create and update records in Aventra.
+- [Avirato MCP server](servers/avirato/) — Read reservations, availability, rates and prices; record cash payments in Avirato.
+- [AWeber MCP server](servers/aweber/) — Read lists, subscribers and broadcasts; add or update one subscriber at a time in AWeber.
+- [awork MCP server](servers/awork/) — Read projects, tasks and time entries; create tasks, comments and time entries in awork.
+- [Awtomic MCP server](servers/awtomic/) — Read Awtomic subscriptions, customers and billing attempts; pause, skip, reschedule, cancel.
+- [Axcient MCP server](servers/axcient/) — List clients, devices, vaults and restore points, and check backup jobs in Axcient.
+- [Axiom MCP server](servers/axiom/) — Run APL queries; read datasets, monitors and dashboards; add chart annotations in Axiom.
+- [Axis LMS MCP server](servers/axis-lms/) — Read Axis LMS users, courses, learning paths, certifications and reports; manage enrollments.
+- [Axonaut MCP server](servers/axonaut/) — Read invoices, companies and opportunities; create companies, contacts and events in Axonaut.
+- [Ayrshare MCP server](servers/ayrshare/) — Publish and schedule posts, read history and analytics, and delete posts or comments in Ayrshare.
+- [Azuga MCP server](servers/azuga/) — Read driver scores, trips, driving events, vehicle locations and fault codes in Azuga.
+- [Azure DevOps MCP server](servers/azure-devops/) — Read pull requests, builds and work items, and create work items or PR comments in Azure DevOps.
+- [B2Brouter MCP server](servers/b2brouter/) — Read invoices, payments, tax reports, and company records in B2Brouter.
+- [Back Market MCP server](servers/back-market/) — Read seller orders, listings and product categories; summarize monthly order sales in Back Market.
+- [Badger Maps MCP server](servers/badger-maps/) — Read accounts, routes and check-ins, and add check-ins to accounts in Badger Maps.
+- [BailaYa MCP server](servers/bailaya/) — Read schedules, students and packages; add or change classes, events and students in BailaYa.
+- [Balena MCP server](servers/balena/) — Read applications, devices, health and releases; rename devices and set notes in Balena.
+- [Balíkobot MCP server](servers/balikobot/) — Track parcels, list carriers and pickup points; create, label and submit shipments in Balíkobot.
+- [BambooHR MCP server](servers/bamboohr/) — Read employee records, time off, saved reports and applicants in BambooHR.
+- [Bankart MCP server](servers/bankart/) — Read transaction statuses by merchant transaction ID or UUID in Bankart.
+- [Bannerbear MCP server](servers/bannerbear/) — Generate images, videos, and screenshots from your Bannerbear templates via AI.
+- [Baremetrics MCP server](servers/baremetrics/) — Read MRR, churn, customers, plans and events; add chart annotations in Baremetrics.
+- [Barion MCP server](servers/barion/) — Read Barion wallet balances, transaction history and item details in Barion.
+- [Base.vn MCP server](servers/base-vn/) — Read projects, tasks and departments; create, edit and complete tasks in Base.vn.
+- [Basecamp MCP server](servers/basecamp/) — Read projects, to-dos and comments, and create or complete to-dos in Basecamp.
+- [BaseLinker MCP server](servers/baselinker/) — Read orders, shipments, catalogs and stock; set order status and stock levels in BaseLinker.
+- [Baseten MCP server](servers/baseten/) — Read models, deployments, logs, metrics and training jobs in Baseten.
+- [Basimob MCP server](servers/basimob/) — Read leads, properties, sales and rentals; add leads, notes, tasks and appointments in Basimob.
+- [Basin MCP server](servers/basin/) — Read forms and submissions; mark submissions as read, spam or trashed in Basin.
+- [Basis Theory MCP server](servers/basis-theory/) — Read token metadata, applications, audit logs, proxies and usage in the PCI vault.
+- [Beacon CRM MCP server](servers/beacon-crm/) — Read and filter Beacon CRM records of any type; create, update, upsert, delete records; run exports.
+- [Beamer MCP server](servers/beamer/) — Read posts, comments, reactions, feature requests, votes and NPS responses in Beamer.
+- [Bedrijfsrooster MCP server](servers/bedrijfsrooster/) — Read employees, contracts, timetable shifts, availability and reports in Bedrijfsrooster.
+- [Beds24 MCP server](servers/beds24/) — Check bookings, quote stays, read guest messages and reviews, and update calendars in Beds24.
+- [Beebole MCP server](servers/beebole/) — Read people, projects, tasks and time records; log time and correct time records in Beebole.
+- [beehiiv MCP server](servers/beehiiv/) — Read subscribers, posts and segments; add subscribers, tags and draft posts in beehiiv.
+- [Beekeeper MCP server](servers/beekeeper/) — Read streams, posts, users and groups, and publish posts and comments in Beekeeper.
+- [Benchling MCP server](servers/benchling/) — List projects, folders, notebook entries, DNA sequences and users, and create folders in Benchling.
+- [Benchmark Email MCP server](servers/benchmark-email/) — Manage Benchmark Email lists and contacts, and read campaign reports: opens, clicks, bounces.
+- [Better Proposals MCP server](servers/better-proposals/) — Read proposals, templates, companies and quotes; create and edit proposals in Better Proposals.
+- [Better Stack MCP server](servers/betterstack/) — Read monitors, incidents, heartbeats, on-call and status pages; acknowledge or resolve incidents.
+- [Bettermode MCP server](servers/bettermode/) — Read Bettermode community spaces, members and posts; full-text search across your community.
+- [BetterNow MCP server](servers/betternow/) — Read fundraisers, donations, teams and events; create fundraisers and teams in BetterNow.
+- [Betterworks MCP server](servers/betterworks/) — Read goals and users; create or update goals, post check-ins and start reports in Betterworks.
+- [bexio MCP server](servers/bexio/) — Read bexio contacts, invoices, quotes, bills, projects and journal; log time, draft invoices.
+- [Beyond Pricing MCP server](servers/beyond-pricing/) — Read listings, calendars and reservations, and set base prices or price syncing in Beyond Pricing.
+- [Bidsketch MCP server](servers/bidsketch/) — Read Bidsketch clients, proposals, fees and templates; create and update clients, proposals, fees.
+- [Big Red Cloud MCP server](servers/big-red-cloud/) — Read company accounts, customers, suppliers, products and sales invoices in Big Red Cloud.
+- [BigCommerce MCP server](servers/bigcommerce/) — Read orders, products, customers and shipments; set a product price or order status in BigCommerce.
+- [Bigin MCP server](servers/bigin/) — List, search and read contacts, deals and tasks; create and update records in Bigin.
+- [BigMarker MCP server](servers/bigmarker/) — Read conferences, registrants, attendees and recordings; register and cancel people in BigMarker.
+- [BigTime MCP server](servers/bigtime/) — Read staff, projects, clients, time, expenses and invoices; create time entries in BigTime.
+- [Bilflo MCP server](servers/bilflo/) — Read Bilflo clients, contract jobs, contractors and reports; update jobs, terminate or reopen them.
+- [Bill.pt MCP server](servers/bill-pt/) — List invoices, contacts, items and stock, and create contacts in Bill.pt.
+- [Bill4Time MCP server](servers/bill4time/) — Read Bill4Time clients, projects, time entries, expenses, invoices, payments, users and contacts.
+- [Billdu MCP server](servers/billdu/) — Read clients, products and documents; create clients and send documents by e-mail in Billdu.
+- [Billetweb MCP server](servers/billetweb/) — Read events, seats, attendees, sales and payouts; check in tickets and create orders in Billetweb.
+- [billey MCP server](servers/billey/) — Read clients, invoices, expenses, bank transactions and time entries in billey.
+- [Billify MCP server](servers/billify/) — Read clients, offers and invoices; create clients and offer drafts in Billify.
+- [Billingo MCP server](servers/billingo/) — Read invoices, payments and partners; create and update partners and products in Billingo.
+- [Billogram MCP server](servers/billogram/) — Read invoices, customers, items and balances; create invoices, customers and items in Billogram.
+- [Billomat MCP server](servers/billomat/) — Read Billomat clients, invoices, offers, credit notes, reminders; create clients and draft invoices.
+- [Billutant MCP server](servers/billutant/) — Read invoices, customers, items and templates; create and send invoices in Billutant.
+- [Billy MCP server](servers/billy/) — Read Billy invoices, bills, contacts, products and postings; create contacts and draft invoices.
+- [Bind ERP MCP server](servers/bind-erp/) — Read Bind ERP clients, products, inventory, invoices, orders; create prospects, clients, orders.
+- [Bird MCP server](servers/bird/) — Read SMS, WhatsApp, email, contacts and audiences from your Bird workspace, plus safe CRM writes.
+- [Birdeye MCP server](servers/birdeye/) — Read reviews, ratings and the business overview; post public review replies in Birdeye.
+- [Biteship MCP server](servers/biteship/) — Compare courier rates, book courier pickups, cancel orders and track parcels in Biteship.
+- [Bitly MCP server](servers/bitly/) — Shorten links; read bitlinks, click totals, QR code scans and plan limits in Bitly.
+- [Bitrise MCP server](servers/bitrise/) — Read apps, builds, logs and test results; trigger or abort builds in Bitrise.
+- [BKG MCP server](servers/bkg/) — Read services, staff, bookings and clients; create and cancel bookings in BKG.
+- [Blink MCP server](servers/blink-de/) — Read employees, locations, planning entries and time records in Blink.
+- [Bloomerang MCP server](servers/bloomerang/) — Search Bloomerang constituents and donations; log interactions, notes and tasks.
+- [BlueCamroo MCP server](servers/bluecamroo/) — Search organizations, read cases and invoices, add tasks, and add or update people in BlueCamroo.
+- [BlueFolder MCP server](servers/bluefolder/) — Read customers, equipment and service requests; add service requests and comments in BlueFolder.
+- [Bob Go MCP server](servers/bob-go/) — Compare courier rates, book and cancel shipments, print waybills and track parcels in Bob Go.
+- [Bokadirekt MCP server](servers/bokadirekt/) — Read locations, staff, services, bookings, customers, sales and products in Bokadirekt.
+- [Bokio MCP server](servers/bokio/) — Read Bokio accounts, invoices and customers; create drafts and journal entries.
+- [bol.com MCP server](servers/bol-com/) — Read bol orders, returns, offers and inventory; update an offer’s stock, price or sale status.
+- [BoldTrail kvCORE MCP server](servers/boldtrail-kvcore/) — List or search contacts, and create contacts (leads) in BoldTrail kvCORE.
+- [Bonsai MCP server](servers/bonsai/) — Read clients, projects, tasks and invoices; create records and update tasks in Bonsai.
+- [Bonusly MCP server](servers/bonusly/) — Read bonuses, users, achievements and redemptions; give or edit bonuses in Bonusly.
+- [Bookafy MCP server](servers/bookafy/) — Review appointments, customers and staff, and manage Bookafy bookings.
+- [Bookboost MCP server](servers/bookboost/) — Read guests, reservations and loyalty; create and update guests and reservations in Bookboost.
+- [Bookeo MCP server](servers/bookeo/) — Check Bookeo availability and manage bookings, holds and customers; read payments.
+- [Booking Experts MCP server](servers/booking-experts/) — Read reservations, invoices and availability; add memos, check guests in or out in Booking Experts.
+- [bookingkit MCP server](servers/bookingkit/) — List events, open dates, orders, payments, vouchers and coupons in bookingkit.
+- [Bookingmood MCP server](servers/bookingmood/) — Read Bookingmood bookings, availability, guests, payments and invoices; update bookings, contacts.
+- [BookingSync Smily MCP server](servers/bookingsync-smily/) — Read rentals, bookings, clients and reviews; create or update bookings in BookingSync Smily.
+- [Bookster MCP server](servers/bookster/) — Read bookings, properties, availability and stay prices; set booking tags in Bookster.
+- [Booqable MCP server](servers/booqable/) — Browse rental orders, customers, products and availability, and create bookings in Booqable.
+- [Booxi MCP server](servers/booxi/) — Read services, staff, group events and free time slots in Booxi.
+- [Botpress MCP server](servers/botpress/) — Read bots, logs, analytics, conversations, messages, tables and files in Botpress.
+- [Boulevard MCP server](servers/boulevard/) — Look up appointments, clients, services, staff and orders, and update clients in Boulevard.
+- [BounceBan MCP server](servers/bounceban/) — Check BounceBan credits, verify emails and read asynchronous bulk verification results.
+- [Bouncer MCP server](servers/bouncer/) — Verify emails and domains, run batch checks and read results, and check credits in Bouncer.
+- [Bouncify MCP server](servers/bouncify/) — Check Bouncify credits, verify emails and run confirmed bulk verification jobs.
+- [BOX NOW MCP server](servers/box-now/) — List destinations, origins and parcels, and summarize parcel statuses in BOX NOW.
+- [BoxHero MCP server](servers/boxhero/) — Read stock and orders, create or update items, and record stock moves in BoxHero.
+- [Boxtal MCP server](servers/boxtal/) — Find parcel points, create and cancel shipping orders, read tracking and documents in Boxtal.
+- [Braintree MCP server](servers/braintree/) — Search Braintree transactions, customers and payment methods, and refund or void charges.
+- [Brandboom MCP server](servers/brandboom/) — Search showrooms, products, orders, customers, invoices and shipments in Brandboom.
+- [Breathe HR MCP server](servers/breathe-hr/) — Read Breathe HR employees, absences, sickness and leave; create and review leave requests.
+- [Breeze ChMS MCP server](servers/breeze-chms/) — Manage Breeze ChMS people, tags, events, check-ins, volunteers and contributions.
+- [Breezeway MCP server](servers/breezeway/) — Read properties, reservations, tasks and people; create, change and comment on tasks in Breezeway.
+- [Breezy HR MCP server](servers/breezy-hr/) — Read positions and candidates; move candidates, add notes and set position states in Breezy HR.
+- [Brewfather MCP server](servers/brewfather/) — Read batches, readings, recipes and ingredient stock in Brewfather.
+- [BrewMan MCP server](servers/brewman/) — Read orders, outlets, stock and purchase orders, and create or cancel orders in BrewMan.
+- [Bria MCP server](servers/bria/) — Generate licensed images, remove backgrounds and check job status in Bria.
+- [Bridgit MCP server](servers/bridgit/) — Read people, availability, open roles, time off and project phases in Bridgit.
+- [BrightHR MCP server](servers/brighthr/) — Read employees, clock-ins and absences; set employee external references in BrightHR.
+- [Brightpearl MCP server](servers/brightpearl/) — Search Brightpearl orders, products, stock, contacts and payments; add notes, update order status.
+- [Bring/Posten MCP server](servers/bring-posten/) — Track parcels and compare delivery options in Bring/Posten.
+- [Briox MCP server](servers/briox/) — Read invoices, journals and accounts; create customers, items and unposted invoices in Briox.
+- [Brother POS MCP server](servers/brother-pos/) — Read products, sales, customers and loyalty; update customers and adjust stock in Brother POS.
+- [Browserbase MCP server](servers/browserbase/) — Start, list and release cloud browser sessions; fetch pages and search the web in Browserbase.
+- [Bsale MCP server](servers/bsale/) — Read Bsale products, documents and stock; manage customers, prices, receipts and payments.
+- [bsport MCP server](servers/bsport/) — List clients, classes and bookings, and book clients or record attendance in bsport.
+- [BSS B2B Solution MCP server](servers/bss-b2b-solution/) — Read and manage B2B pricing rules; read and approve wholesale applicants in BSS B2B Solution.
+- [Buckaroo MCP server](servers/buckaroo/) — Search transactions, payouts and invoices; read merchant accounts and balances in Buckaroo.
+- [Buddy Punch MCP server](servers/buddy-punch/) — Read employees, punches and time cards; record punches, breaks and time off in Buddy Punch.
+- [Buddy.Works MCP server](servers/buddy-works/) — List pipelines, runs and pull requests; start or cancel runs and open pull requests in Buddy.Works.
+- [Buffer MCP server](servers/buffer/) — List channels and posts; save drafts, queue or schedule text posts in Buffer.
+- [Bugsnag MCP server](servers/bugsnag/) — Read projects, errors, events and releases; triage errors and comment in Bugsnag.
+- [Builder Prime MCP server](servers/builder-prime/) — Read Builder Prime projects and meetings, and create or update them from chat.
+- [Buildium MCP server](servers/buildium/) — Read Buildium properties, units, leases, tenants, balances and bills; manage work orders.
+- [Buk.ng MCP server](servers/buk-ng/) — List services, customers and bookings, and read booking page insights in Buk.ng.
+- [Bukku MCP server](servers/bukku/) — Read Bukku contacts, accounts, invoices, bills and journals; create contacts and sales invoices.
+- [BulkSMS MCP server](servers/bulksms/) — Read BulkSMS messages, replies, profile and webhooks; send SMS to up to 10 numbers.
+- [Bumpa MCP server](servers/bumpa/) — Read orders and analytics; change shipping status and queue exports in Bumpa.
+- [bunny.net MCP server](servers/bunny-net/) — Inspect pull zones, storage, DNS and video libraries on bunny.net, and purge caches.
+- [Burq MCP server](servers/burq/) — Estimate delivery fees, check serviceability, create and dispatch routes, cancel orders in Burq.
+- [Burst SMS MCP server](servers/burst-sms/) — Send SMS and MMS, read delivery status, and manage webhooks for replies in Burst SMS.
+- [ButterCMS MCP server](servers/buttercms/) — Read blog posts, authors, categories, tags, pages and collection items in ButterCMS.
+- [Buttondown MCP server](servers/buttondown/) — Read Buttondown subscribers, emails, analytics and automations; add subscribers; write email drafts.
+- [Buy Me a Coffee MCP server](servers/buy-me-a-coffee/) — Read members, one-time supporters and Extras purchases in Buy Me a Coffee.
+- [Buzzsprout MCP server](servers/buzzsprout/) — Read podcasts, episodes, downloads and team access; create and update episodes in Buzzsprout.
+- [ByDoctor MCP server](servers/bydoctor/) — Read appointments, professionals and rooms; book, update and cancel visits in ByDoctor.
+- [Cafe24 MCP server](servers/cafe24/) — Read products, variants, stock, one order and one customer in Cafe24.
+- [Caflou MCP server](servers/caflou/) — Read projects, tasks, time, invoices and payments; create companies and tasks in Caflou.
+- [Caisy MCP server](servers/caisy/) — Run read-only GraphQL queries and list documents and media assets in Caisy.
+- [Cal.com MCP server](servers/calcom/) — Read bookings, slots and schedules; create and cancel bookings in Cal.com.
+- [Calamari MCP server](servers/calamari/) — Read employees, absences, balances and clock-ins; create absence requests and teams in Calamari.
+- [Calendesk MCP server](servers/calendesk/) — Read bookings, services, staff and open slots; create and change bookings in Calendesk.
+- [Calendly MCP server](servers/calendly/) — List meetings, invitees and open times; cancel meetings and create scheduling links in Calendly.
+- [CallHippo MCP server](servers/callhippo/) — Read users, contacts and call logs; manage contacts and Do Not Call numbers in CallHippo.
+- [CallHub MCP server](servers/callhub/) — List contacts and phonebooks, create contacts and read campaigns in CallHub.
+- [CallRail MCP server](servers/callrail/) — Read calls, trackers and call summaries; update calls and create tags in CallRail.
+- [CallTrackingMetrics MCP server](servers/calltrackingmetrics/) — Read calls, texts and reports; tag calls and add contacts to lists in CallTrackingMetrics.
+- [Campaign Monitor MCP server](servers/campaign-monitor/) — Read clients, lists, subscribers, scheduled campaigns and campaign results in Campaign Monitor.
+- [Campaigner MCP server](servers/campaigner/) — Read lists, subscribers, campaigns and suppressions; add or remove list emails in Campaigner.
+- [Camping.care MCP server](servers/camping-care/) — Read reservations, invoices and availability; check in, confirm or cancel bookings in Camping.care.
+- [CampSite MCP server](servers/campsite/) — Read enrollment, capacity, camper profiles, family records and saved reports in CampSite.
+- [Canny MCP server](servers/canny/) — List posts, votes and customers, and create posts, comments and status changes in Canny.
+- [Canvas Medical MCP server](servers/canvas-medical/) — Search and read a patient chart over the Canvas FHIR R4 API. Read-only.
+- [Capmo MCP server](servers/capmo/) — Read tickets, plans and site journals; create and update tickets and change orders in Capmo.
+- [Capsule CRM MCP server](servers/capsule-crm/) — Search parties, read deals and tasks; create parties, deals, tasks and notes in Capsule CRM.
+- [CaptiFi MCP server](servers/captifi-connect/) — Read venues, guest sign-ups and visit and opt-in totals in CaptiFi.
+- [Captivate MCP server](servers/captivate/) — Read shows, episodes, media and download analytics; update episode text in Captivate.
+- [CareLineLive MCP server](servers/carelinelive/) — Read carers, teams, leave and visit rounds; update carer payroll codes in CareLineLive.
+- [Carerix MCP server](servers/carerix/) — Read candidates, companies and vacancies in Carerix.
+- [CargoRomania MCP server](servers/cargoromania/) — Read cargo, offers, transports and invoices; publish cargo and send offers in CargoRomania.
+- [Cartesia MCP server](servers/cartesia/) — Generate speech, transcribe audio, manage voices and read credit usage in Cartesia.
+- [CashCtrl MCP server](servers/cashctrl/) — Read CashCtrl accounts, journal, orders, people, articles, salaries and reports; book and create.
+- [Castle MCP server](servers/castle/) — Investigate security events and manage the allow/deny lists an analyst acts on.
+- [Castos MCP server](servers/castos/) — Read podcasts and episodes; create and update episodes; manage private subscribers in Castos.
+- [Catalog Machine MCP server](servers/catalog-machine/) — Read products, orders and catalogs; update products and rebuild catalog PDFs in Catalog Machine.
+- [CATS MCP server](servers/cats-ats/) — Read CATS candidates, jobs and pipelines, and make explicitly confirmed recruiting changes.
+- [CBO MCP server](servers/cloud-business-organiser/) — Read invoices, orders, suppliers and payments; create and update clients and products in CBO.
+- [CCV Shop MCP server](servers/ccv-shop/) — Read products, orders, customers and invoices; add internal order notes in CCV Shop.
+- [Cegid Business MCP server](servers/cegid-business/) — Read sales and purchase documents in Cegid Business.
+- [Cegid Jasmin MCP server](servers/cegid-jasmin/) — Read companies, customers, sales and supplier invoices, orders and receipts in Cegid Jasmin.
+- [Ceipal MCP server](servers/ceipal/) — Read job postings, applicants, submissions, clients, vendors, interviews and placements in Ceipal.
+- [Census MCP server](servers/census/) — List reverse-ETL sources, destinations, models, syncs and runs; trigger syncs into SaaS tools.
+- [CentralStationCRM MCP server](servers/centralstationcrm/) — Read CentralStationCRM people, companies, deals, tasks; create and update people, companies, deals.
+- [CentreCareOS MCP server](servers/centrecareos/) — Read students, parents, attendance, invoices, rooms and daily reports in CentreCareOS.
+- [CentrixOne MCP server](servers/centrixone/) — Read contacts, lists, users and opportunities; add or edit contacts in CentrixOne.
+- [Cerebras MCP server](servers/cerebras/) — List models, read model details and send chat messages in Cerebras.
+- [Certifier MCP server](servers/certifier/) — Search and read credentials; create, issue and email them, and create templates in Certifier.
+- [Cezanne HR MCP server](servers/cezanne-hr/) — Read people, employments, org units, absences and timesheets in Cezanne HR.
+- [Cflow MCP server](servers/cflow/) — Read workflows and records, submit and approve records, add comments in Cflow.
+- [Chainlink WMS MCP server](servers/chainlink-wms/) — Read products, stock, receipts and pickings; create and update products in Chainlink WMS.
+- [Channable MCP server](servers/channable/) — Read marketplace orders and returns; send shipment, cancellation and stock updates.
+- [Channel Pilot Pro MCP server](servers/channel-pilot-pro/) — Read feeds and product data; create, update and delete products in Channel Pilot Pro.
+- [Channel Talk MCP server](servers/channel-talk/) — Read customer chats and messages; send replies, assign and close chats in Channel Talk.
+- [ChannelDock MCP server](servers/channeldock/) — Read orders, stock, shipments and returns; update stock and add order notes in ChannelDock.
+- [ChannelEngine MCP server](servers/channelengine/) — Read orders, products, stock and returns; acknowledge orders and set stock in ChannelEngine.
+- [Chaport MCP server](servers/chaport/) — Read Chaport visitors, chats, operators and webhooks; update visitors and chats; message visitors.
+- [Chargebee MCP server](servers/chargebee/) — Read Chargebee customers, subscriptions, invoices, items, transactions, credit notes and coupons.
+- [ChargeOver MCP server](servers/chargeover/) — Read ChargeOver customers, invoices, transactions, subscriptions, reports; create customers, quotes.
+- [CharityFundraiser MCP server](servers/charityfundraiser/) — Read donations, transactions, contacts and events; create and update contacts in CharityFundraiser.
+- [CharityStack MCP server](servers/charitystack/) — Read payments, subscriptions, donors and forms; change recurring gifts in CharityStack.
+- [CharlieHR MCP server](servers/charliehr/) — Read CharlieHR team members, leave, allowances, offices, teams and salaries; add team member notes.
+- [Chatra MCP server](servers/chatra/) — Read and update Chatra visitors; send, edit and delete chat and pushed messages.
+- [Chatwoot MCP server](servers/chatwoot/) — Read conversations and contacts; add replies or notes, set status and assign in Chatwoot.
+- [Checkbox Ukraine MCP server](servers/checkbox-ua/) — Read cashier shifts, fiscal receipts, and reports in Checkbox Ukraine.
+- [Checkfront MCP server](servers/checkfront/) — Check Checkfront availability and rates, and manage booking sessions, bookings, customers and notes.
+- [Checkly MCP server](servers/checkly/) — Query Checkly synthetic monitoring — checks, statuses, results, alerts, reporting and dashboards.
+- [Checkout.com MCP server](servers/checkoutcom/) — Read Checkout.com payments, disputes, reports and payouts.
+- [Chili Piper MCP server](servers/chili-piper/) — Read routers, routing logs, meetings and bookable slots in Chili Piper.
+- [Chit Chats MCP server](servers/chit-chats/) — List shipments, batches and returns, and create shipments or change batches in Chit Chats.
+- [ChMeetings MCP server](servers/chmeetings/) — Read people, groups, events and giving; add notes, group members and follow-ups in ChMeetings.
+- [Chorus Pay MCP server](servers/chorus-pay/) — Read, create, update and cancel order quotes for public bodies in Chorus Pay.
+- [Chronicle Online MCP server](servers/chronicle-online/) — Read employees, absences, clockings, shifts and overtime in Chronicle Online.
+- [ChurchSuite MCP server](servers/churchsuite/) — Read ChurchSuite contacts, children, small groups, rotas, events and attendance; add contact notes.
+- [Cin7 Core MCP server](servers/cin7-core/) — Read Cin7 Core products, stock by location, sales, purchases, customers, suppliers and transfers.
+- [CINC MCP server](servers/cinc/) — Read leads, notes, texts and deals; create and change leads, add notes, manage labels in CINC.
+- [Cincopa MCP server](servers/cincopa/) — List assets and galleries, edit their metadata, upload from URLs and delete media in Cincopa.
+- [Circle MCP server](servers/circle/) — Read spaces, posts, members and events; create posts and comments in Circle.
+- [Cirqll MCP server](servers/cirqll/) — Read customers, contacts, tasks and sales chances; create customers, tasks and notes in Cirqll.
+- [CiviCRM MCP server](servers/civicrm/) — Work with your own CiviCRM: contacts, contributions, memberships, events; log activities.
+- [Civo MCP server](servers/civo/) — List Civo instances, Kubernetes clusters, networks and DNS; reboot instances, add rules.
+- [Claritysoft CRM MCP server](servers/claritysoft-crm/) — Read accounts, contacts, leads, opportunities and invoices; create and update records in ClarityCRM.
+- [ClassMarker MCP server](servers/classmarker/) — Read ClassMarker groups, links, exams and recent results; manage question bank and access codes.
+- [Clean Smarts MCP server](servers/clean-smarts/) — Read shifts, hours, issues and inspections; create assignments and time entries in Clean Smarts.
+- [Clear Books MCP server](servers/clear-books/) — Read invoices, bills, payments and ledger; create customers, quotes and invoices in Clear Books.
+- [Clearooms MCP server](servers/clearooms/) — List desks, rooms and bookings, book a desk and cancel bookings in Clearooms.
+- [Clearstream MCP server](servers/clearstream/) — Read lists, subscribers, tags and texts; send texts and change subscribers in Clearstream.
+- [Cledara MCP server](servers/cledara/) — List applications, transactions and invoice download links in Cledara.
+- [Clerk MCP server](servers/clerk/) — Read users, organizations, sessions and invitations; ban users and revoke sessions in Clerk.
+- [Clever Cloud MCP server](servers/clever-cloud/) — Read applications, deployments, instances, domains, add-ons and zones in Clever Cloud.
+- [CleverReach MCP server](servers/cleverreach/) — Read groups, receivers, mailings and reports; create groups and blacklist addresses in CleverReach.
+- [Click2Mail MCP server](servers/click2mail/) — Read Click2Mail credit, jobs, costs and tracking; upload documents, create and submit mail jobs.
+- [ClickHouse MCP server](servers/clickhouse/) — Run read-only SQL, list databases and tables, describe columns, explain queries in ClickHouse.
+- [ClickTime MCP server](servers/clicktime/) — Read jobs, timesheets and reports; log time, update entries and submit timesheets in ClickTime.
+- [ClickUp MCP server](servers/clickup/) — Read teams, spaces, lists and tasks; create, update and comment on tasks and track time.
+- [Clientary MCP server](servers/clientary/) — Read clients, invoices, payments, estimates, contracts, projects and reports in Clientary.
+- [Clientify MCP server](servers/clientify/) — Read contacts, companies, deals and tasks; create contacts, notes, deals and tasks in Clientify.
+- [Cliento MCP server](servers/cliento/) — Review Cliento locations, staff, resources, services, products and stock.
+- [Climatools MCP server](servers/climatools/) — Read companies, relations and installations; create companies and relations in Climatools.
+- [ClinicalTrials.gov MCP server](servers/clinicaltrialsgov/) — Search and read ClinicalTrials.gov studies, sites and outcomes.
+- [Cliniko MCP server](servers/cliniko/) — Hosted MCP server for Cliniko — patients, appointments, availability, and invoices for AI agents.
+- [Clinked MCP server](servers/clinked/) — Read groups, files, notes, tasks, discussions and the audit log in Clinked.
+- [Clio MCP server](servers/clio/) — Read Clio matters, contacts, time, tasks, calendar and bills; add matters, time entries, notes.
+- [Clockify MCP server](servers/clockify/) — Track time in Clockify: time entries, projects, clients, tags and reports; start, stop and log time.
+- [clockin MCP server](servers/clockin/) — Read employees, absences, projects and work days; create absences and time events in clockin.
+- [Clockodo MCP server](servers/clockodo/) — Read time entries, customers and projects; book and change time entries in Clockodo.
+- [Close MCP server](servers/close/) — Search leads, read activity; create leads, notes and tasks; update leads, tasks and deals in Close.
+- [Cloud 66 MCP server](servers/cloud-66/) — Read stacks, servers, deployments and backups; redeploy stacks and cancel deployments in Cloud 66.
+- [Cloud CMA MCP server](servers/cloud-cma/) — Read Homebeat leads and settings, and build CMA and property report links in Cloud CMA.
+- [CloudCart MCP server](servers/cloudcart/) — Read products, orders, customers and discounts; update product text and publish flags in CloudCart.
+- [Cloudflare MCP server](servers/cloudflare/) — Read zones, DNS, Workers, storage and audit logs; change DNS records and purge cache in Cloudflare.
+- [ClouDNS MCP server](servers/cloudns/) — Read DNS zones, records, failover settings and monitoring checks; add TXT records in ClouDNS.
+- [CloudSign MCP server](servers/cloudsign/) — Create, send and track e-signature documents with their files and recipients in CloudSign.
+- [Cloudsmith MCP server](servers/cloudsmith/) — Read packages, repositories, dependencies, usage metrics and policy violations in Cloudsmith.
+- [CloudTalk MCP server](servers/cloudtalk/) — Read calls, contacts and agent groups; create or update contacts and add tags in CloudTalk.
+- [Cloudways MCP server](servers/cloudways/) — Read servers, apps, logs, traffic and billing; restart servers and clear app caches in Cloudways.
+- [Clubfit Software MCP server](servers/clubfit-software/) — Read members, attendance, visits, payments, prospects and debt collection in Clubfit Software.
+- [CM.com MCP server](servers/cm-com/) — Read messaging transactions and send one SMS in CM.com.
+- [CMap MCP server](servers/cmap/) — Read projects, timesheets, expenses, unpaid invoices, contacts and time off in CMap.
+- [CoachAccountable MCP server](servers/coachaccountable/) — Read clients, actions and invoices; add clients and actions, send messages in CoachAccountable.
+- [Coassemble MCP server](servers/coassemble/) — Read courses, learner progress and usage; create course view links for learners in Coassemble.
+- [Cobalt Intelligence MCP server](servers/cobalt-intelligence/) — Search US business records by name and read Secretary of State filings in Cobalt Intelligence.
+- [Cobot MCP server](servers/cobot/) — Read memberships, invoices and bookings; check members in and book resources in Cobot.
+- [Codat MCP server](servers/codat/) — MCP server for Codat — companies, connections, invoices, bills and financial statements.
+- [Codecov MCP server](servers/codecov/) — Read Codecov coverage reports, commits, pulls, flags and components.
+- [Codemagic MCP server](servers/codemagic/) — Trigger and inspect Codemagic CI builds, apps and artifacts.
+- [Coevera MCP server](servers/pipeliner-crm-coevera/) — Read accounts, leads and opportunities; create or update leads and tasks, add notes in Coevera.
+- [Cogmento MCP server](servers/cogmento/) — Read Cogmento CRM contacts, companies, deals, tasks and cases; create records and complete tasks.
+- [Cognito Forms MCP server](servers/cognito-forms/) — List forms and entries, read files, and create, update or delete entries in Cognito Forms.
+- [Coinbase MCP server](servers/coinbase/) — Read market prices, balances, portfolios, orders and fills in Coinbase.
+- [Collmex MCP server](servers/collmex/) — Review Collmex customers, products, invoices and orders; create customers and addresses.
+- [Combo MCP server](servers/combo-rota/) — Read shifts, contracts, absences and revenue; set revenue and employee ID mappings in Combo.
+- [Comet Backup MCP server](servers/comet-backup/) — Read backup jobs, job logs, users, live devices and storage sizes in Comet Backup.
+- [Comgate MCP server](servers/comgate/) — Read payments and bank transfers; create, cancel and refund payments in Comgate.
+- [Communal MCP server](servers/communal/) — Read programs, open spots, registration opportunities, signups and attendance in Communal.
+- [Communico MCP server](servers/communico/) — Read library events, rooms, reservations, locations and appointments in Communico.
+- [CompanyCam MCP server](servers/companycam/) — Search projects and photos, read tasks and hours, and add comments or tasks in CompanyCam.
+- [ComplyCube MCP server](servers/complycube/) — List and create clients, run AML screening checks and read results in ComplyCube.
+- [Concord MCP server](servers/concord/) — Read agreements, versions, folders and approvals; update metadata and move agreements in Concord.
+- [Condo Control MCP server](servers/condo-control/) — List workspaces, units and residents, and summarize occupancy in Condo Control.
+- [ConfigCat MCP server](servers/configcat/) — Read flags, stale flags, segments and audit logs; create flags and tags in ConfigCat.
+- [Connecteam MCP server](servers/connecteam/) — Read Connecteam users, shifts, time clock, jobs, time off, tasks and forms; create shifts and tasks.
+- [ConsignCloud MCP server](servers/consigncloud/) — Read items, sales, accounts and store totals; add items and item notes in ConsignCloud.
+- [ConstructionOnline MCP server](servers/constructiononline/) — Look up individual contacts, projects, opportunities and schedules.
+- [Conta MCP server](servers/conta/) — Read customers, invoices, payments, ledgers and reports; create customers in Conta.
+- [Content Snare MCP server](servers/content-snare/) — Read clients, requests and templates; create requests and clients; approve fields in Content Snare.
+- [ContentStudio MCP server](servers/contentstudio/) — Read posts, accounts and media; create, review and delete social media posts in ContentStudio.
+- [Contractbook MCP server](servers/contractbook/) — Read contracts, templates and spaces; create contract drafts from templates in Contractbook.
+- [Convenia MCP server](servers/convenia/) — Read employees, absences, vacations, departments, cost centers and payroll runs in Convenia.
+- [ConvertAPI MCP server](servers/convertapi/) — Convert files between formats, read conversion options, quota and usage in ConvertAPI.
+- [Copper MCP server](servers/copper/) — Read and write Copper CRM people, companies, opportunities and activities.
+- [Coralogix MCP server](servers/coralogix/) — Run log, span and PromQL queries, and read alerts and error insights in Coralogix.
+- [Corsizio MCP server](servers/corsizio/) — Read Corsizio events, attendees and registrations, including payment status. Read-only.
+- [Costlocker MCP server](servers/costlocker/) — Read projects, time entries, people, clients, costs and activities in Costlocker.
+- [Countly MCP server](servers/countly/) — Read apps, dashboard summaries, sessions, countries and user loyalty in Countly.
+- [Coupler.io MCP server](servers/coupler-io/) — Read data flows and datasets; run read-only SQL on dataset rows in Coupler.io.
+- [Courier MCP server](servers/courier/) — Read messages, templates, brands and lists; send messages and manage list subscribers in Courier.
+- [Coursebox MCP server](servers/coursebox/) — Create courses, sections and lessons, fill lessons with AI, and publish courses in Coursebox.
+- [CourtReserve MCP server](servers/courtreserve/) — Read club members, court availability, reservations, events, attendance and revenue reports.
+- [Craftboxx MCP server](servers/craftboxx/) — Read employees, assignments, timesheets and absences; create customers and projects in Craftboxx.
+- [CraftMyPDF MCP server](servers/craftmypdf/) — Generate PDFs and images from CraftMyPDF templates; read templates, versions and usage.
+- [Craftybase MCP server](servers/craftybase/) — Read materials, products, manufactures, recipes, purchases and stock history in Craftybase.
+- [Cratejoy MCP server](servers/cratejoy/) — Read Cratejoy subscriptions, customers, orders and shipments; skip or cancel subscriptions.
+- [Crawlbase MCP server](servers/crawlbase/) — Fetch pages as HTML or Markdown and take screenshots in Crawlbase.
+- [Creatomate MCP server](servers/creatomate/) — List and edit templates, start renders, check render status and read feeds in Creatomate.
+- [Crelate MCP server](servers/crelate/) — Search contacts, jobs and companies; read notes, tasks and stages; add notes and tasks in Crelate.
+- [Crisp MCP server](servers/crisp-chat/) — Read conversations and messages; send replies and notes, and set states in Crisp.
+- [Cronitor MCP server](servers/cronitor/) — Manage Cronitor monitors and send telemetry pings — list, inspect, create, update, delete.
+- [Cronofy MCP server](servers/cronofy/) — MCP server for Cronofy — read calendars, events and free/busy, and create, update or delete events.
+- [Crowdin MCP server](servers/crowdin/) — MCP server for Crowdin — projects, files, strings, translation progress, tasks, and members.
+- [CultureMonkey MCP server](servers/culturemonkey/) — List, add, update and deactivate employees in CultureMonkey.
+- [currencylayer MCP server](servers/currencylayer/) — Read and calculate currency exchange rates with your paid currencylayer account.
+- [Current RMS MCP server](servers/current-rms/) — Browse opportunities, products, stock, availability and invoices, and create quotes in Current RMS.
+- [CustomCat MCP server](servers/customcat/) — Browse the CustomCat catalog, your products and designs; check shipping; create and cancel orders.
+- [Customer Thermometer MCP server](servers/customer-thermometer/) — Read Thermometers, scores, response rates, survey responses and comments in Customer Thermometer.
+- [Customer.io MCP server](servers/customerio/) — Query people, segments, campaigns, and message deliveries; send transactional email or broadcasts.
+- [Cuttly MCP server](servers/cuttly/) — Shorten links with Cuttly, read click stats, and edit, expire, redirect or delete short links.
+- [Cuéntica MCP server](servers/cuentica/) — Read invoices, incomes and expenses; create customers and providers in Cuéntica.
+- [CXT Software MCP server](servers/cxt-software/) — Track and search CXT courier orders, check drivers, propose and save order and route plans.
+- [Cyberimpact MCP server](servers/cyberimpact/) — Read Cyberimpact members, groups and mailing results; add members, send opt-ins, create mailings.
+- [D4Sign MCP server](servers/d4sign/) — Read vaults, documents and signing status; send documents to signers or cancel them in D4Sign.
+- [D7 Networks MCP server](servers/d7-networks/) — Read D7 Networks balance, SMS pricing and delivery status; look up numbers; send one SMS.
+- [Daftra MCP server](servers/daftra/) — Read clients, invoices, expenses and suppliers; create clients, invoices and expenses in Daftra.
+- [DailyMed MCP server](servers/dailymed/) — Search DailyMed drug labels, SPLs, NDCs and packaging.
+- [Daktela MCP server](servers/daktela/) — Read tickets, calls, transcripts, emails, chats, contacts and agent status in Daktela.
+- [DanDomain MCP server](servers/dandomain/) — Read products, orders, customers and shop settings; set order states in DanDomain.
+- [Daras MCP server](servers/daras/) — Read products, stock, orders, returns and shipments; update prices and stock in Daras.
+- [Datadog MCP server](servers/datadog/) — Read monitors, logs, metrics and incidents, and mute or unmute hosts in Datadog.
+- [DataForSEO MCP server](servers/dataforseo/) — Get keyword volume, Google results, domain rankings and backlinks in DataForSEO.
+- [Dativery MCP server](servers/dativery/) — Read, count, create and update rows of accounting database tables in Dativery.
+- [DaySchedule MCP server](servers/dayschedule/) — Read bookings, availability and contacts; book, reschedule, cancel or confirm in DaySchedule.
+- [Dead Man's Snitch MCP server](servers/dead-mans-snitch/) — Read Dead Man's Snitch monitors and status; create, tag, pause and unpause snitches.
+- [DealHub MCP server](servers/dealhub/) — Read quotes, versions, users and DealRoom signers; create opportunities in DealHub.
+- [DeBounce MCP server](servers/debounce/) — Validate emails, check disposable domains, run bulk list checks and read credits in DeBounce.
+- [Decimal POS MCP server](servers/decimal-pos/) — Read products, customers, orders, invoices, vendor bills and sale history in Decimal POS.
+- [DecoNetwork MCP server](servers/deconetwork/) — Read production orders, mark orders produced or shipped, and add internal notes.
+- [DeepInfra MCP server](servers/deepinfra/) — Run DeepInfra inference, list models and read account rate limits.
+- [DeepL MCP server](servers/deepl/) — Translate, rephrase and correct text, manage glossaries and check usage in DeepL.
+- [Defontana MCP server](servers/defontana/) — Read sales, purchases, stock, receivables and accounting vouchers in Defontana.
+- [Deftship MCP server](servers/deftship/) — Quote rates, track parcels, check balance; create orders, buy labels and void shipments in Deftship.
+- [Delfi PMS MCP server](servers/delfi-pms/) — Read properties, leases, payments, invoices, expenses and maintenance requests in Delfi PMS.
+- [Demio MCP server](servers/demio/) — Read webinars, sessions and participants, and register attendees for a webinar in Demio.
+- [DeployHQ MCP server](servers/deployhq/) — Read projects, servers, deployments, logs and undeployed commits in DeployHQ.
+- [Depot MCP server](servers/depot/) — Inspect Depot builds, CI runs, job logs and Actions runners; retry or cancel CI runs.
+- [Deputy MCP server](servers/deputy/) — See rosters, timesheets, leave and staff in Deputy, and create shifts, leave and memos.
+- [deSEC MCP server](servers/desec/) — Read deSEC domains, DNSSEC keys, zone files and RRsets; create or replace one DNS record set.
+- [Desk365 MCP server](servers/desk365/) — Read Desk365 tickets, conversations, contacts, companies, time entries and knowledge articles.
+- [Deskpro MCP server](servers/deskpro/) — Search tickets, people, organizations and KB articles in Deskpro, and create tickets and replies.
+- [DeskTime MCP server](servers/desktime/) — Read tracked time and projects; create projects and start or stop timers in DeskTime.
+- [Detectify MCP server](servers/detectify/) — Read assets, scans and findings; set a finding's status in Detectify.
+- [Detrack MCP server](servers/detrack/) — Read delivery jobs, depots and routes; create, update and delete jobs in Detrack.
+- [Device Magic MCP server](servers/device-magic/) — Read Device Magic forms, submissions, devices and groups; send and revoke dispatches.
+- [DialMyCalls MCP server](servers/dialmycalls/) — Manage DialMyCalls contacts and groups; read broadcasts; send text and voice broadcasts on approval.
+- [Dialpad MCP server](servers/dialpad/) — Read calls, transcripts, AI call recaps, contacts, call centers and users in Dialpad.
+- [DicksonOne MCP server](servers/dicksonone/) — List alerts and data loggers, count active alerts, and acknowledge alerts in DicksonOne.
+- [dilisense MCP server](servers/dilisense/) — Screen people and companies against sanction, PEP and adverse media lists in dilisense.
+- [Dinero MCP server](servers/dinero/) — Read invoices, contacts, products, ledger entries and balance reports in Dinero.
+- [Directo MCP server](servers/directo/) — Read customers, items, stock levels, orders and invoices in Directo.
+- [Discord MCP server](servers/discord/) — Read servers, channels, messages and pins; post messages as a bot in Discord.
+- [Discourse MCP server](servers/discourse/) — Search topics and posts; create topics, reply and mark notifications read in Discourse.
+- [DispatchTrack MCP server](servers/dispatchtrack/) — Read routes, dispatches and vehicles; create routes and dispatch guides in DispatchTrack.
+- [Disqus MCP server](servers/disqus/) — Read forums, threads and comments; approve, spam or delete comments and close threads in Disqus.
+- [Disruptive Technologies MCP server](servers/disruptive-technologies/) — Read sensors, events, projects and access; update device labels in Disruptive Technologies.
+- [Dixa MCP server](servers/dixa/) — Read conversations, customers and queues; add notes, tags and status changes in Dixa.
+- [dkPlus MCP server](servers/dkplus/) — Search customers, list invoices and ledger accounts, and report monthly sales in dkPlus.
+- [DNSimple MCP server](servers/dnsimple/) — MCP server for DNSimple — domains, DNS zone records, availability, pricing and contacts.
+- [Docketwise MCP server](servers/docketwise/) — Read contacts, matters, invoices and documents; create contacts, matters and notes in Docketwise.
+- [Docparser MCP server](servers/docparser/) — Run Docparser parsers: import documents by URL or upload, check status, read parsed results.
+- [DocRaptor MCP server](servers/docraptor/) — Turn HTML or a live URL into polished PDF and Excel files — hosted downloads, async jobs, history.
+- [Docsumo MCP server](servers/docsumo/) — Read documents, extracted fields and cases; upload documents from a URL in Docsumo.
+- [Documenso MCP server](servers/documenso/) — Read and send documents for signature — templates, recipients, fields and folders.
+- [Document360 MCP server](servers/document360/) — Read and search articles and categories; create, update and publish articles in Document360.
+- [Documint MCP server](servers/documint/) — List and read templates; merge field values into PDF documents in Documint.
+- [Docupilot MCP server](servers/docupilot/) — Read templates, schemas, versions, folders, deliveries and merge history in Docupilot.
+- [DocuWare MCP server](servers/docuware/) — List cabinets and documents, and read document metadata and index fields in DocuWare.
+- [Dojo MCP server](servers/dojo-payments/) — List payment intents and webhook event types, and summarize payment activity in Dojo.
+- [DojoMesh MCP server](servers/dojomesh/) — Read the weekly timetable, special events, tournaments and membership plans in DojoMesh.
+- [Doklado MCP server](servers/doklado/) — Read documents, bank transactions and organizations; set export status in Doklado.
+- [Dokun MCP server](servers/dokun/) — Read loyalty card customers; add stamps to loyalty cards in Dokun.
+- [Dolibarr MCP server](servers/dolibarr/) — Read third parties, invoices, orders and products; create third parties and contacts in Dolibarr.
+- [Domotz MCP server](servers/domotz/) — Read devices, alerts and audit logs; resolve alerts and set inventory fields in Domotz.
+- [Donately MCP server](servers/donately/) — Read campaigns, donations, donors, subscriptions and forms in Donately.
+- [Donorbox MCP server](servers/donorbox/) — List campaigns, donations, donors, recurring plans and event tickets in Donorbox.
+- [DoorLoop MCP server](servers/doorloop/) — Read DoorLoop properties, units, leases, tenants and payments; create tasks and task updates.
+- [Doppler MCP server](servers/doppler/) — Read projects, configs, secret names, logs and access in Doppler.
+- [Dotdigital MCP server](servers/dotdigital/) — Read campaign summaries, metrics, contacts, unsubscribes and address books in Dotdigital.
+- [Dotypos MCP server](servers/dotypos/) — Read orders, sales reports, stock and reservations; add customers, update products in Dotypos.
+- [DoubleTick MCP server](servers/doubletick/) — Read chats, messages and templates; send WhatsApp messages and tag customers in DoubleTick.
+- [Doxis AI.dp (Klippa DocHorizon) MCP server](servers/klippa-dochorizon/) — Capture invoices, receipts, IDs and bank statements with Doxis AI.dp; split, render, convert files.
+- [DrChrono MCP server](servers/drchrono/) — Read and write DrChrono patients, appointments, offices and clinical notes.
+- [DreamClass MCP server](servers/dreamclass/) — Read students, guardians, classes, attendance, assignments and fees; add notes in DreamClass.
+- [Drip MCP server](servers/drip/) — Read subscribers, campaigns, broadcasts and metrics; write subscribers, tags and events in Drip.
+- [Dropbox MCP server](servers/dropbox/) — Search and read files, list folders, and create, copy or move items in Dropbox.
+- [Dropbox Sign MCP server](servers/dropbox-sign/) — Hosted MCP server for Dropbox Sign — signature requests, templates, and account for AI agents.
+- [Dropcontact MCP server](servers/dropcontact/) — Check credits and enrich contacts with professional emails and company data in Dropcontact.
+- [Drupal MCP server](servers/drupal/) — Read and write Drupal JSON:API nodes, taxonomy terms, users and files.
+- [Dub MCP server](servers/dub/) — Short links with click, lead and sale analytics, customers, tags and the partner programme.
+- [Dwolla MCP server](servers/dwolla/) — Read accounts, customers, transfers, mass payments and alerts in Dwolla.
+- [DynaPictures MCP server](servers/dynapictures/) — List templates and media; generate images from templates and build image links in DynaPictures.
+- [e-Boekhouden MCP server](servers/e-boekhouden/) — Read e-Boekhouden relations, invoices, ledgers, bookings and products; create relations, invoices.
+- [e-conomic MCP server](servers/visma-e-conomic/) — Read invoices, customers, accounts and products, and create draft invoices in e-conomic.
+- [e-Courier MCP server](servers/e-courier/) — Read delivery orders, quotes, customers, drivers, manifests, invoices and payment records.
+- [E-goi MCP server](servers/e-goi/) — Read lists, contacts, campaign reports and suppressions; create contacts and tags in E-goi.
+- [Easy Employer MCP server](servers/easy-employer/) — Read rosters, timesheets, leave and users; create leave requests in Easy Employer.
+- [easybill MCP server](servers/easybill/) — Read customers, documents and time entries, and create customers and tasks in easybill.
+- [EasyBroker MCP server](servers/easybroker/) — List properties, contacts and contact requests; create requests and update contacts in EasyBroker.
+- [Easypay MCP server](servers/easypay-pt/) — Read single payments and ledger report entries in Easypay.
+- [EasyPost MCP server](servers/easypost/) — MCP server for EasyPost — rate shipments, buy & refund labels, track packages, verify addresses.
+- [EasyPractice MCP server](servers/easypractice/) — Read appointment bookings and their pagination data in EasyPractice.
+- [Easyship MCP server](servers/easyship/) — Compare courier rates, track shipments and validate or save addresses in Easyship.
+- [EasyStore MCP server](servers/easystore/) — Read EasyStore orders, products and customers; manage stock, fulfillments and customer records.
+- [EasyWeek MCP server](servers/easyweek/) — Read bookings, slots, staff and customers; add customers, book and change bookings in EasyWeek.
+- [eCellar MCP server](servers/ecellar/) — Read orders, customers, club and stock; add tracking, mark shipped and adjust stock in eCellar.
+- [EchtPost MCP server](servers/echtpost/) — Read and update contacts, check card text fit, and send or cancel postcards in EchtPost.
+- [Ecomail MCP server](servers/ecomail/) — Read lists, subscribers and campaign stats; add subscribers and create drafts in Ecomail.
+- [Ecwid MCP server](servers/ecwid/) — Read store products, orders, customers, categories and coupons; adjust inventory and update orders.
+- [Eden AI MCP server](servers/eden-ai/) — List LLM models and expert features; chat with LLMs and run expert AI models in Eden AI.
+- [eDesk MCP server](servers/edesk/) — Work with eDesk support tickets, replies, internal notes, contacts and sales orders.
+- [EducateMe MCP server](servers/educateme/) — Read courses, learners, scores and feedback; invite learners and schedule webinars in EducateMe.
+- [EducUp MCP server](servers/educup/) — Search courses, manage students, enrollments and groups, and read certificates in EducUp.
+- [eduMe MCP server](servers/edume/) — Read learner progress, courses, teams, users and sent reminders in eduMe.
+- [Edusign MCP server](servers/edusign/) — Read courses, attendance, students, groups and documents; mark attendance in Edusign.
+- [eFaktura SEF MCP server](servers/efaktura-sef/) — Find invoice IDs, review purchase summaries, and accept or reject received invoices in eFaktura SEF.
+- [EffectConnect MCP server](servers/effectconnect/) — Read channels, product selections, products, orders and processes in EffectConnect.
+- [eGestor MCP server](servers/egestor/) — Read contacts, products, sales, receivables and payables; create contacts in eGestor.
+- [Elastic Email MCP server](servers/elastic-email/) — Read stats and contacts; send transactional email and manage list membership in Elastic Email.
+- [Elasticsearch MCP server](servers/elasticsearch/) — Check cluster health, read indices and mappings, and search or count documents in Elasticsearch.
+- [Elation Health MCP server](servers/elation-health/) — Read Elation Health patients, appointments, problems, allergies, medications, notes and vitals.
+- [Elementary POS MCP server](servers/elementary-pos/) — List receipts, stock and customers, edit customers and add stock changes in Elementary POS.
+- [ElevenLabs MCP server](servers/elevenlabs/) — Read voices, models, usage and speech history; delete history items in ElevenLabs.
+- [Elite EXTRA MCP server](servers/elite-extra/) — Read customers, dealers, drivers, vehicles, rates, orders and returns in Elite EXTRA.
+- [Ellibo Rental MCP server](servers/ellibo-rental/) — Read rental items, orders, pickup places and order invoices in Ellibo Rental.
+- [Elvanto MCP server](servers/elvanto/) — Look up people, groups, service rosters, songs, follow-up flows and giving in Elvanto.
+- [Emailable MCP server](servers/emailable/) — Verify email addresses with Emailable one by one or in batches, and read credits and batch results.
+- [Emailchef MCP server](servers/emailchef/) — Read lists, contacts, campaign stats; add contacts; draft, schedule and send campaigns and SMS.
+- [EmailOctopus MCP server](servers/emailoctopus/) — Manage lists, contacts and campaigns, and read campaign performance reports on EmailOctopus.
+- [Emitti MCP server](servers/emitti/) — Issue, check and cancel NFS-e and NFC-e fiscal notes, and replace NFS-e notes, in Emitti.
+- [Emma MCP server](servers/emma/) — Read audiences, groups, mailings and campaign results without sending email or changing contacts.
+- [Employment Hero MCP server](servers/employment-hero/) — Read employees, leave, rostered shifts, timesheets, teams and departments in Employment Hero.
+- [Employment Hero Payroll MCP server](servers/keypay/) — Read Employment Hero Payroll pay runs, payslips, timesheets and leave; approve or decline leave.
+- [Enboarder MCP server](servers/enboarder/) — Read workflows, forms and brands; launch, update and cancel workflows in Enboarder.
+- [Enchant MCP server](servers/enchant/) — Work with Enchant help desk tickets: list, read, reply, add notes and labels, manage customers.
+- [Encharge MCP server](servers/encharge/) — Manage Encharge people, tags, segments and fields, and track events for email automation.
+- [Encircle MCP server](servers/encircle/) — Read property claims, rooms, moisture readings and photos, and add notes in Encircle.
+- [Enerflo MCP server](servers/enerflo/) — Read customers, installs, tasks and notes; add leads and notes in Enerflo.
+- [EngageBay MCP server](servers/engagebay/) — Read contacts, deals, tasks and tickets; create or update contacts, and add notes in EngageBay.
+- [Engagedly MCP server](servers/engagedly/) — Read employees, learning progress, certificates and recognition in Engagedly.
+- [Enginemailer MCP server](servers/enginemailer/) — Read Enginemailer subscribers, lists and campaigns; add subscribers, create and send campaigns.
+- [Envoy MCP server](servers/envoy/) — Read desks, rooms, reservations and work schedules; book or cancel reservations in Envoy.
+- [ePoslovanje MCP server](servers/eposlovanje/) — Validate and send e-invoices, track their status and check AMS registration in ePoslovanje.
+- [Epsilon Smart MCP server](servers/epsilon-smart/) — Read e-Shop products and services; summarize inventory balance snapshots in Epsilon Smart.
+- [Equicty MCP server](servers/equicty/) — Read public horse profiles, pedigrees and media of a stable in Equicty.
+- [ERClinic MCP server](servers/erclinic/) — Find agenda times, read appointments; book, confirm and cancel them in ERClinic.
+- [EROAD MCP server](servers/eroad/) — List vehicles, positions, drivers and geofences; summarize North America HOS violations in EROAD.
+- [Erply MCP server](servers/erply/) — Read products, stock, sales and customers; save products, customers, orders and offers in Erply.
+- [ERPNext MCP server](servers/erpnext/) — List and get records of any DocType, create draft records and update fields in ERPNext.
+- [eSignatures MCP server](servers/esignatures-io/) — Read templates and contracts; create, send and edit contracts in eSignatures.
+- [EspoCRM MCP server](servers/espocrm/) — Search and read records; create and update records in EspoCRM.
+- [eSputnik MCP server](servers/esputnik/) — Read contacts, segments, broadcasts and balances; add or update contacts in eSputnik.
+- [EstatePrime MCP server](servers/estateprime/) — Read listings, contacts, tasks and users; create tasks in EstatePrime.
+- [Estuary Flow MCP server](servers/estuary-flow/) — Inspect Estuary Flow captures, materializations, collections and stats.
+- [eTermin MCP server](servers/etermin/) — List calendars, slots and appointments; book and delete appointments in eTermin.
+- [Eurosender MCP server](servers/eurosender/) — Quote, book and cancel parcel shipments, track them and get their labels in Eurosender.
+- [Evenium MCP server](servers/evenium/) — Read Evenium events, guests, contacts and hotels; register guests and update contacts and statuses.
+- [Eventbrite MCP server](servers/eventbrite/) — Manage Eventbrite events, ticket classes, venues and discounts; read attendees, orders and reports.
+- [Eventee MCP server](servers/eventee/) — Read an Eventee event's program, participants and reviews; create sessions, speakers; invite.
+- [eventOne MCP server](servers/eventone/) — Read events, programmes, speakers, registration orders, tickets and attendance in eventOne.
+- [Eventzilla MCP server](servers/eventzilla/) — Read Eventzilla events, tickets, orders, attendees and users; open or close ticket sales.
+- [everbill MCP server](servers/everbill/) — Read and create bills, customers and articles, and send bills by email in everbill.
+- [Everhour MCP server](servers/everhour/) — Start and stop timers, log and edit time records, search tasks and projects in Everhour.
+- [Evobulut MCP server](servers/evobulut/) — Read customers, stock, invoices, orders and leads; create company cards and tasks in Evobulut.
+- [Evrotrust MCP server](servers/evrotrust/) — Check a person's signing readiness and the status of a signing transaction in Evrotrust.
+- [Exact Officient MCP server](servers/officient/) — Read people, teams, leave, contracts, company cars and assets in Exact Officient.
+- [ExakTime / Arcoro MCP server](servers/exaktime/) — MCP server for Arcoro and ExakTime — workforce data, jobs, cost codes and locations.
+- [Exely MCP server](servers/exely/) — Read hotel bookings, rooms, cancellation rules and daily occupancy in Exely.
+- [Exoscale MCP server](servers/exoscale/) — Inspect Exoscale: instances, volumes, SKS, DNS, IPs, quotas and usage; start, stop, reboot VMs.
+- [Exotel MCP server](servers/exotel/) — Read calls, SMS and ExoPhones; send SMS and connect calls in Exotel.
+- [ExpenseIn MCP server](servers/expensein/) — Read expenses, invoices, receipts and card transactions, and add expenses or notes in ExpenseIn.
+- [ExpenseOnDemand MCP server](servers/expenseondemand/) — Read exports, payroll totals and users; add, update or deactivate employees in ExpenseOnDemand.
+- [Expensify MCP server](servers/expensify/) — List policies, export and download reports, create expenses in Expensify.
+- [Extensiv MCP server](servers/extensiv/) — Read Extensiv warehouse records, create outbound orders and cancel eligible orders.
+- [eyworks MCP server](servers/eyworks/) — Read companies, nurseries, rooms, employees, children and availability in eyworks.
+- [EZ Texting MCP server](servers/ez-texting/) — Read messages, contacts and campaign reports; send texts and add contacts in EZ Texting.
+- [EZRentOut MCP server](servers/ezrentout/) — MCP server for EZRentOut — rental orders, assets, customers, inventory and work orders.
+- [F-sąskaita MCP server](servers/f-saskaita/) — Read invoices, expenses and PDFs; create invoices and record expenses in F-sąskaita.
+- [Factura.com MCP server](servers/factura-com/) — Read CFDIs, clients and SAT status; create CFDIs, e-mail or cancel them in Factura.com.
+- [FacturaDirecta MCP server](servers/facturadirecta/) — Read invoices, bills, contacts and reports; create contacts and draft invoices in FacturaDirecta.
+- [Facturalia MCP server](servers/facturalia/) — Create invoices and credit notes; check whether invoices are sent and paid in Facturalia.
+- [Facturama MCP server](servers/facturama/) — Read CFDI invoices, clients, products and SAT codes; create clients and products in Facturama.
+- [Facturapi MCP server](servers/facturapi/) — Read customers, invoices and receipts; create customers, products and draft invoices in Facturapi.
+- [Facture App MCP server](servers/facture-app/) — Stamp, cancel and list CFDI invoices, and manage clients and products in Facture App.
+- [Facturis Online MCP server](servers/facturis-online/) — Read invoices, clients, products and stock; create clients and invoices in Facturis Online.
+- [Faktuo MCP server](servers/faktuo/) — Create invoice, proforma, quote and credit-note PDFs in Faktuo.
+- [Fakturoid MCP server](servers/fakturoid/) — Read invoices, expenses and subjects; create and update customers and suppliers in Fakturoid.
+- [Fakturownia MCP server](servers/fakturownia/) — Read invoices, expenses, clients, products and bank payments in Fakturownia.
+- [Fakturowo MCP server](servers/fakturowo/) — Read invoices, clients and products in Fakturowo; create documents and update payment status.
+- [fal.ai MCP server](servers/falai/) — Run fal.ai models, poll the inference queue and read model schemas.
+- [Famly MCP server](servers/famly/) — Review Famly sites, staff, invoices and payments through its public API.
+- [FAN Courier MCP server](servers/fan-courier/) — Track AWB shipments, read shipping slips and list services in FAN Courier.
+- [Farmbrite MCP server](servers/farmbrite/) — Read Farmbrite livestock, crops, tasks, inventory and orders; log records and tasks.
+- [FastBill MCP server](servers/fastbill/) — Read FastBill customers, invoices, estimates, expenses; create customers, invoices, projects.
+- [Fathom Analytics MCP server](servers/fathom-analytics/) — Query Fathom Analytics sites, stats, current visitors and events, and manage sites and events.
+- [Fatture in Cloud MCP server](servers/fatture-in-cloud/) — Read invoices, clients, suppliers and cashbook; create invoices and clients in Fatture in Cloud.
+- [Fature.al MCP server](servers/fature-al/) — Read invoices, clients, products, and sales summaries in Fature.al.
+- [Faveo Helpdesk MCP server](servers/faveo-helpdesk/) — Read and search tickets; reply, add internal notes and open tickets in Faveo Helpdesk.
+- [Featurebase MCP server](servers/featurebase/) — Read boards, posts and comments; create posts and comments in Featurebase.
+- [Feed API MCP server](servers/feed-api/) — Read products, stock, suppliers, orders and shipments in Feed API.
+- [FeedB MCP server](servers/feedb/) — Read collected feedback with ratings, categories and sentiment, newest first, in FeedB.
+- [FeedLetter MCP server](servers/feedletter/) — List surveys, votes and feedback; create surveys and read Wall of Love items in FeedLetter.
+- [Feefo MCP server](servers/feefo/) — Read Feefo service, product and NPS reviews and ratings; reply to reviews.
+- [Feegow MCP server](servers/feegow/) — Read clinic appointments, patients and finances; manage bookings and patient registration.
+- [Fennoa MCP server](servers/fennoa/) — Read accounting periods, ledger entries, VAT codes and budgets in Fennoa.
+- [FenoFin MCP server](servers/fenofin/) — Read trial balances, invoices and projects; create customers and draft invoices in FenoFin.
+- [Fergus MCP server](servers/fergus/) — Read jobs, quotes, customer invoices and enquiries; create customers, tasks and notes in Fergus.
+- [FGO MCP server](servers/fgo/) — Read invoice status, articles and warehouses; issue invoices and add courier tracking in FGO.
+- [FieldAware MCP server](servers/fieldaware/) — Read jobs, customers, contacts and invoices; create customers, create or update jobs in FieldAware.
+- [FieldClimate MCP server](servers/fieldclimate/) — Read weather station data, sensors, farms, fields and crop zones in FieldClimate.
+- [FieldPulse MCP server](servers/fieldpulse/) — Read FieldPulse customers, jobs, estimates, invoices, assets and projects; create and update jobs.
+- [Fieldwire MCP server](servers/fieldwire/) — Read Fieldwire projects, tasks, plans, forms, RFIs and submittals; create and update tasks.
+- [Fiix MCP server](servers/fiix/) — Find, count and read work orders, assets, purchase orders and accounts in Fiix.
+- [Fiken MCP server](servers/fiken/) — Read invoices, bills, contacts, ledger and bank balances; create drafts and contacts in Fiken.
+- [Fillout MCP server](servers/fillout/) — Read Fillout forms and submissions, export responses, and create submissions and webhooks.
+- [Finale Inventory MCP server](servers/finale-inventory/) — Read Finale Inventory products, stock, orders and shipments; create draft purchase orders.
+- [Financial Cents MCP server](servers/financial-cents/) — Read clients, contacts and projects; add clients, contacts and template projects in Financial Cents.
+- [Finch MCP server](servers/finch/) — Read directory, employment, payments, pay statements, deductions and documents in Finch.
+- [Findmyshift MCP server](servers/findmyshift/) — Read shifts, staff and time off; approve time off and clock staff in or out in Findmyshift.
+- [Findymail MCP server](servers/findymail/) — Find work emails and phones, verify addresses, search leads and read credits in Findymail.
+- [FinerWorks MCP server](servers/finerworks/) — Read FinerWorks orders, inventory, catalog, prices and shipping quotes; never submits an order.
+- [Finnhub MCP server](servers/finnhub/) — Quotes, company profiles, fundamentals, earnings and IPO calendars, plus market and company news.
+- [Fireberry MCP server](servers/fireberry/) — Read CRM object types, fields and records; create and update records in Fireberry.
+- [Fireflies MCP server](servers/fireflies/) — Read meeting transcripts, summaries and AskFred threads, and rename meetings in Fireflies.
+- [FireText MCP server](servers/firetext/) — Read FireText credit, messages and reports; send an SMS to up to 10 numbers; manage opt-outs.
+- [Fireworks AI MCP server](servers/fireworks/) — Inspect Fireworks AI models, deployments, datasets and fine-tuning jobs.
+- [Firmao MCP server](servers/firmao/) — Read customers, tasks, transactions and opportunities, and create customers or notes in Firmao.
+- [FirstPromoter MCP server](servers/firstpromoter/) — Read promoters, referrals, commissions and payouts; approve commissions in FirstPromoter.
+- [FiscalHub MCP server](servers/fiscalhub/) — Read NF-e XML and NCM tax data, simulate totals, issue and cancel NF-e and NFC-e in FiscalHub.
+- [Fiscalo MCP server](servers/fiscalo/) — Read and create customers, items and draft invoices in Fiscalo.
+- [fiskaly MCP server](servers/fiskaly/) — Read SIGN DE systems, clients, transactions, and export jobs in fiskaly.
+- [Fitbit MCP server](servers/fitbit/) — Read Fitbit profile, activity, sleep, heart rate and device data.
+- [fitDEGREE MCP server](servers/fitdegree/) — Read locations, classes, sessions, bookings, members, sales and staff in fitDEGREE.
+- [Fitssey MCP server](servers/fitssey/) — Read Fitssey schedules, class capacity, stock, pass pricing, sales and attendance reports.
+- [Flagsmith MCP server](servers/flagsmith/) — Read flags, segments and audit logs; switch flags on or off in Flagsmith.
+- [Fleetio MCP server](servers/fleetio/) — Read Fleetio vehicles, work orders, service, issues, inspections, fuel, parts; log issues, meters.
+- [flespi MCP server](servers/flespi/) — Read devices, telemetry, messages and geofences; create and update devices in flespi.
+- [Flex HR MCP server](servers/flex-hr/) — Read employees, departments, work schedules, clock events, time off and holidays in Flex HR.
+- [Flexie CRM MCP server](servers/flexie-crm/) — Read contacts, leads, deals and tasks; create leads, notes and tasks, update deals in Flexie CRM.
+- [Float MCP server](servers/float/) — Read people, projects, allocations and time off; log hours in Float.
+- [Flodesk MCP server](servers/flodesk/) — Read subscribers and campaigns, and change subscriber segments and webhooks in Flodesk.
+- [FlowAccount MCP server](servers/flowaccount/) — Read invoices, receipts, expenses and contacts; create and update contacts in FlowAccount.
+- [Flowlu MCP server](servers/flowlu/) — List, create and update CRM opportunities, accounts and tasks; log time in Flowlu.
+- [FluentCRM MCP server](servers/fluentcrm/) — Read contacts, tags, lists and campaigns; create and update contacts in FluentCRM.
+- [Fly.io MCP server](servers/flyio/) — List apps, machines and volumes; read machine details; start or stop machines in Fly.io.
+- [Focus NFe MCP server](servers/focus-nfe/) — Read NFe, NFC-e and NFS-e status, received invoices and CNPJ data in Focus NFe.
+- [Folk MCP server](servers/folk/) — Read and write Folk CRM people, companies, groups and notes.
+- [Follow Up Boss MCP server](servers/follow-up-boss/) — Search Follow Up Boss leads, review calls and deals, and add notes, tasks and deal updates.
+- [Formbricks MCP server](servers/formbricks/) — Read survey responses and manage contacts, webhooks, teams and organisation users.
+- [Formcarry MCP server](servers/formcarry/) — Read forms, submissions and webhook deliveries; mark submissions as spam in Formcarry.
+- [Formcrafts MCP server](servers/formcrafts/) — List forms, responses and uploaded files, and read text files in Formcrafts.
+- [Formitize MCP server](servers/formitize/) — Read jobs, form templates, submitted forms and assets; create and update CRM tasks in Formitize.
+- [Forms On Fire / Appenate MCP server](servers/forms-on-fire/) — Read mobile forms, entries, users and tasks; create confirmed draft or sent tasks for field workers.
+- [Formspark MCP server](servers/formspark/) — List forms and submissions, and create or update forms and their notifications in Formspark.
+- [Formspree MCP server](servers/formspree/) — Read submissions, review spam and inspect the fields of a Formspree form.
+- [Formstack MCP server](servers/formstack/) — Browse Formstack forms, submissions and webhooks, search responses, and create submissions.
+- [Fourthwall MCP server](servers/fourthwall/) — Read orders, products, members and donations; set products sold out or hidden in Fourthwall.
+- [Foxentry MCP server](servers/foxentry/) — Validate companies, e-mails, addresses, names and phones; search for matches in Foxentry.
+- [Foxy.io MCP server](servers/foxyio/) — Read Foxy transactions, subscriptions, customers, carts and coupons; update customers and subs.
+- [Frase MCP server](servers/frase/) — Read sites, content, audits and search data, and start research or audits in Frase.
+- [FreeAgent MCP server](servers/freeagent/) — Read FreeAgent contacts, invoices, bills, banking and reports; add contacts, draft invoices, time.
+- [freee MCP server](servers/freee/) — Read deals, invoices, manual journals, bank lines and reports; create partners and deals in freee.
+- [FreeFinance MCP server](servers/freefinance/) — Read invoices, customers, bank lines and VAT rates; create drafts and customers in FreeFinance.
+- [Freelo MCP server](servers/freelo/) — Read projects, tasks, comments and work reports; create tasks, add comments, finish tasks in Freelo.
+- [FreightSimple MCP server](servers/freightsimple/) — Quote and book shipments, upload customs documents and track status in FreightSimple.
+- [Freightview MCP server](servers/freightview/) — Rate, book and cancel LTL, parcel and truckload shipments, and track them in Freightview.
+- [Freshchat MCP server](servers/freshchat/) — Find customers, read conversations and messages, list agents and groups, send replies in Freshchat.
+- [Freshdesk MCP server](servers/freshdesk/) — Read tickets, contacts, companies, agents and groups; create, update and reply to tickets.
+- [FreshLearn MCP server](servers/freshlearn/) — Read members, enrollments, completions and payments; enroll and unenroll members in FreshLearn.
+- [Freshly Inventory MCP server](servers/freshly-inventory/) — Read batches and assignments; create, update and assign batches in Freshly Inventory.
+- [Freshsales MCP server](servers/freshsales/) — Manage Freshsales contacts, accounts, deals, tasks and appointments; add notes.
+- [Freshservice MCP server](servers/freshservice/) — Read tickets, assets, changes and articles; create and update tickets and add notes in Freshservice.
+- [Friendbuy MCP server](servers/friendbuy/) — Read referral analytics, loyalty balances and coupons, and record purchases in Friendbuy.
+- [Fundraise Up MCP server](servers/fundraise-up/) — Read campaigns, donations, recurring plans and supporters in Fundraise Up.
+- [Funraise MCP server](servers/funraise/) — Read Funraise supporters, donations, recurring gifts and forms; add notes, tasks and supporters.
+- [Furgonetka MCP server](servers/furgonetka/) — Check carriers, packages and tracking, price and validate shipments, and save drafts in Furgonetka.
+- [fynk MCP server](servers/fynk/) — Read documents, parties and templates; create draft documents and archive them in fynk.
+- [Galaxy Digital MCP server](servers/galaxy-digital/) — Read volunteer needs, sign-ups, logged hours, users and agencies in Galaxy Digital.
+- [Gallabox MCP server](servers/gallabox/) — Read contacts, templates and message status; send WhatsApp messages in Gallabox.
+- [Gandi MCP server](servers/gandi/) — List domains and expiry dates; read, create and update LiveDNS records in Gandi.
+- [GanttPRO MCP server](servers/ganttpro/) — Read projects, tasks and time logs; create and update tasks; add comments and links in GanttPRO.
+- [GatherUp MCP server](servers/gatherup/) — Read locations, online reviews and feedback; reply to reviews in GatherUp.
+- [Gavel MCP server](servers/gavel/) — List workflows and variables; create sessions and list session documents in Gavel.
+- [Gelato MCP server](servers/gelato/) — Browse the Gelato catalog, prices, orders and shipping; quote, create draft orders and products.
+- [Gem MCP server](servers/gem/) — Read jobs, applications, candidates, interviews and CRM notes; add candidate notes in Gem.
+- [Geoapify MCP server](servers/geoapify/) — Geocode, reverse-geocode, autocomplete, route and search places.
+- [Geocodio MCP server](servers/geocodio/) — Geocode and reverse-geocode addresses, measure distances, and manage lists in Geocodio.
+- [GetAccept MCP server](servers/getaccept/) — Read documents, signing status, templates and contacts; create drafts and comments in GetAccept.
+- [Getfly CRM MCP server](servers/getfly-crm/) — MCP server for Getfly CRM — customers, opportunities, orders, tickets and tasks.
+- [Getform MCP server](servers/getform/) — Read form submissions and submit new entries in Getform.
+- [GetResponse MCP server](servers/getresponse/) — Manage GetResponse contacts, campaigns, newsletters and autoresponders.
+- [GHN MCP server](servers/ghn/) — Quote shipping fees, track orders, and create or cancel shipping orders in GHN.
+- [Ghost MCP server](servers/ghost/) — Read posts, members and tiers; create draft posts and edit post text in Ghost.
+- [GHTK MCP server](servers/ghtk/) — Quote fees, check addresses and order status, and create or cancel shipping orders in GHTK.
+- [Gift Up! MCP server](servers/gift-up/) — Read Gift Up! gift cards, orders, items, promotions and transactions (read-only, codes masked).
+- [Giftbit MCP server](servers/giftbit/) — Browse reward brands, order and cancel rewards, resend emails and check balances in Giftbit.
+- [Ginesys MCP server](servers/ginesys-erp/) — Look up items; create sales orders; reserve and cancel order stock in Ginesys.
+- [Gingr MCP server](servers/gingr/) — Read Gingr reservations, owners, pets, check-ins, invoices and timeclock for your pet-care business.
+- [GitBook MCP server](servers/gitbook/) — Read spaces, collections, pages and content; search docs and manage GitBook organization spaces.
+- [GitHub MCP server](servers/github/) — Read repositories, pull requests, issues and CI runs; create issues and comments in GitHub.
+- [GitLab MCP server](servers/gitlab/) — Read projects, issues, merge requests and pipelines; create issues and comments in GitLab.
+- [Givebutter MCP server](servers/givebutter/) — Read campaigns, donations, donors, funds, pledges and payouts in Givebutter.
+- [Givecloud MCP server](servers/givecloud/) — Read supporters, contributions, recurring donations, fundraising products and feed posts.
+- [GivingFuel MCP server](servers/givingfuel/) — Read GivingFuel forms, donations, transactions, recurring gifts and donors; manage coupons.
+- [Gladly MCP server](servers/gladly/) — Find customers, read conversations, items and tasks; add internal notes in Gladly.
+- [GlockApps MCP server](servers/glockapps/) — Read inbox placement test reports and seed addresses; create manual tests in GlockApps.
+- [Glue Up MCP server](servers/glue-up/) — Read Glue Up events, memberships, contacts, organizations and finance records.
+- [Go2Clock MCP server](servers/go2clock/) — Read clock records, timesheets and rotas; change employees and rotas, add clock records in Go2Clock.
+- [GoAffPro MCP server](servers/goaffpro/) — Read affiliates, orders, payouts and traffic; set affiliate status and add coupons in GoAffPro.
+- [GoAudits MCP server](servers/goaudits/) — Read audit summaries, audit details, checklists, locations and action plans in GoAudits.
+- [GoCanvas MCP server](servers/gocanvas/) — Read GoCanvas forms, submissions, users, dispatches and reference data; create dispatches.
+- [GoDataFeed MCP server](servers/godatafeed/) — Read feeds and orders; acknowledge orders, record shipments and update status in GoDataFeed.
+- [GoFormz MCP server](servers/goformz/) — Read GoFormz templates, forms, groups and data sources; create and update forms and rows.
+- [GoFundMe Pro MCP server](servers/classy/) — Read campaigns, donations, supporters, recurring plans and fundraising pages in GoFundMe Pro.
+- [Gomag MCP server](servers/gomag/) — Read products, orders, customers, AWBs, offers, reviews and loyalty points in Gomag.
+- [Good Grants MCP server](servers/good-grants/) — Read applications, rounds, funds and leaderboards; tag applications in Good Grants.
+- [Gooten MCP server](servers/gooten/) — Browse the Gooten catalog, stock, shipping and price quotes; search orders and cancel items.
+- [GoPay MCP server](servers/gopay/) — Read payments, refunds, payment methods and clearings in GoPay.
+- [Gorelo MCP server](servers/gorelo/) — Read tickets, devices, alerts and invoices; create tickets, add comments, log time in Gorelo.
+- [Gorgias MCP server](servers/gorgias/) — Read tickets, messages, customers, macros and tags in Gorgias.
+- [GorillaDesk MCP server](servers/gorilladesk/) — Read customers, jobs, invoices and schedules; create leads and update customers in GorillaDesk.
+- [GoSweetSpot MCP server](servers/gosweetspot/) — Get rates, track shipments, check addresses; save orders and delete shipments in GoSweetSpot.
+- [GoTable MCP server](servers/gotable/) — Read availability, reservations, guests; create, change, cancel bookings; add notes in GoTable.
+- [GoTo Webinar MCP server](servers/goto-webinar/) — Read webinars, registrants and attendees; register people and schedule webinars in GoTo Webinar.
+- [GovDelivery MCP server](servers/govdelivery/) — Read topics, subscribers and bulletins; set subscriber topics and send bulletins in GovDelivery.
+- [GPS Insight MCP server](servers/gps-insight/) — Read vehicles, positions, idle time, fault codes, driving scores and alerts in GPS Insight.
+- [Grafana MCP server](servers/grafana/) — Search dashboards, query data sources, list alert rules; add annotations in Grafana.
+- [Granatum MCP server](servers/granatum/) — Read accounts, transactions, charges and reports; create and update transactions in Granatum.
+- [Greenhouse MCP server](servers/greenhouse/) — Read jobs, candidates, applications, interviews, scorecards and offers in Greenhouse.
+- [GreenRope MCP server](servers/greenrope/) — Search contacts, groups and CRM activities; add contacts and activities in GreenRope.
+- [Gripp MCP server](servers/gripp/) — Read projects, invoices, hours and contacts; register hours, create tasks in Gripp.
+- [Groove MCP server](servers/groove-hq/) — Read Groove shared-inbox conversations, contacts, agents and tags; close, assign, snooze and tag.
+- [Groq MCP server](servers/groq/) — Run chat completions, manage batch jobs and files, and list models in Groq.
+- [Growave MCP server](servers/growave/) — Read VIP tiers, rewards, reviews, questions and wishlists in Growave.
+- [GrowSurf MCP server](servers/growsurf/) — Read referral campaigns, participants and rewards; add or update participants in GrowSurf.
+- [Guesty MCP server](servers/guesty/) — Read listings, calendars, reservations, guests, tasks and inbox; create tasks in Guesty.
+- [Gumlet MCP server](servers/gumlet/) — Read workspaces, assets and analytics; add videos from URLs and manage playlists in Gumlet.
+- [Gumroad MCP server](servers/gumroad/) — Read products, sales, subscribers and offer codes; verify, enable and disable product licenses.
+- [Gupshup MCP server](servers/gupshup/) — Read WhatsApp templates, business profile and blocked users; send texts in Gupshup.
+- [Gupy MCP server](servers/gupy/) — Read jobs, application summaries and recruitment steps in Gupy.
+- [Guru MCP server](servers/guru/) — Search and read cards, list collections and create team cards in Guru.
+- [GymMaster MCP server](servers/gymmaster/) — Read KPI figures, standard reports and dashboard widgets in GymMaster.
+- [Hailey HR MCP server](servers/hailey-hr/) — Read employees, employments, time off, reported time and job ads in Hailey HR.
+- [Halaxy MCP server](servers/halaxy/) — Read Halaxy patients, appointments, slots and invoices; create patients, appointments and notes.
+- [HaloPSA MCP server](servers/halopsa/) — Read tickets, clients, assets and invoices; create and update tickets, add notes in HaloPSA.
+- [HammerTech MCP server](servers/hammertech/) — Read projects, inspections, issues, incidents, permits and site sign-ins in HammerTech.
+- [Handoff MCP server](servers/handoff/) — List and read construction estimates and AI presets, with takeoff file links, in Handoff.
+- [Handwrytten MCP server](servers/handwrytten/) — Read cards, fonts and orders; manage recipient and default sender addresses in Handwrytten.
+- [Happily.ai MCP server](servers/happily-ai/) — Read members, survey responses and recognition; send recognition in Happily.ai.
+- [HappyFox MCP server](servers/happyfox/) — Triage HappyFox tickets, contacts and KB articles, run reports, and reply or add private notes.
+- [HappyScribe MCP server](servers/happyscribe/) — Read transcription and export status; start, rename, export or delete transcriptions in HappyScribe.
+- [Haravan MCP server](servers/haravan/) — Read orders, products, customers, stock and collections; adjust stock in Haravan.
+- [Harvest MCP server](servers/harvest/) — Read time entries, projects, clients, tasks and invoices; log and update tracked time.
+- [HDPhotoHub MCP server](servers/hdphotohub/) — Manage HDPhotoHub sites, clients, orders and media for real estate photography.
+- [Health Gorilla MCP server](servers/health-gorilla/) — Query Health Gorilla FHIR patients, conditions, medications and lab results.
+- [Healthchecks.io MCP server](servers/healthchecksio/) — Manage cron/heartbeat checks, read pings and flips, pause/resume/delete on Healthchecks.io.
+- [Healthie MCP server](servers/healthie/) — Hosted MCP server for the Healthie EHR & telehealth API: patients, appointments, charting, tasks.
+- [Heartland Retail MCP server](servers/heartland-retail/) — Read items, stock, customers and sales orders; create and update customers in Heartland Retail.
+- [Helicone MCP server](servers/helicone/) — Query requests, sessions, user metrics and prompts; add feedback and properties in Helicone.
+- [Hello Club MCP server](servers/hello-club/) — Read Hello Club members, events, bookings and transactions; add members and charges.
+- [helloCash MCP server](servers/hellocash/) — List invoices, articles, customers and cashbook entries in helloCash
+- [Help Scout MCP server](servers/help-scout/) — Read conversations, threads and customers; add notes and change status in Help Scout.
+- [HelpCrunch MCP server](servers/helpcrunch/) — Manage HelpCrunch chats, customers, agents and knowledge-base articles.
+- [HelpDocs MCP server](servers/helpdocs/) — Search and read articles and reader stats; create and publish article drafts in HelpDocs.
+- [Helpjuice MCP server](servers/helpjuice/) — Search and read articles and categories; create and update articles in Helpjuice.
+- [HelpSpot MCP server](servers/helpspot/) — Search and read requests; create requests and add notes or assignments in HelpSpot.
+- [Helpwise MCP server](servers/helpwise/) — Read Helpwise conversations, contacts, tags and reports; note, tag, assign, close; send one email.
+- [HERO Software MCP server](servers/hero-software/) — Read contacts, projects, documents and log entries, and run read-only queries in HERO Software.
+- [HetrixTools MCP server](servers/hetrixtools/) — Read uptime monitors, downtimes, blacklist reports and metrics; pause monitors in HetrixTools.
+- [Hetzner Cloud MCP server](servers/hetzner-cloud/) — Servers, volumes, networks, firewalls, load balancers, pricing and safe power operations.
+- [Hexnode MCP server](servers/hexnode/) — Read devices, users and policies; scan, lock, restart devices and install apps in Hexnode.
+- [HeyGen MCP server](servers/heygen/) — Check credits, browse avatars and voices, render and read talking-avatar videos in HeyGen.
+- [Heymarket MCP server](servers/heymarket/) — Read inboxes, contacts, conversations, messages and lists; send SMS or MMS in Heymarket.
+- [Hiboutik MCP server](servers/hiboutik/) — Read Hiboutik products, stock, customers, sales and turnover; edit customers and sale comments.
+- [Hike POS MCP server](servers/hike-pos/) — Read sales, products, stock, customers and register closures; create customers in Hike.
+- [Hint Health MCP server](servers/hint-health/) — Read Hint Health patients, memberships, plans, invoices and payments for direct primary care.
+- [Hireflix MCP server](servers/hireflix/) — Read positions and interviews, invite candidates, and share or archive interviews in Hireflix.
+- [HireHop MCP server](servers/hirehop/) — Read rental jobs, projects, late returns, contacts, inventory catalogs, depots and notes.
+- [Hive MCP server](servers/hive/) — Read projects, tables and actions; search actions; create, update and comment on actions in Hive.
+- [Hiveage MCP server](servers/hiveage/) — Manage Hiveage clients, invoices, estimates and payments; send invoices and record payments.
+- [Hiver MCP server](servers/hiver/) — Read shared inboxes and conversations, update conversations, and save reply drafts in Hiver.
+- [HOA.to MCP server](servers/hoa-to/) — Read units, owners, charges and requests, and record payments and violations in HOA.to.
+- [hobex MCP server](servers/hobex/) — Read PayByLink records and payment orders in hobex.
+- [Hobok MCP server](servers/hobok/) — Read invoices, customers and products; issue invoices and record payments in Hobok.
+- [Holded MCP server](servers/holded/) — Read invoices, purchases, contacts, products and ledger entries in Holded.
+- [Holdsport (SportMember) MCP server](servers/holdsport/) — Read teams, members, notes and activities, and set your attendance in Holdsport.
+- [HolidayPitches MCP server](servers/holidaypitches/) — Check pitch availability and bookings; create bookings and update their status in HolidayPitches.
+- [Homebase MCP server](servers/homebase/) — Read Homebase locations, employees, shifts, timecards, labor costs and time clock status.
+- [Homerun MCP server](servers/homerun/) — Read Homerun vacancies, applications, notes and tags; move an application to a stage or add a note.
+- [Honeybadger MCP server](servers/honeybadger/) — Read faults, notices, deploys and uptime sites; resolve faults and comment in Honeybadger.
+- [Honeycomb MCP server](servers/honeycomb/) — Run queries, read datasets, SLOs, triggers and boards, and create markers in Honeycomb.
+- [Hookdeck MCP server](servers/hookdeck/) — Inspect events, attempts and connections; retry events and pause connections in Hookdeck.
+- [Hostaway MCP server](servers/hostaway/) — Manage Hostaway listings, reservations, calendar, guest messages, reviews and tasks.
+- [Hostex MCP server](servers/hostex/) — Read reservations, guests and conversations; send messages and manage tasks in Hostex.
+- [Hostfully MCP server](servers/hostfully/) — Check properties, calendars, leads, quotes, guests and messages in Hostfully, and send replies.
+- [Hosthub MCP server](servers/hosthub/) — Read rentals, channels, rates and calendar events; create, change and delete bookings in Hosthub.
+- [HotelBee MCP server](servers/hotelbee/) — Read reservations, guests, rooms and the reservation change feed in HotelBee.
+- [Hotelogix MCP server](servers/hotelogix/) — Read arrivals, departures, bookings, availability, guests, invoices and payments in Hotelogix.
+- [HotelRunner MCP server](servers/hotelrunner/) — Read HotelRunner reservations, rooms, channels; update availability and prices; confirm or cancel.
+- [Hotjar MCP server](servers/hotjar/) — Read surveys and survey responses in Hotjar.
+- [Hotmart MCP server](servers/hotmart/) — Read sales, commissions and offers; cancel a buyer's subscription in Hotmart.
+- [Housecall Pro MCP server](servers/housecall-pro/) — Manage Housecall Pro customers, jobs, estimates and leads; schedule and dispatch jobs.
+- [Hover MCP server](servers/hover/) — Read jobs, measurements, capture requests and users in Hover.
+- [HQ Rental Software MCP server](servers/hq-rental/) — Read bookings, fleet, rates and invoices; comment on or assign reservations in HQ Rental Software.
+- [HR Partner MCP server](servers/hr-partner/) — Read employees, leave, absences, timesheets, reviews and job listings in HR Partner.
+- [HR WORKS MCP server](servers/hrworks/) — Read persons, organization units, absences, job postings and applications in HR WORKS.
+- [HTML/CSS to Image MCP server](servers/html-css-to-image/) — Render HTML, CSS or URLs to images; read templates and image usage in HTML/CSS to Image.
+- [Hub Planner MCP server](servers/hub-planner/) — Read Hub Planner resources, projects, bookings and timesheets; create clients and time entries.
+- [Hubflo MCP server](servers/hubflo/) — Read contacts, projects, tasks and invoices; create and update contacts and tasks in Hubflo.
+- [HubSpot MCP server](servers/hubspot/) — Search, read, create and update CRM contacts, companies, deals and tickets in HubSpot.
+- [Hugging Face MCP server](servers/huggingface/) — Search the Hub, papers and Spaces; list repo files, credits and notifications in Hugging Face.
+- [Humaans MCP server](servers/humaans/) — Read people, org units and time away, and book time away in Humaans.
+- [Humanforce MCP server](servers/humanforce/) — Read employees, rosters, timesheets, leave requests and clocking status in Humanforce.
+- [Humanitix MCP server](servers/humanitix/) — Read Humanitix events, orders, tickets and live check-in counts, and check tickets in or out.
+- [Hyperping MCP server](servers/hyperping/) — Read monitors and outages; pause healthchecks, acknowledge or resolve outages in Hyperping.
+- [Hypertune MCP server](servers/hypertune/) — Evaluate and inspect your Hypertune feature flags from your AI assistant.
+- [iContact MCP server](servers/icontact/) — Read iContact contacts, lists, campaigns and message stats; add contacts and manage subscriptions.
+- [Icypeas MCP server](servers/icypeas/) — Find and verify emails, scrape profiles and search leads in Icypeas.
+- [Ideal Postcodes MCP server](servers/ideal-postcodes/) — Find addresses by postcode or partial entry; validate emails and phones in Ideal Postcodes.
+- [iDoklad MCP server](servers/idoklad/) — Read invoices, contacts and statistics; create invoices, mark them paid and send them in iDoklad.
+- [IdoSell MCP server](servers/idosell/) — Search orders, products, stock, customers and returns; set order status in IdoSell.
+- [IDX Broker MCP server](servers/idx-broker/) — Read IDX Broker leads, agents, listings and MLS data; create and update leads and notes.
+- [iFirma MCP server](servers/ifirma/) — Read invoices and contractors; issue invoices, record payments, e-mail or send to KSeF in iFirma.
+- [ifthenpay MCP server](servers/ifthenpay/) — List completed payments and summarize gross amounts in ifthenpay.
+- [iGMS MCP server](servers/igms/) — Read calendars, listings and cleaning tasks; change prices, availability and tasks in iGMS.
+- [Ignition MCP server](servers/ignition/) — Read clients, proposals, invoices and payments; create and update clients in Ignition.
+- [ikas MCP server](servers/ikas/) — Read products, orders and customers in ikas.
+- [ImageKit MCP server](servers/imagekit/) — Search and read media files; add or remove tags, move, rename and upload files in ImageKit.
+- [Imker SalesCRM MCP server](servers/imker-salescrm/) — Read products, orders and sales reports; create and change discount codes in Imker SalesCRM.
+- [Imweb MCP server](servers/imweb/) — Read orders, products and members; add tracking numbers and answer inquiries in Imweb.
+- [incident.io MCP server](servers/incidentio/) — Read incidents, follow-ups, alerts, escalations and on-call schedules in incident.io.
+- [Increase MCP server](servers/increase/) — Read-only Increase banking observability plus one safe non-money-moving write, for AI agents.
+- [inFakt MCP server](servers/infakt/) — Read invoices, clients and products; create clients and products, mark invoices paid in inFakt.
+- [Infermedica MCP server](servers/infermedica/) — Run Infermedica symptom checks, diagnosis, triage and condition lookups.
+- [inFlow Inventory MCP server](servers/inflow-inventory/) — Read products, stock, orders and vendors; adjust stock and update products in inFlow Inventory.
+- [Infoplus MCP server](servers/infoplus/) — Read Infoplus warehouses, item stock, order status and inbound shipment notices.
+- [Informer MCP server](servers/informer/) — Read invoices, relations and financial reports; create relations in Informer.
+- [Inngest MCP server](servers/inngest/) — Trace events to function runs to the failing step, and bulk-cancel runs.
+- [InnoVint MCP server](servers/innovint/) — Review winery lots, vessels, analyses and work history; record analyses and add vendors.
+- [InPost ShipX MCP server](servers/inpost-shipx/) — Track parcels, list shipments and dispatch orders, and read statuses in InPost.
+- [Insightly MCP server](servers/insightly/) — Read and write Insightly contacts, organisations, leads, opportunities, tasks and notes.
+- [Instamojo MCP server](servers/instamojo/) — Read Instamojo payment requests, payments and refunds; create payment links and refund payments.
+- [Instatus MCP server](servers/instatus/) — Manage status pages: components, incidents and maintenances; set live component status.
+- [IntakeQ MCP server](servers/intakeq/) — Search clients, appointments, intakes, notes and invoices in IntakeQ, and book or cancel visits.
+- [intelliHR MCP server](servers/intellihr/) — Read intelliHR people, jobs, leave, skills and training; create and update people records.
+- [Interparcel MCP server](servers/interparcel/) — Track parcels, price courier quotes, book orders and add shipments in Interparcel.
+- [Intruder MCP server](servers/intruder/) — Read targets, scans, issues and fixed occurrences; add targets, start or cancel scans in Intruder.
+- [inv.bg MCP server](servers/inv-bg/) — Read inv.bg invoices, clients, items, payments and banking; create clients, items, invoices.
+- [Inventory Now MCP server](servers/inventory-now/) — Read items and orders; create and update items; record, complete and cancel orders in Inventory Now.
+- [Inventory Planner MCP server](servers/inventory-planner/) — Read Inventory Planner forecasts, replenishment and purchase orders; create draft purchase orders.
+- [InventoryMod MCP server](servers/inventorymod/) — Read products, stock, warehouses and orders; create and update products in InventoryMod.
+- [Invoice Maven MCP server](servers/invoice-maven/) — Search existing fiscal documents without creating or cancelling any, in Invoice Maven.
+- [Invoice Ninja MCP server](servers/invoice-ninja/) — Manage Invoice Ninja clients, invoices, quotes, expenses, tasks and projects.
+- [Invoice Office MCP server](servers/invoice-office/) — Read customers, invoices, quotes, products and reminders; create customers in Invoice Office.
+- [Invoiced MCP server](servers/invoiced/) — Read Invoiced customers, invoices, payments, subscriptions; create customers, draft invoices, notes.
+- [Invoices Online MCP server](servers/invoices-online/) — Read clients, balances, invoices and jobcard status; create clients in Invoices Online.
+- [Invoicetronic MCP server](servers/invoicetronic/) — Read companies, invoices, SDI updates, logs and webhooks in Invoicetronic.
+- [InvoiceXpress MCP server](servers/invoicexpress/) — Look up clients, items, invoices and balances; add clients and items in InvoiceXpress.
+- [INWX MCP server](servers/inwx/) — Check domain availability, list domains and DNS zones, change DNS records in INWX.
+- [Inxmail MCP server](servers/inxmail/) — List mailing lists, mailings and recipients, and report campaign performance in Inxmail.
+- [Inzetrooster MCP server](servers/inzetrooster/) — List shifts and groups, and filter for open shifts in Inzetrooster.
+- [IP2Location.io MCP server](servers/ip2location-io/) — Look up IP address location, ISP, ASN and proxy status in IP2Location.io.
+- [ipapi.is MCP server](servers/ipapi-is/) — Look up IP addresses and AS numbers for VPN, proxy, Tor, owner and abuse contact in ipapi.is.
+- [ipdata MCP server](servers/ipdata/) — Look up location, network, company and threat data for IP addresses and ASNs in ipdata.
+- [IPDetective MCP server](servers/ipdetective/) — Check IPDetective usage and investigate IP bot, VPN, proxy, ASN and country signals.
+- [IPQualityScore MCP server](servers/ipqualityscore/) — Check IP, email, phone and URL fraud risk, and read credit balance in IPQualityScore.
+- [IRIS CRM MCP server](servers/iris-crm/) — Read leads, lead notes, merchants and users in IRIS CRM.
+- [iSpring Learn MCP server](servers/ispring-learn/) — Read users, groups, departments, courses, content and enrollments in iSpring Learn.
+- [iyzico MCP server](servers/iyzico/) — Read payment and refund results, and check card BIN information in iyzico.
+- [Jackrabbit Class MCP server](servers/jackrabbit-class/) — Read Jackrabbit Class beta data, create students and add class waitlist entries.
+- [JCC Payment Systems MCP server](servers/jcc-payment-systems/) — Read order statuses and summarize amounts by currency in JCC Payment Systems
+- [Jenkins MCP server](servers/jenkins/) — Read jobs, builds, logs, the build queue and agents; start builds in Jenkins.
+- [Jet HR MCP server](servers/jet-hr/) — Read Jet HR employees, absences, clockings, payroll; create, approve, delete leave; create expenses.
+- [Jina AI MCP server](servers/jina-ai/) — Read web pages, search the web, embed texts and rerank documents in Jina AI.
+- [Jisr MCP server](servers/jisr/) — Read employees, attendance, leave and payroll; create employee records and import device punches.
+- [Jitbit MCP server](servers/jitbit-helpdesk/) — Read tickets and knowledge base; create tickets, add replies and close them in Jitbit.
+- [Jobber MCP server](servers/jobber/) — Read clients, quotes, jobs, visits and invoices; create clients, requests and notes in Jobber.
+- [JobNimbus MCP server](servers/jobnimbus/) — Manage JobNimbus contacts, jobs, tasks, estimates and invoices from chat.
+- [JobTread MCP server](servers/jobtread/) — Read accounts, job locations, documents and custom fields in JobTread.
+- [Jortt MCP server](servers/jortt/) — Read invoices, estimates, expenses, receipts, bank transactions and reports in Jortt.
+- [Jostle MCP server](servers/jostle/) — Read tasks, comments, users and presets; create and update tasks and post comments in Jostle.
+- [Jotform MCP server](servers/jotform/) — Read forms, submissions, uploads, reports and labels; create labels and clone forms in Jotform.
+- [Joy Loyalty MCP server](servers/joy-loyalty/) — Read customers, points, rewards, VIP tiers and referrals; award or deduct points in Joy Loyalty.
+- [Joy Subscriptions MCP server](servers/joy-subscriptions/) — Read subscriptions, failed payments and churn; pause, resume or skip orders in Joy Subscriptions.
+- [Jubelio MCP server](servers/jubelio/) — Read stock, products, sales orders, invoices and contacts; save contacts in Jubelio.
+- [Judge.me MCP server](servers/judge-me/) — Read reviews, reviewers and settings; post public replies to reviews in Judge.me.
+- [Jumbula MCP server](servers/jumbula/) — Read orders, forms, installments, families and payments; create and update coupons in Jumbula.
+- [Jumpseller MCP server](servers/jumpseller/) — Read orders, products and customers; update product price and stock in Jumpseller.
+- [Junip MCP server](servers/junip/) — Read product and store reviews; post or clear public replies to reviews in Junip.
+- [Juro MCP server](servers/juro/) — Read templates and contracts; create draft contracts and update their fields in Juro.
+- [Just-In MCP server](servers/just-in/) — Read employees, attendance, leave, shifts and timesheets; create leave and draft shifts in Just-In.
+- [JustCall MCP server](servers/justcall/) — Read calls, texts and contacts; create contacts, send SMS, update DND lists in JustCall.
+- [Kantata MCP server](servers/kantata/) — Read workspaces, tasks and time entries, create and update tasks, and log time in Kantata.
+- [KashFlow MCP server](servers/kashflow/) — Read KashFlow invoices, customers, suppliers, banking and reports; add customers, notes.
+- [KASSA.AT MCP server](servers/kassa-at/) — Read and update articles, customers and stock in KASSA.AT.
+- [Katana MRP MCP server](servers/katana-mrp/) — Read stock, orders and products; create sales and manufacturing orders in Katana MRP.
+- [Kayako MCP server](servers/kayako/) — Search Kayako cases, replies, customers and help-center articles, and reply to or create cases.
+- [Keap MCP server](servers/keap/) — List and create Keap contacts, companies, tasks, opportunities, orders, tags and campaigns.
+- [Keka MCP server](servers/keka/) — Read employees, org structure, leave and attendance records in Keka.
+- [KennelBooker MCP server](servers/kennel-booker/) — Read bookings, arrivals, customers and pet care records in KennelBooker.
+- [keyCRM MCP server](servers/keycrm/) — Read orders, buyers, products and pipeline cards; add or remove order tags in keyCRM.
+- [Keyword.com MCP server](servers/keyword-com/) — Read keyword rankings, history, competitors and share of voice; add keywords in Keyword.com.
+- [Kickbox MCP server](servers/kickbox/) — Verify e-mail addresses and disposable domains, and run batch checks in Kickbox.
+- [Kickserv MCP server](servers/kickserv/) — Look up Kickserv customers, jobs, notes and time entries, and create jobs, tasks and charges.
+- [Kinde MCP server](servers/kinde/) — Users, organizations, roles, permissions, applications and feature flags.
+- [Kinsta MCP server](servers/kinsta/) — Read Kinsta sites, environments, backups, logs and analytics; clear caches, restart PHP, back up.
+- [KiotViet MCP server](servers/kiotviet/) — Read KiotViet products, customers, invoices, orders and stock; create customers and orders.
+- [Kisi MCP server](servers/kisi/) — Read Kisi places, doors, users, groups, access rights and access logs (no unlocking).
+- [Kiwify MCP server](servers/kiwify/) — Read sales, products, balances, payouts, affiliates and webhooks in Kiwify.
+- [kiwiHR MCP server](servers/kiwihr/) — Read kiwiHR employees, time off, timesheets, projects; create and update employees, timesheets.
+- [Kixie MCP server](servers/kixie/) — Check agent status, make calls, send SMS and feed queues and powerlists in Kixie.
+- [Kiyoh MCP server](servers/kiyoh/) — Read review locations, ratings and customer reviews in Kiyoh.
+- [Kizeo Forms MCP server](servers/kizeo-forms/) — Read forms and submitted data; mark submissions as read in Kizeo Forms.
+- [KLARA MCP server](servers/klara-ch/) — List customers, invoices, bookings and VAT rates, and get one invoice in KLARA.
+- [Klarna MCP server](servers/klarna/) — Read orders, captures, and refunds in Klarna.
+- [Klaviyo MCP server](servers/klaviyo/) — Read lists, profiles, campaigns and flows, and create lists or update profiles in Klaviyo.
+- [Kledo MCP server](servers/kledo/) — Read invoices, bills, contacts, bank balances and financial reports in Kledo.
+- [Klenty MCP server](servers/klenty/) — Read prospects and cadences; create or update prospects and start or stop cadences in Klenty.
+- [KlickTipp MCP server](servers/klicktipp/) — List contacts, tags and opt-in processes; add contacts and change their tags in KlickTipp.
+- [Klipfolio MCP server](servers/klipfolio/) — Read Klips, dashboards, data sources and users; refresh data source instances in Klipfolio.
+- [Klix MCP server](servers/klix-app/) — Read purchases, billing templates and merchant balances in Klix
+- [Knack MCP server](servers/knack/) — Read, create, update and delete records; inspect objects, fields and schema in your Knack database.
+- [Knock MCP server](servers/knock/) — Read users, messages, delivery logs and workflow runs; trigger or cancel workflows in Knock.
+- [KnoCommerce MCP server](servers/knocommerce/) — Read surveys, responses and attribution; create or delete response webhooks in KnoCommerce.
+- [KnowledgeOwl MCP server](servers/knowledgeowl/) — Read and write knowledge-base articles, categories, snippets, glossary, readers, and search data.
+- [Koban MCP server](servers/koban/) — Read accounts, leads and deals; save accounts and contacts, add actions in Koban.
+- [Kobiyi MCP server](servers/kobiyi/) — Read receivables, payables and bank transactions; record collections and payments in Kobiyi.
+- [Kolay IK MCP server](servers/kolay-ik/) — Read employees, leave and payroll; create leave, time records and events in Kolay IK.
+- [Kolleno MCP server](servers/kolleno/) — Read customers, invoices, payments and chasing emails; update customers and invoices in Kolleno.
+- [Kommo MCP server](servers/kommo/) — List leads, contacts, companies and tasks; create and update leads in Kommo.
+- [Kourses MCP server](servers/kourses/) — List memberships, check member access, add members and grant or revoke access in Kourses.
+- [Koyeb MCP server](servers/koyeb/) — Read apps, services, logs and metrics; pause, resume and redeploy services in Koyeb.
+- [KROS Fakturácia MCP server](servers/kros/) — Read invoices, payments and expenses; create and send invoices in KROS Fakturácia.
+- [Kustomer MCP server](servers/kustomer/) — Find customers, search conversations, and add notes or tags to conversations in Kustomer.
+- [Kvittia MCP server](servers/kvittia/) — Read receipts, invoices and bank lines; upload and update receipts in Kvittia.
+- [Kylas MCP server](servers/kylas/) — Read users, pipelines and leads; create and update leads in Kylas.
+- [Lalamove MCP server](servers/lalamove/) — Read Lalamove cities, vehicles, quotations and orders; quote, place, tip and cancel deliveries.
+- [Lambda Labs MCP server](servers/lambda-labs/) — Read GPU instances, types, images, filesystems and firewall rules; launch and terminate instances.
+- [Langfuse MCP server](servers/langfuse/) — Read traces, metrics, scores, prompts and datasets; add scores to traces in Langfuse.
+- [Laposta MCP server](servers/laposta/) — Read Laposta lists, members, campaigns and reports; add members and build campaigns.
+- [Laravel Forge MCP server](servers/laravel-forge/) — Manage Laravel Forge servers, sites, and deployments from your AI assistant.
+- [Last.app MCP server](servers/last-app/) — Read tabs, bills, payments and reservations; create or cancel reservations in Last.app.
+- [LastFolk MCP server](servers/lastfolk/) — Price, dispatch, track and cancel same-day courier deliveries in LastFolk.
+- [Laudus MCP server](servers/laudus/) — Read Laudus ERP customers, sales, purchases, stock and accounting reports; create customers.
+- [Lawcus MCP server](servers/lawcus/) — Read Lawcus contacts, matters, leads, time and billing reports; create contacts and tasks.
+- [LeadDyno MCP server](servers/leaddyno/) — Read affiliates, purchases, commissions and leads; approve or reject affiliates in LeadDyno.
+- [LeadSquared MCP server](servers/leadsquared/) — Search leads, list their tasks; create or update leads and post activities in LeadSquared.
+- [LeagueApps MCP server](servers/leagueapps/) — Read programs, schedules, teams, locations and announcements of a youth-sports site in LeagueApps.
+- [LearnUpon MCP server](servers/learnupon/) — List users and enrollments, and enroll users in courses in LearnUpon.
+- [LearnWorlds MCP server](servers/learnworlds/) — Check LearnWorlds courses, learners, progress, grades and payments, and enroll or tag users.
+- [Leat MCP server](servers/piggy/) — Read contacts, points, orders and rewards; add or reverse points in Leat.
+- [Lekker Accounting MCP server](servers/lekker-accounting/) — Read invoices, clients, expenses and payments; add clients and expenses in Lekker Accounting.
+- [lemlist MCP server](servers/lemlist/) — Read campaigns and stats, look up leads, and pause campaigns in lemlist.
+- [Lemon Squeezy MCP server](servers/lemonsqueezy/) — MCP server for Lemon Squeezy — stores, products, orders, subscriptions, license keys.
+- [Lengow MCP server](servers/lengow/) — Read marketplace orders and action results; set order ids and send accept or ship actions in Lengow.
+- [Less Annoying CRM MCP server](servers/less-annoying-crm/) — Read and write Less Annoying CRM contacts, notes, tasks, events, pipelines and groups.
+- [Lessonspace MCP server](servers/lessonspace/) — Read Lessonspace sessions, recordings, transcripts, spaces and users; launch spaces, edit sessions.
+- [Lettermint MCP server](servers/lettermint/) — Send one or a batch of up to 500 emails, and check API access in Lettermint.
+- [Lever MCP server](servers/lever/) — Read opportunities, postings and feedback; add notes, move or archive opportunities in Lever.
+- [Lexware Office MCP server](servers/lexware-office/) — Read Lexware Office contacts, articles, invoices and vouchers; create contacts and draft invoices.
+- [Libib MCP server](servers/libib/) — Read patrons, managers and accounts; create and update patrons in Libib.
+- [Lightspeed eCom C-Series MCP server](servers/lightspeed-c-series/) — Read orders, products, variants, customers, shipments and invoices in Lightspeed eCom C-Series.
+- [Lightspeed Retail (R-Series) MCP server](servers/lightspeed-r-series/) — Read Lightspeed R-Series items, stock, sales, customers and POs; create customers and set stock.
+- [Lightspeed Retail (X-Series) MCP server](servers/lightspeed-x-series/) — Read Lightspeed X-Series products, stock, sales, customers, stock orders; one-call sales reports.
+- [Limble CMMS MCP server](servers/limble/) — Read tasks, PM schedules, assets and parts; add tasks, comments and work requests in Limble CMMS.
+- [Lime CRM MCP server](servers/lime-crm/) — Read limetypes, objects, users and query results; create objects in Lime CRM.
+- [LimoExpress MCP server](servers/limoexpress/) — Read bookings, clients, invoices, pricing; confirm bookings and mark invoices paid in LimoExpress.
+- [Linear MCP server](servers/linear/) — Search, read and create Linear issues, projects, teams and cycles.
+- [Linga POS MCP server](servers/linga-pos/) — Read stores, menu items, customers, sale reports and single sales in Linga POS.
+- [LingoHub MCP server](servers/lingohub/) — MCP server for LingoHub — localization projects, resources, exports and repository pushes.
+- [Linkly MCP server](servers/linkly/) — Read short links, clicks and conversions; create or update short links in Linkly.
+- [Linnworks MCP server](servers/linnworks/) — Read Linnworks inventory, stock and orders; set stock levels and add order notes.
+- [Listen Notes MCP server](servers/listen-notes/) — Search podcasts and episodes, read shows and transcripts, and create playlists in Listen Notes.
+- [Lithic MCP server](servers/lithic/) — Read cards, transactions and account holders; pause and unpause cards in Lithic.
+- [Little Green Light MCP server](servers/little-green-light/) — Search Little Green Light donors, gifts, notes and memberships, and add gifts and contact reports.
+- [LiveAgent MCP server](servers/liveagent/) — Read tickets, SLA state and contacts, and create or update tickets in LiveAgent.
+- [Livespace MCP server](servers/livespace/) — Search contacts, companies, deals and tasks; add people, notes, deals and tasks in Livespace.
+- [Livestorm MCP server](servers/livestorm/) — List events, sessions, attendees and recordings, and create events and sessions in Livestorm.
+- [LiveWebinar MCP server](servers/livewebinar/) — Read webinars, sessions, registrants and polls; create scheduled webinars in LiveWebinar.
+- [Lob MCP server](servers/lob/) — Verify US & international addresses and send physical mail (postcards, letters, checks) via Lob.
+- [Localazy MCP server](servers/localazy/) — Read Localazy projects, files, keys and glossary; submit translations, import keys, AI suggestions.
+- [Locate2u MCP server](servers/locate2u/) — Read stops, orders, trips and ratings; add notes to stops and shipments in Locate2u.
+- [Locize MCP server](servers/locize/) — Read languages, coverage and namespaces, edit translations and add missing keys in Locize.
+- [Lodgify MCP server](servers/lodgify/) — Read properties, bookings, availability, nightly rates, quotes and message threads in Lodgify.
+- [Lodgix MCP server](servers/lodgix/) — Read properties, rates, availability, reservations and work orders in Lodgix.
+- [Logiwa MCP server](servers/logiwa/) — Check low-stock lines, overdue shipments and fulfillment counts in Logiwa.
+- [Logz.io MCP server](servers/logz-io/) — Search logs, read alerts, enable or disable them, and read dashboards in Logz.io.
+- [Lokalise MCP server](servers/lokalise/) — Read projects, keys, translations and tasks; update translations in Lokalise.
+- [Loket.nl MCP server](servers/loket-nl/) — Read employers, employees, absences, payroll administrations and workflows in Loket.nl.
+- [Loop MCP server](servers/loop-subscriptions/) — Read subscriptions, orders and customers; pause or resume subscriptions, skip orders in Loop.
+- [Loop Returns MCP server](servers/loop-returns/) — Read returns, orders, eligibility and shipments; add notes and flag returns in Loop Returns.
+- [Loops MCP server](servers/loops/) — Manage Loops contacts, mailing lists, and transactional/event emails.
+- [Loox MCP server](servers/loox/) — Read Loox product and store reviews, reviewer details and rating summaries. Read-only.
+- [Loxo MCP server](servers/loxo/) — Search candidates, jobs, placements, deals and the activity log; read scorecards in Loxo.
+- [LoyaltyLion MCP server](servers/loyaltylion/) — Read customers, points, rewards and orders; add or remove customer points in LoyaltyLion.
+- [LoyJoy MCP server](servers/loyjoy/) — Read agents and knowledge, search it, create articles, and ask agents in LoyJoy.
+- [Loyverse MCP server](servers/loyverse/) — Query Loyverse POS receipts, shifts, items, inventory and customers, and update stock and customers.
+- [Lucca MCP server](servers/lucca/) — List employees and departments, and create or update departments in Lucca.
+- [Luma MCP server](servers/luma/) — Read events, guests, tickets, coupons and contacts; set guest status in Luma.
+- [MagicBell MCP server](servers/magicbell/) — Read MagicBell broadcasts, users, events, workflows and channels; create and update user records.
+- [MaidCentral MCP server](servers/maidcentral/) — Read services, prices and open dates; create leads, quotes, bookings and notes in MaidCentral.
+- [Mail Blaze MCP server](servers/mailblaze/) — Manage Mail Blaze lists, subscribers, templates, campaigns and reports; send transactional email.
+- [Mailazy MCP server](servers/mailazy/) — Read contacts, lists, newsletters, automations and send logs; create contacts and lists in Mailazy.
+- [MailBluster MCP server](servers/mailbluster/) — Manage MailBluster leads, custom fields, products and orders: look up, add and update records.
+- [Mailbox Power MCP server](servers/mailbox-power/) — Read contacts, groups and automations; manage contacts and groups in Mailbox Power.
+- [Mailchimp MCP server](servers/mailchimp/) — Read audiences, members, campaigns and reports; add, update, tag and archive subscribers.
+- [Mailcoach MCP server](servers/mailcoach/) — Read lists, subscribers, campaigns and sends; draft campaigns and send mail in Mailcoach.
+- [MailerCheck MCP server](servers/mailercheck/) — Check MailerCheck credits and lists, and run confirmed asynchronous email verification.
+- [MailerLite MCP server](servers/mailerlite/) — Read subscribers, groups, campaigns, fields, segments, automations, webhooks; safe additive writes.
+- [Maileroo MCP server](servers/maileroo/) — Send and schedule e-mails, cancel scheduled ones and read plan usage in Maileroo.
+- [MailerSend MCP server](servers/mailersend/) — Read messages, delivery activity, domains and suppressions, and send email in MailerSend.
+- [mailfloss MCP server](servers/mailfloss/) — Verify email addresses one at a time or in batches, and read job and usage reports in mailfloss.
+- [Mailgun MCP server](servers/mailgun/) — Read domains, DNS, events, bounces and lists; send email and add list members in Mailgun.
+- [Mailingwork MCP server](servers/mailingwork/) — Read lists, recipients and e-mail stats; add, update recipients and start opt-outs in Mailingwork.
+- [Mailjet MCP server](servers/mailjet/) — Read contacts, lists, campaigns and messages; add contacts and send email in Mailjet.
+- [Mailmodo MCP server](servers/mailmodo/) — Read campaigns and lists; manage list members, record events and unsubscribe contacts in Mailmodo.
+- [MailPace MCP server](servers/mailpace/) — Send transactional emails, check delivery, and manage sending domains in MailPace.
+- [MailReach MCP server](servers/mailreach/) — Read domain scores, accounts, blacklists, spam tests and alerts; create spam tests in MailReach.
+- [Mailrelay MCP server](servers/mailrelay/) — Read subscribers, campaign results and automations; add, update and tag subscribers in Mailrelay.
+- [Mailshake MCP server](servers/mailshake/) — Read campaigns, replies and leads; pause or resume campaigns; close or reopen leads in Mailshake.
+- [Maintainly MCP server](servers/maintainly/) — List maintenance tasks, set task assignees, comment on tasks and report work requests in Maintainly.
+- [MakeLeaps MCP server](servers/makeleaps/) — Read clients, contacts, documents, sending orders and line items in MakeLeaps.
+- [Maksekeskus MCP server](servers/maksekeskus/) — Read transactions, refunds and account statements in Maksekeskus
+- [Manatal MCP server](servers/manatal/) — Read candidates, jobs and pipelines; add candidates, notes and stage moves in Manatal.
+- [Manifestly MCP server](servers/manifestly-checklists/) — Read workflows, runs and tasks, start runs, complete tasks and add comments in Manifestly.
+- [ManyChat MCP server](servers/manychat/) — Read subscribers, tags and flows, change tags and fields, and start flows in ManyChat.
+- [ManyRequests MCP server](servers/manyrequests/) — Read clients, requests, invoices and services; create requests and comments in ManyRequests.
+- [MapTiler MCP server](servers/maptiler/) — Geocoding, elevation, IP geolocation and coordinate transforms from the MapTiler Cloud API.
+- [Maqplan ERP MCP server](servers/erp-saas-maqplan/) — Read customers, products, sales orders, invoices, NF-e and financial entries in Maqplan ERP.
+- [MarginEdge MCP server](servers/marginedge/) — Read restaurant orders, products, recipes, inventories and profit and loss reports in MarginEdge.
+- [MarketTime MCP server](servers/markettime/) — MCP server for MarketTime — wholesale orders, customers, catalog and shipment tracking.
+- [Marmin MCP server](servers/marmin/) — Read invoices, credit notes, XML, Peppol status logs and business profiles in Marmin.
+- [Martialytics MCP server](servers/martialytics/) — Read class schedules, student attendance and student records in Martialytics.
+- [Mathpix MCP server](servers/mathpix/) — Run OCR billed by Mathpix on images and PDFs, read results and usage, delete outputs in Mathpix.
+- [Matomo MCP server](servers/matomo/) — Read visits, top pages, traffic sources, goals and live counts in Matomo.
+- [Mautic MCP server](servers/mautic/) — List contacts, segments and campaigns, and create contacts or add them to segments in Mautic.
+- [Max CRM MCP server](servers/max-crm/) — Read leads, notes, appointments and activity; create and update leads and add notes in Max CRM.
+- [MaxMind minFraud MCP server](servers/maxmind-minfraud/) — MCP server for MaxMind minFraud — score transactions for fraud risk from your AI assistant.
+- [Maxxton MCP server](servers/maxxton/) — Read reservations, units, availability, customers, invoices and housekeeping tasks in Maxxton.
+- [Medplum MCP server](servers/medplum/) — Search and read patients, conditions, observations and prescriptions in Medplum.
+- [Megaventory MCP server](servers/megaventory/) — Read Megaventory products, stock, orders and partners; create clients, sales and purchase orders.
+- [Meilisearch MCP server](servers/meilisearch/) — Search indexes, read documents and tasks, and add or delete documents in Meilisearch.
+- [Mekari Jurnal MCP server](servers/jurnal/) — MCP server for Mekari Jurnal — company accounting, sales, purchases and customer/vendor creation.
+- [MemberArea MCP server](servers/memberarea/) — Read members, courses, orders and subscriptions; create members and enroll them in MemberArea.
+- [Memberful MCP server](servers/memberful/) — Manage Memberful members, subscriptions, plans, passes and coupons via the GraphQL API.
+- [MemberRun MCP server](servers/memberrun/) — Manage members, events and registrations; read invoices, resources and chapters in MemberRun.
+- [Members.dev MCP server](servers/members-dev/) — Read members, subscriptions, bookings, invoices, payments; create and update members in Members.dev.
+- [MemberSpace MCP server](servers/memberspace/) — Read plans, memberships, members, events, coupons and content views in MemberSpace.
+- [Memberspot MCP server](servers/memberspot/) — Read members, offers, courses, exams and progress; grant offers and set properties in Memberspot.
+- [Memberstack MCP server](servers/memberstack/) — Manage members, their plan links and data table records; verify member tokens in Memberstack.
+- [MemberSuite MCP server](servers/membersuite/) — Search members, memberships and saved searches; update contact fields in MemberSuite.
+- [MemberVault MCP server](servers/membervault/) — List courses; add users to courses, remove course access or delete users in MemberVault.
+- [Mention MCP server](servers/mention/) — Read alerts, mentions, authors, statistics and shares in Mention.
+- [Merchant360 MCP server](servers/merchant360/) — Read shifts and requests; create, change, publish and delete shifts; decide requests in Merchant360.
+- [MerchantPro MCP server](servers/merchantpro/) — Read products, orders and customers; set stock, prices and order status in MerchantPro.
+- [Mercoa MCP server](servers/mercoa/) — Query and manage Mercoa AP/AR bill-pay: entities, invoices, transactions and payment methods.
+- [Mercury MCP server](servers/mercury/) — Read accounts, transactions and invoices; request payments that wait for approval in Mercury.
+- [Mergado MCP server](servers/mergado/) — Read stores, products, rules, import logs and feed audits; mark products for re-run in Mergado.
+- [Merit Aktiva MCP server](servers/merit-aktiva/) — Read Merit Aktiva invoices, customers, vendors, items, payments and reports; create a customer.
+- [Messente MCP server](servers/messente/) — Read Messente balance, prices, delivery status and statistics; send SMS to up to 10 numbers.
+- [Method CRM MCP server](servers/method-crm/) — Query Method CRM customers, leads, activities and invoices; create and update records.
+- [Metricool MCP server](servers/metricool/) — Read scheduled posts, best times and metrics; create or delete posts in Metricool.
+- [Metriport MCP server](servers/metriport/) — Read and write patients, facilities, medical documents, and consolidated FHIR records in Metriport.
+- [Metronome MCP server](servers/metronome/) — Read customers, contracts, balances, invoices and usage; send usage events in Metronome.
+- [Microkeeper MCP server](servers/microkeeper/) — Read staff, rosters, timesheets and leave, and add or update staff in Microkeeper.
+- [Microlink MCP server](servers/microlink/) — Read web page metadata, text, links, screenshots, PDFs and Lighthouse audits in Microlink.
+- [Microsoft Dynamics 365 MCP server](servers/microsoft-dynamics-365/) — Read tables and records, run FetchXML; create and update records in Microsoft Dynamics 365.
+- [Mighty Networks MCP server](servers/mighty-networks/) — Read spaces, posts, members and events; create posts and comments in Mighty Networks.
+- [MightyCall MCP server](servers/mightycall/) — Read calls, voicemails and journal requests; set requests to Open or Resolved in MightyCall.
+- [MiJornada MCP server](servers/mijornada/) — Read employees, work hours, absences, projects and statements to invoice in MiJornada.
+- [MillionVerifier MCP server](servers/millionverifier/) — Check MillionVerifier credits, verify emails and monitor confirmed bulk verification jobs.
+- [Mindbody MCP server](servers/mindbody/) — Read Mindbody classes, schedules, clients, staff and sales; book clients and appointments.
+- [Mindee MCP server](servers/mindee/) — Turn PDFs and images into typed fields — invoices, receipts, IDs and custom models — via Mindee OCR.
+- [MiniCRM MCP server](servers/minicrm/) — Search contacts, read contacts and tasks; create and update contacts and tasks in MiniCRM.
+- [Ministry Platform MCP server](servers/ministry-platform/) — Read-only: list tables, read records and list events in Ministry Platform.
+- [Mintsoft MCP server](servers/mintsoft/) — Read orders, products, stock, ASNs and returns; add order comments and tags in Mintsoft.
+- [Mirakl Seller MCP server](servers/mirakl/) — Read orders, offers and messages; accept, ship, reply and update offers in Mirakl.
+- [Missive MCP server](servers/missive/) — Read email/chat conversations, messages, contacts and teams; draft, send and update threads.
+- [Mistral MCP server](servers/mistral/) — Manage your Mistral platform — models, files, batch jobs, agents and RAG document libraries.
+- [Mixmax MCP server](servers/mixmax/) — Read messages, sequences and templates; create drafts and add unsubscribes in Mixmax.
+- [Mixpanel MCP server](servers/mixpanel/) — Query Mixpanel events, funnels, retention, segmentation and insights (JQL).
+- [Mobile Field Report MCP server](servers/mfr/) — Read service requests, appointments, invoices and assets, and add comments in Mobile Field Report.
+- [Mobile Text Alerts MCP server](servers/mobile-text-alerts/) — Read subscribers, groups, sent messages and unsubscribes; send texts in Mobile Text Alerts.
+- [MOCO MCP server](servers/moco/) — Read time entries, projects, invoices, offers and utilization reports in MOCO.
+- [Modern Treasury MCP server](servers/modern-treasury/) — MCP server for Modern Treasury — payment orders, transactions, counterparties and ledgers.
+- [MoeGo MCP server](servers/moego/) — Read customers, pets, appointments, orders and reports; add customer notes in MoeGo.
+- [Mojo Helpdesk MCP server](servers/mojo-helpdesk/) — Read tickets, users and articles; create or update tickets, add comments and tags in Mojo Helpdesk.
+- [Moloni MCP server](servers/moloni/) — Search customers and products, list companies, and list and read invoices in Moloni.
+- [Molzait MCP server](servers/molzait/) — Read reservations, guests, slots and gift cards; create and change reservations in Molzait.
+- [Momence MCP server](servers/momence/) — Look up Momence members, class schedules, bookings and memberships, and handle front-desk actions.
+- [Mondial Relay MCP server](servers/mondial-relay/) — Search pickup points, track parcels and summarize pickup point coverage in Mondial Relay.
+- [MONEI MCP server](servers/monei/) — Read products, prices, customers, and payment status in MONEI.
+- [Money S3 MCP server](servers/money-s5/) — Read invoices, receivables, stock and bank documents; add address-book entries in Money S3.
+- [Moneybird MCP server](servers/moneybird/) — Read invoices, bank transactions, contacts and ledgers, and create contacts in Moneybird.
+- [MongoDB Atlas MCP server](servers/mongodb/) — Read Atlas projects, clusters, users, alerts and IP access; add IP access entries in MongoDB Atlas.
+- [Montonio MCP server](servers/montonio/) — Read payment methods, orders, payouts and shipments in Montonio
+- [MoonClerk MCP server](servers/moonclerk/) — Read MoonClerk payment forms, customers (plans with subscriptions) and payments. Read-only.
+- [Moosend MCP server](servers/moosend/) — Inspect Moosend lists, subscribers, segments and campaign stats, and add or unsubscribe subscribers.
+- [Moov MCP server](servers/moov/) — Read accounts, wallets, transfers, invoices, disputes and payment links in Moov.
+- [Motion MCP server](servers/motion/) — Read tasks, projects, workspaces and schedules; create tasks in Motion.
+- [Motivosity MCP server](servers/motivosity/) — Read users, org chart, feed, leaderboard and values; give appreciation and awards in Motivosity.
+- [Mouseflow MCP server](servers/mouseflow/) — Read session recordings, funnels, forms, feedback surveys and heatmap pages in Mouseflow.
+- [MoveitPro+ MCP server](servers/moveitpro-plus/) — Read leads, jobs, estimates and payments; create leads, add notes and tasks in MoveitPro+.
+- [Moxie MCP server](servers/moxie/) — Read clients, projects, time and invoices; create clients, notes and expenses in Moxie.
+- [MRPeasy MCP server](servers/mrpeasy/) — Read stock levels, customer and purchase orders, bills of materials and shipments in MRPeasy.
+- [MSG91 MCP server](servers/msg91/) — Read SMS templates, delivery logs and analytics; send SMS and OTP codes, verify OTPs in MSG91.
+- [Murf AI MCP server](servers/murf-ai/) — List voices, generate speech, translate text and delete cloned voices in Murf AI.
+- [MxToolbox MCP server](servers/mxtoolbox/) — Run DNS, mail and blacklist checks; list monitors and API usage in MxToolbox.
+- [MyCashflow MCP server](servers/mycashflow/) — Read orders, products, stock and customers; add private comments and change stock in MyCashflow.
+- [myClub MCP server](servers/myclub/) — Read events, courses, members and groups; create and update events in myClub.
+- [MyGymDesk MCP server](servers/mygymdesk/) — Read timetables, membership plans, session prices and shop stock; capture leads in MyGymDesk.
+- [MyOnlineStore MCP server](servers/myonlinestore/) — Read orders, articles, customers, discount codes and newsletter subscribers in MyOnlineStore.
+- [MyParcel MCP server](servers/myparcel/) — Create, read and delete shipments; read track and trace and pickup points in MyParcel.
+- [myPhoner MCP server](servers/myphoner/) — Work myPhoner calling lists and leads: search, log call outcomes, add, update and assign leads.
+- [n11 MCP server](servers/n11-marketplace/) — Read products and shipment packages, confirm order lines in n11.
+- [Namely MCP server](servers/namely/) — Read Namely employee profiles, groups, teams, jobs and reports; update profiles, post to the feed.
+- [Nango MCP server](servers/nango/) — Read integrations, connections, syncs and records; start, pause or run syncs in Nango.
+- [Nanonets MCP server](servers/nanonets/) — Run OCR models on document URLs and read file and page predictions in Nanonets.
+- [Nash MCP server](servers/nash/) — Read deliveries, orders and routes, and create orders that return quotes in Nash.
+- [Navixy MCP server](servers/navixy/) — Read assets, devices, live positions, trips and stops; list geofences in Navixy.
+- [NCBI PubMed MCP server](servers/pubmed-ncbi-e-utilities/) — Search PubMed, read abstracts and summaries, and find similar articles in NCBI PubMed.
+- [Nectar CRM MCP server](servers/nectar-crm/) — Search contacts and opportunities, and update or create contacts in Nectar CRM.
+- [NeetoCal MCP server](servers/neetocal/) — Read bookings, slots, payments and team; reschedule or cancel bookings in NeetoCal.
+- [NeetoDesk MCP server](servers/neetodesk/) — Read tickets, customers and reports; update tickets and add internal notes in NeetoDesk.
+- [NeetoInvoice MCP server](servers/neetoinvoice/) — Read clients, time entries and invoices; log time, generate and send invoices in NeetoInvoice.
+- [Nembol MCP server](servers/nembol/) — Read products, listings and orders; update stock, publish listings, mark orders shipped in Nembol.
+- [Neon MCP server](servers/neon/) — Read projects, branches, endpoints and usage; create branches, start or suspend endpoints in Neon.
+- [Neon CRM MCP server](servers/neon-crm/) — Search Neon CRM accounts, donations, memberships and events; create accounts and activities.
+- [NetHunt CRM MCP server](servers/nethunt-crm/) — Read folders, records and changes; create or update records and add comments in NetHunt CRM.
+- [Neto by Maropost MCP server](servers/neto-maropost/) — List orders and products, search customers, and report sales activity in Neto by Maropost.
+- [NEURONwriter MCP server](servers/neuronwriter/) — Read content analyses and drafts, score drafts, and create analyses or save content in NEURONwriter.
+- [NeverBounce MCP server](servers/neverbounce/) — MCP server for NeverBounce — business email verification, credits and bulk jobs.
+- [NewsMAN MCP server](servers/newsman/) — Read NewsMAN lists, subscribers, segments, newsletter and automation stats; manage subscribers.
+- [NexHealth MCP server](servers/nexhealth/) — Read and write NexHealth appointments, patients, providers and locations.
+- [Nexi XPay MCP server](servers/nexi-xpay/) — Read orders and enabled payment methods in Nexi XPay.
+- [NextAgency MCP server](servers/nextagency/) — Read cases, contacts, tasks, notes and benefits; add cases, notes and tasks in NextAgency.
+- [Nexudus MCP server](servers/nexudus/) — Read coworkers, bookings, resources and invoices; list check-ins in Nexudus.
+- [NFe.io MCP server](servers/nfe-io/) — Look up CNPJ and CEP data, check NF-e, list, issue or cancel service invoices in NFe.io.
+- [Nicereply MCP server](servers/nicereply/) — Read survey scores, responses and agents; tag responses and resolve issues in Nicereply.
+- [Nimble MCP server](servers/nimble-crm/) — Search contacts, read notes and pipelines; add contacts, notes and tasks in Nimble.
+- [Nivoda MCP server](servers/nivoda/) — Search the diamond inventory by shape, carat and colour; read diamond details in Nivoda.
+- [noCRM.io MCP server](servers/nocrm-io/) — Read noCRM.io leads, pipeline steps, comments and client folders; create, update and assign leads.
+- [NodePing MCP server](servers/nodeping/) — Read NodePing checks, uptime, results and events; mute checks, manage maintenance and schedules.
+- [Nolt MCP server](servers/nolt/) — Read board posts, votes and comments; create posts, comments and votes in Nolt.
+- [Nomic Atlas MCP server](servers/nomic-atlas/) — Semantic nearest-neighbour search over your datasets, plus indices and projections.
+- [Nookal MCP server](servers/nookal/) — Read Nookal locations, practitioners, availability, appointments, clients, cases and invoices.
+- [Noona MCP server](servers/noona/) — Read appointments, customers, staff, services, products, payments and vouchers in Noona.
+- [Northflank MCP server](servers/northflank/) — Inspect and control your Northflank projects, services, jobs, and builds from your AI assistant.
+- [Notifyre MCP server](servers/notifyre/) — Read Notifyre SMS, replies, faxes, numbers, prices and contacts; send SMS to up to 10 numbers.
+- [Nozbe Teams MCP server](servers/nozbe-teams/) — Read spaces, projects, tasks and comments; create tasks and comments, update tasks in Nozbe Teams.
+- [NPPES NPI Registry MCP server](servers/nppes-npi-registry/) — Look up US healthcare providers and organisations by NPI.
+- [NS1 Connect MCP server](servers/ns1/) — Read NS1 zones, records, monitors, data feeds and usage; create or update one DNS record.
+- [NubeFact MCP server](servers/nubefact/) — Issue, void and check facturas, boletas and notes sent to SUNAT in NubeFact.
+- [Nuclino MCP server](servers/nuclino/) — Read teams, workspaces and items, and create, update or trash items in Nuclino.
+- [Numeral MCP server](servers/numeral/) — Calculate sales tax & VAT, record transactions and refunds, manage products and customers.
+- [Nusii MCP server](servers/nusii/) — Read proposals and clients; create and update proposals, clients and line items in Nusii.
+- [Nutshell MCP server](servers/nutshell/) — Read leads, contacts and tasks; create leads, notes and tasks, and close leads in Nutshell.
+- [Nylas MCP server](servers/nylas/) — MCP server for Nylas — read email, calendars, events and contacts, and send email or create events.
+- [Oases MCP server](servers/oases/) — Read students, parents, sessions and invoices; add notes and update fields in Oases.
+- [Oblio MCP server](servers/oblio/) — Read Oblio clients, products and documents; create proformas, issue, collect and cancel invoices.
+- [OBUMA MCP server](servers/obuma/) — Read customers, stock, sales and purchase orders, and create customers in OBUMA.
+- [OCR.space MCP server](servers/ocr-space/) — Read text and tables from images and PDFs, and make searchable PDFs, in OCR.space.
+- [Octadesk MCP server](servers/octadesk/) — Search tickets, read conversations and people; create and update tickets and people in Octadesk.
+- [Odoo MCP server](servers/odoo/) — Read contacts, invoices and products, create draft invoices, and report receivables in Odoo.
+- [OfficeGest MCP server](servers/officegest/) — Read customers, stock, sales documents and debt reports; create customers in OfficeGest.
+- [OfficeRnD MCP server](servers/officernd/) — Browse OfficeRnD members, bookings, memberships, invoices and tickets, with optional write access.
+- [Offorte MCP server](servers/offorte/) — Read proposals and catalog, and create or update draft proposals and contacts in Offorte.
+- [Oh Dear MCP server](servers/ohdear/) — Read monitors, uptime and broken links; snooze checks and start maintenance in Oh Dear.
+- [Okendo MCP server](servers/okendo/) — List store reviews and read the full details of each review in Okendo.
+- [OKSign MCP server](servers/oksign/) — Read documents, signatures, contacts and credits; manage contacts and remove documents.
+- [Omie MCP server](servers/omie/) — Read customers, sales and service orders, stock and receivables in Omie.
+- [Omise MCP server](servers/omise/) — Read charges, refunds, disputes and balance; capture charges and create refunds in Omise.
+- [Omnisend MCP server](servers/omnisend/) — Read contacts, campaigns, segments and automations, and tag or update contacts in Omnisend.
+- [Oneflow MCP server](servers/oneflow/) — Read contracts, parties, data fields and files; create draft contracts and comments in Oneflow.
+- [OneHash MCP server](servers/onehash/) — List, read, create and update records of any DocType in OneHash.
+- [OnePageCRM MCP server](servers/onepagecrm/) — Read contacts, deals and tasks, and add contacts, notes or status changes in OnePageCRM.
+- [Onfido MCP server](servers/onfido/) — Create and read Onfido applicants, documents, checks and reports.
+- [Onfleet MCP server](servers/onfleet/) — Read tasks, orders and route plans; create tasks, cancel orders and update webhooks in Onfleet.
+- [Ongoing WMS MCP server](servers/ongoing-wms/) — Read stock, articles, orders, purchase and return orders; set order remarks in Ongoing WMS.
+- [onOffice MCP server](servers/onoffice/) — Read property listings, contact records, and inventory counts in onOffice.
+- [Ontraport MCP server](servers/ontraport/) — Read contacts, tags and object fields; create, update and tag records in Ontraport.
+- [Open Dental MCP server](servers/open-dental/) — Read appointments, open slots, providers, procedure codes and recalls in Open Dental.
+- [Open To Close MCP server](servers/open-to-close/) — Review Open To Close properties and transaction records; add contacts and property notes.
+- [openFDA MCP server](servers/openfda/) — Search openFDA drug, device, food and adverse-event datasets.
+- [OpenPhone MCP server](servers/openphone/) — Send and read OpenPhone messages, calls, contacts and phone numbers.
+- [Openprovider MCP server](servers/openprovider/) — Check domain availability and prices; read domains, DNS zones and invoices in Openprovider.
+- [OpenRouter MCP server](servers/openrouter/) — Read account credits, keys, guardrails and usage, and browse the model catalog in OpenRouter.
+- [OpenWater MCP server](servers/openwater/) — List programs, applications, evaluations and sessions; create and update users in OpenWater.
+- [Operto MCP server](servers/operto/) — Read properties, reservations, guest access codes, smart locks and thermostats in Operto.
+- [OptimoRoute MCP server](servers/optimoroute/) — Check OptimoRoute routes, orders and driver events, and create orders or start route planning.
+- [Orah MCP server](servers/orah/) — Read students, rolls and attendance; create and update students, contacts and houses in Orah.
+- [Orb MCP server](servers/orb/) — Read Orb customers, subscriptions, invoices, usage and costs; create or update customers.
+- [Order Desk MCP server](servers/order-desk/) — Search Order Desk orders and inventory; read order items and shipments; create or update orders.
+- [Ordergroove MCP server](servers/ordergroove/) — Read subscriptions and orders; move next order dates or skip a subscription's items in Ordergroove.
+- [Orderry MCP server](servers/orderry/) — Read jobs, tasks, invoices and call transcripts, and create and update tasks in Orderry.
+- [Orderspace MCP server](servers/orderspace/) — Read orders, customers, stock and invoices; create orders, dispatches and customers in Orderspace.
+- [Ordoro MCP server](servers/ordoro/) — Read Ordoro orders, products, shipments, suppliers and purchase orders; tag and comment on orders.
+- [Orkelis MCP server](servers/orkelis/) — Read agents, plannings, absences and time entries; add, change and cancel records in Orkelis.
+- [Otter Waiver MCP server](servers/otter-waiver/) — Read waivers, signed participants and check-ins in Otter Waiver.
+- [Oura MCP server](servers/oura/) — Read sleep, readiness, activity, stress, heart rate and workouts from the Oura Ring.
+- [Outseta MCP server](servers/outseta/) — Read CRM accounts, billing, email lists and support cases in Outseta.
+- [OutSmart MCP server](servers/outsmart/) — Read work orders, invoices and receivables; create work orders and customers in OutSmart.
+- [OwnerRez MCP server](servers/ownerrez/) — Manage OwnerRez properties, bookings, guests, quotes and inquiries.
+- [Oxygen Pelatologio MCP server](servers/oxygen-pelatologio/) — Read invoices and contacts; create contacts, products and invoices in Oxygen Pelatologio.
+- [Oyster MCP server](servers/oyster/) — Read team, time off, expenses and invoices; approve or decline time off and expenses in Oyster.
+- [packagecloud MCP server](servers/packagecloud/) — Read packagecloud repos, packages, versions and download stats; create repos, promote and delete.
+- [Packeta MCP server](servers/packeta/) — Validate, create and cancel packets, and read their status and tracking in Packeta.
+- [PagerTree MCP server](servers/pagertree/) — Read alerts, teams and on-call shifts; create, acknowledge and resolve alerts in PagerTree.
+- [PagSafe MCP server](servers/pagsafe/) — Create Pix charges, check and refund payments, and manage Pix subscriptions in PagSafe.
+- [Paidnice MCP server](servers/paidnice/) — Read invoices, contacts, actions and replies; assign contacts and invoices in Paidnice.
+- [Papaya Global MCP server](servers/papaya-global/) — Read wallets, statements, payment groups, beneficiaries and payments in Papaya Global.
+- [Papaya POS MCP server](servers/papaya-pos/) — Read orders, goods receipts, menus and action logs in Papaya POS.
+- [Paperform MCP server](servers/paperform/) — Read Paperform forms, submissions, products and coupons, Papersign documents, and manage coupons.
+- [Papershift MCP server](servers/papershift/) — Read Papershift absences, vacation, time tracking and shifts; request and review absences.
+- [Papierkram MCP server](servers/papierkram/) — Read Papierkram invoices, vouchers, contacts, projects, time; create contacts, time, draft invoices.
+- [Parabol MCP server](servers/parabol/) — Start Parabol retrospectives, standups and sprint poker; read teams/meetings/tasks; create tasks.
+- [Parcel2Go MCP server](servers/parcel2go/) — Get courier quotes, verify orders and create unpaid shipping orders in Parcel2Go.
+- [ParkPow MCP server](servers/parkpow/) — Read vehicles, visits and occupancy; edit vehicle records and tags, and add comments in ParkPow.
+- [Parseo MCP server](servers/parseo/) — Upload invoices for OCR; read, export and correct extracted invoices in Parseo.
+- [Parsio MCP server](servers/parsio/) — Read mailboxes, documents and parsed data; parse text and re-parse documents in Parsio.
+- [Parsley MCP server](servers/parsley/) — Read Parsley menu items, nutrition, allergens, ingredients and events; record event sales and waste.
+- [Particle MCP server](servers/particle/) — Read devices and variables; call device functions and rename devices in Particle.
+- [Particle Health MCP server](servers/particlehealth/) — Query Particle Health patient records across connected clinical networks.
+- [Partnerize MCP server](servers/partnerize/) — Read campaigns, tracking links, conversions and payments; create and update links in Partnerize.
+- [Partnero MCP server](servers/partnero/) — Read partners, sales and commissions; create and update partners, and submit leads in Partnero.
+- [PartnerStack MCP server](servers/partnerstack/) — Read partnerships, leads, deals and rewards; create leads and customers in PartnerStack.
+- [PassPass MCP server](servers/passpass/) — Read events, orders, attendees and per-event analytics in PassPass.
+- [Patreon MCP server](servers/patreon/) — Read campaigns, tiers, patrons, posts and profile details in Patreon.
+- [Pawoon MCP server](servers/pawoon/) — Read outlets, products, transactions, stock cards and sales reports in Pawoon.
+- [Pay.nl MCP server](servers/pay-nl/) — Browse and find transactions; read transaction statistics in Pay.nl.
+- [Paychex Europe Payroll MCP server](servers/paychex-europe-payroll/) — Read companies, employees, contracts, salaries and absences in Paychex Europe Payroll.
+- [PAYCOMET MCP server](servers/paycomet/) — Read payment methods and operations, and summarize payment activity in PAYCOMET.
+- [Payday MCP server](servers/payday-is/) — Read customers, invoices, and monthly invoice activity in Payday.
+- [Paydirt MCP server](servers/paydirt/) — Read, create and update clients, projects and jobs, and log time in Paydirt.
+- [Payhawk MCP server](servers/payhawk/) — Read expenses, approval workflows, users, teams and fund accounts in Payhawk.
+- [Paymo MCP server](servers/paymo/) — Browse Paymo projects, tasks, timesheets and invoices, and create tasks, log time or run timers.
+- [PAYONE MCP server](servers/payone/) — Read checkout and commerce case summaries in PAYONE.
+- [PayPlug MCP server](servers/payplug/) — Read API-created payments, refunds, and accounting reports in PayPlug.
+- [PaySpace MCP server](servers/payspace/) — Read PaySpace employees, organization, payroll runs, payslips and leave records. Read-only.
+- [Paystack MCP server](servers/paystack/) — Read transactions; manage customers, checkouts, payment requests and subscriptions in Paystack.
+- [PayWhirl MCP server](servers/paywhirl/) — Read customers, subscriptions, invoices and charges; pause or cancel subscriptions in PayWhirl.
+- [PDF Generator API MCP server](servers/pdf-generator-api/) — Generate PDFs from templates and convert HTML or web pages to PDF in PDF Generator API.
+- [PDF.co MCP server](servers/pdf-co/) — Read and parse PDFs; create merged, split, converted, protected or edited PDF copies in PDF.co.
+- [PDFMonkey MCP server](servers/pdfmonkey/) — Read templates and documents; generate PDFs and images from templates in PDFMonkey.
+- [PDFShift MCP server](servers/pdfshift/) — Convert HTML and URLs to PDF or images, manage HTML templates and read credits in PDFShift.
+- [Peecho MCP server](servers/peecho/) — Read print products, quotes and orders; create orders, set print files and addresses in Peecho.
+- [Peek Pro MCP server](servers/peek-pro/) — Read products, availability and bookings; reserve, confirm, change or cancel bookings in Peek Pro.
+- [Penneo MCP server](servers/penneo/) — Create unsent case-file drafts from a PDF and check queued job status in Penneo.
+- [Pentest-Tools.com MCP server](servers/pentest-tools-com/) — Read scans and findings; start website and network scans and update findings in Pentest-Tools.com.
+- [People Data Labs MCP server](servers/peopledatalabs/) — Enrich and search people and companies, resolve identities, and enrich IP addresses.
+- [PeopleForce MCP server](servers/peopleforce/) — Read employees, leave, timesheets and recruitment candidates in PeopleForce.
+- [Perdoo MCP server](servers/perdoo/) — Read OKR objectives, key results, KPIs, initiatives, pillars and timeframes in Perdoo.
+- [PerfectGym MCP server](servers/perfectgym/) — Read classes, members and contracts, book or cancel classes, and add notes in PerfectGym.
+- [PerfectView MCP server](servers/perfectview/) — Search relations, read notes and products, and add relation notes in PerfectView.
+- [Persona MCP server](servers/persona/) — Read Persona inquiries, accounts, verifications and reports.
+- [PestScan MCP server](servers/pestscan/) — Read customers, locations, orders, appointments, infestations and bait stations in PestScan.
+- [PHC GO MCP server](servers/phc-go/) — Read clients, invoices and stock records in PHC GO.
+- [Phorest MCP server](servers/phorest/) — Read clients, appointments and products; book, cancel and create clients or vouchers in Phorest.
+- [Photon Health MCP server](servers/photon-health/) — Read Photon Health patients, prescriptions, orders, pharmacies and medications; screen interactions.
+- [Photoroom MCP server](servers/photoroom/) — Check image balance, remove backgrounds and edit product images in Photoroom.
+- [PHP Point of Sale MCP server](servers/php-point-of-sale/) — Read PHP Point of Sale items, sales, customers and 138 reports; manage customers, items, expenses.
+- [Phrase MCP server](servers/phrase/) — Read projects, keys and translations; create keys and update translations in Phrase.
+- [Picqer MCP server](servers/picqer/) — Read products, stock, orders and picklists; pause and resume orders in Picqer.
+- [PiggyVest Business MCP server](servers/piggyvest-business-api/) — Read wallets and transactions, check payees, and send or schedule transfers in PiggyVest Business.
+- [Pin Payments MCP server](servers/pin-payments/) — Read Pin Payments charges, refunds, balances, transfers and subscriptions without moving money.
+- [Pinecone MCP server](servers/pinecone/) — Query, read, upsert and delete vectors across indexes and namespaces in Pinecone.
+- [Pingboard MCP server](servers/pingboard/) — Read users, groups, out-of-office statuses and custom profile fields in Pingboard.
+- [Pingdom MCP server](servers/pingdom/) — Check uptime, outages and response times; pause checks and schedule maintenance windows in Pingdom.
+- [Pinpoint MCP server](servers/pinpoint-ats/) — Read jobs, candidates, applications and interviews; add comments to applications in Pinpoint.
+- [Pipedrive MCP server](servers/pipedrive/) — Read deals, persons, organizations, activities and pipelines; create and update CRM records.
+- [Pipeline CRM MCP server](servers/pipeline-crm/) — Manage Pipeline CRM deals, people, companies, notes and calendar entries.
+- [PipeRun MCP server](servers/piperun/) — Read deals, people, companies and activities; create records and update deals in PipeRun.
+- [Pirsch Analytics MCP server](servers/pirsch/) — Read Pirsch web analytics: visitors, pages, referrers, UTM, events, funnels and sessions.
+- [Placetel MCP server](servers/placetel/) — Read Placetel calls, recordings, numbers and routing; edit contacts, start calls, send SMS.
+- [Plain MCP server](servers/plain/) — Read support threads and customers; add notes, labels, assignments and priority in Plain.
+- [Plaky MCP server](servers/plaky/) — Read boards and items, create items, set field values and add comments in Plaky.
+- [Planable MCP server](servers/planable/) — Read posts, pages and metrics; create post drafts, comments and media in Planable.
+- [Planday MCP server](servers/planday/) — Read shifts and absences; create draft shifts, approve or deny absence requests in Planday.
+- [Plane MCP server](servers/plane/) — Read projects, work items, cycles and modules; create and update work items in Plane.
+- [Planerio MCP server](servers/planerio/) — Read shifts, staffing requirements, staff, employees, absences and vacation days in Planerio.
+- [PlanetScale MCP server](servers/planetscale/) — Read databases, branches and schemas; create branches and deploy requests in PlanetScale.
+- [Planio MCP server](servers/planio/) — List and update issues, log time, read projects and run open-issue health reports in Planio.
+- [Planning Center MCP server](servers/planning-center/) — Read people, service plans, teams, songs, calendar events and groups in Planning Center.
+- [PlanRadar MCP server](servers/planradar/) — Read projects, tickets, lists, documents and approval requests in PlanRadar.
+- [Planyo MCP server](servers/planyo/) — Search availability, read reservations and usage; make reservations in Planyo.
+- [Plausible MCP server](servers/plausible-analytics/) — Query site stats, realtime visitors, breakdowns and goals from Plausible Analytics.
+- [Play Systems MCP server](servers/play-systems-api/) — Read e-invoices and payments, hosting packages, domains, DNS and web usage in Play Systems.
+- [Playground MCP server](servers/playground-childcare/) — Read CRM leads and tasks, and summarize lead pipelines in Playground.
+- [PlentyONE MCP server](servers/plentymarkets/) — Review PlentyONE orders, items, stock and contacts; add comments and update order status.
+- [Plivo MCP server](servers/plivo/) — Read messages, calls and account balance; send SMS and place outbound calls in Plivo.
+- [Ploi MCP server](servers/ploi/) — Read servers, sites, logs, deployments and certificates; start site deployments in Ploi.
+- [Ploomes MCP server](servers/ploomes/) — Read deals, contacts, tasks and orders; create, win or lose deals and log interactions in Ploomes.
+- [Plumsail Documents MCP server](servers/plumsail-documents/) — Generate documents from templates and convert Office files to PDF in Plumsail Documents.
+- [Plunk MCP server](servers/plunk/) — Manage contacts, templates and campaigns, read segments, and send email in Plunk.
+- [Plutio MCP server](servers/plutio/) — Manage Plutio clients, projects, tasks, time entries and invoices.
+- [Pobuca Connect MCP server](servers/pobuca-connect/) — Read and update Pobuca Connect contacts and organizations; look up teams and custom fields.
+- [Pocketlaw MCP server](servers/pocketlaw/) — Read documents, templates and folders; create and update documents in Pocketlaw.
+- [Podigee MCP server](servers/podigee/) — Read podcasts, episodes, analytics and contributors; create and update episodes in Podigee.
+- [POEditor MCP server](servers/poeditor/) — Read projects, languages and terms; export translations; add terms and translations in POEditor.
+- [Point of Rental MCP server](servers/point-of-rental/) — Read contracts, stock and invoices; create and update customers in Point of Rental.
+- [Polar MCP server](servers/polar-sh/) — Products, customers, orders, subscriptions, benefits, revenue metrics and refunds.
+- [Pool Brain MCP server](servers/pool-brain/) — Read customers, routes, jobs and invoices; create or update customers and add notes in Pool Brain.
+- [Pool Service Software MCP server](servers/pool-service-software/) — Read clients, routes, jobs and invoices; create and schedule jobs in Pool Service Software.
+- [Porkbun MCP server](servers/porkbun/) — Read domains, DNS records and nameservers; create, edit and delete DNS records in Porkbun.
+- [Portkey MCP server](servers/portkey/) — Read AI-gateway analytics, configs, virtual keys, workspaces and users; log request feedback.
+- [Poster POS MCP server](servers/poster-pos/) — Read menus, transactions, and product sales reports in Poster POS.
+- [PostGrid MCP server](servers/postgrid/) — Read letters, contacts and templates; send or cancel letters and verify addresses in PostGrid.
+- [PostHog MCP server](servers/posthog/) — Read insights, dashboards, events, feature flags and error issues in PostHog.
+- [PostNL MCP server](servers/postnl/) — Track shipments and read shipment status changes in PostNL.
+- [PowerHub MCP server](servers/powerhub/) — List orders, products, stock, shipments and invoices in PowerHub.
+- [Practice Better MCP server](servers/practice-better/) — Read Practice Better clients, sessions, availability, services, packages, invoices and forms.
+- [Precoro MCP server](servers/precoro/) — Read Precoro purchase orders, invoices, suppliers and budgets; approve, reject and submit documents.
+- [PrestaShop MCP server](servers/prestashop/) — Read products, orders, customers and stock, and compute order value reports in PrestaShop.
+- [pretix MCP server](servers/pretix/) — Read pretix events, tickets and orders; check attendees in or out with your own account.
+- [Price2Spy MCP server](servers/price2spy/) — Read tracked products, competitor prices, monitored URLs and price history in Price2Spy.
+- [PriceLabs MCP server](servers/pricelabs/) — Read listings, prices, metrics and nudges, and set date overrides and sync prices in PriceLabs.
+- [Printful MCP server](servers/printful/) — Browse the Printful catalog, orders, shipping quotes and stats, and create draft orders and mockups.
+- [Printify MCP server](servers/printify/) — Read shops, catalog blueprints, print providers, products and orders; create and publish products.
+- [PrintPoss MCP server](servers/printposs/) — Read stores, products, orders and wallet; create print-on-demand orders in PrintPoss.
+- [Prisync MCP server](servers/prisync/) — Read products, brands, competitor URLs and prices; add and edit products in Prisync.
+- [Privy MCP server](servers/privy/) — Read-only: wallets, balances, transactions, users and policies in Privy.
+- [ProAbono MCP server](servers/proabono/) — Read subscriptions, offers, usage and invoices; create or update customers in ProAbono.
+- [Process Street MCP server](servers/process-street/) — Read workflow runs, tasks, approvals, users and data sets; run searches in Process Street.
+- [Prodigi MCP server](servers/prodigi/) — Read Prodigi print orders, tracking and product details; compare quotes without placing orders.
+- [Productboard MCP server](servers/productboard/) — Read features, notes, teams and members; create notes and update entities in Productboard.
+- [Productive.io MCP server](servers/productive-io/) — Read projects, tasks, time and invoices; create or update tasks and log time in Productive.io.
+- [Progenda MCP server](servers/progenda/) — Read patients, calendars, appointments and open slots; book and move appointments in Progenda.
+- [Project Insight MCP server](servers/project-insight/) — List and search projects and tasks, and create projects in Project Insight.
+- [Projul MCP server](servers/projul/) — Read clients, projects, estimates, tasks and invoices; create clients, tasks and notes in Projul.
+- [ProofHub MCP server](servers/proofhub/) — Read projects, tasks, comments, people and time entries; create tasks and comments in ProofHub.
+- [Properly MCP server](servers/properly/) — Manage properties, bookings and cleaning jobs, and post job chat messages in Properly.
+- [Property Meld MCP server](servers/property-meld/) — List and read work orders, properties and vendors in Property Meld.
+- [Propertyware MCP server](servers/propertyware/) — Read Propertyware properties, leases and work orders; add maintenance tasks and comments.
+- [ProPet MCP server](servers/propet/) — Read bookings, kennels, pets and orders; create or update customers and pets, add notes in ProPet.
+- [PropManagement MCP server](servers/propmanagement/) — Read tenants, payments and maintenance; create and update properties and tenants in PropManagement.
+- [Proposify MCP server](servers/proposify/) — Read templates and documents, create and edit proposals, clients and companies in Proposify.
+- [Propstack MCP server](servers/propstack/) — Read Propstack contacts, properties, projects, deals, tasks, events; create and update CRM records.
+- [Prospeo MCP server](servers/prospeo/) — Search people and companies, enrich contacts and check credits in Prospeo.
+- [Protime MCP server](servers/protime/) — Read clockings, absences, assignments, contracts, people and departments in Protime.
+- [ProWorkflow MCP server](servers/proworkflow/) — Read projects, tasks, invoices and time; create and update tasks, log time in ProWorkflow.
+- [Przelewy24 MCP server](servers/przelewy24/) — Look up payments, refunds and settlements; register payment links and refunds in Przelewy24.
+- [Publer MCP server](servers/publer/) — Read posts, accounts, media and analytics; schedule posts or save drafts in Publer.
+- [Pulseway MCP server](servers/pulseway/) — List devices, alerts, antivirus status and audit logs, and run scripts on devices in Pulseway.
+- [PushEngage MCP server](servers/pushengage/) — Read notifications, segments and analytics; create notifications in PushEngage.
+- [PushPress MCP server](servers/pushpress/) — Read members, classes, check-ins, events and plans; create customers in PushPress.
+- [Putiikkipalvelu MCP server](servers/putiikkipalvelu/) — Search products, read categories, reviews, pages and shipping methods in Putiikkipalvelu.
+- [Qapla' MCP server](servers/qapla/) — Read shipments, orders, tracking changes and couriers; push shipments in Qapla'.
+- [Qashier MCP server](servers/qashier/) — Read checkout sessions; create payment links, expire sessions and refund payments in Qashier.
+- [Qdrant MCP server](servers/qdrant/) — Search vectors and read points; create collections and write points and payloads in Qdrant.
+- [Qgiv MCP server](servers/qgiv/) — Read Qgiv (Bloomerang Fundraising) donations, refunds, recurring gifts, P2P registrations, events.
+- [Qminder MCP server](servers/qminder/) — Read locations, lines and tickets; add visitors, call and finish tickets in Qminder.
+- [Qoblex MCP server](servers/qoblex/) — Read products, stock levels, sale and purchase orders, customers and suppliers in Qoblex.
+- [Qovery MCP server](servers/qovery/) — Read environments, services and deployments; deploy or stop environments; restart apps in Qovery.
+- [Quaderno MCP server](servers/quaderno/) — MCP server for Quaderno — tax-rate calculation, invoices, contacts, products, receipts & expenses.
+- [Qualio MCP server](servers/qualio/) — Read documents, quality events, suppliers and training; create and update events in Qualio.
+- [Quarterwise MCP server](servers/quarterwise/) — Read properties, HMRC categories and transactions; add income and expenses in Quarterwise.
+- [Quartix MCP server](servers/quartix/) — Read vehicle and driver positions, trips, trip summaries and groups in Quartix.
+- [Quendoo MCP server](servers/quendoo/) — Read rooms, rates and bookings; set availability, rates, restrictions; book and cancel in Quendoo.
+- [Quentn MCP server](servers/quentn/) — Read contacts, tags, deals and campaign stats; write contacts, contact tags and deals in Quentn.
+- [Quickbase MCP server](servers/quickbase/) — Query records, run reports and formulas, and insert or update records in Quickbase.
+- [QuickBooks Time MCP server](servers/quickbooks-time/) — Read users, jobcodes and timesheets; add or change timesheets and add jobcodes in QuickBooks Time.
+- [QuickInvoice MCP server](servers/quickinvoice/) — Read and create invoices, and read customers, products and services in QuickInvoice.
+- [QuickPay MCP server](servers/quickpay/) — List payment links and create hosted checkout links in QuickPay.
+- [Quinyx MCP server](servers/quinyx/) — Read groups, roles, employees, agreement metadata, role assignments and planned shifts.
+- [Quipu MCP server](servers/quipu/) — Read contacts, invoices and book entries; create contacts and draft invoices in Quipu.
+- [Quire MCP server](servers/quire/) — Search tasks and read projects, comments, members and reminders in Quire.
+- [QuotaPath MCP server](servers/quotapath/) — Read deals, payouts, plans, teams and users, and create, update or delete deals in QuotaPath.
+- [Quoter MCP server](servers/quoter/) — Read quotes, contacts and catalog items; create quotes, line items and contacts in Quoter.
+- [Qvoo CRM MCP server](servers/qvoo/) — Read leads, contacts, properties and tasks; create, update and complete records in Qvoo CRM.
+- [Qwilr MCP server](servers/qwilr/) — Read pages, blocks and users; create draft pages, publish pages and set link expiry in Qwilr.
+- [Rackbeat MCP server](servers/rackbeat/) — Read Rackbeat products, location stock, sales orders and customer summaries.
+- [Ragic MCP server](servers/ragic/) — Read sheets and records; create, update, lock and delete records in Ragic.
+- [Railway MCP server](servers/railway/) — Read projects, deployments and logs, and redeploy services in Railway.
+- [Raisely MCP server](servers/raisely/) — Read campaigns, donations, profiles and supporters; record offline donations and upsert users.
+- [Raken MCP server](servers/raken/) — Read projects, daily reports, time cards and observations; create and update projects in Raken.
+- [Raklet MCP server](servers/raklet/) — Read members, events, plans and payments, and create contacts or news posts in Raklet.
+- [Ranktracker MCP server](servers/ranktracker/) — Read tracked keywords, rankings, share of voice and SERP data in Ranktracker.
+- [rapidmail MCP server](servers/rapidmail/) — Read rapidmail lists, recipients, mailings and stats; add, update or unsubscribe one recipient.
+- [Rasayel MCP server](servers/rasayel/) — Read conversations, contacts and teammates; send text messages in Rasayel.
+- [RaspberryPints MCP server](servers/raspberrypints/) — Read taps, beers and pours; add beers and tap them in RaspberryPints.
+- [Raygun MCP server](servers/raygun/) — List error groups, traces and deployments, and resolve errors or create deployments in Raygun.
+- [RAYNET CRM MCP server](servers/raynetcrm/) — Read companies, persons, leads, deals and tasks; create leads and tasks in RAYNET CRM.
+- [RD Station MCP server](servers/rd-station/) — Read CRM deals, contacts and tasks, and write contacts, deals and tasks in RD Station.
+- [Re:amaze MCP server](servers/re-amaze/) — Manage Re:amaze conversations, messages, contacts and help articles.
+- [ready2order MCP server](servers/ready2order/) — Read products, stock, bills, open orders and customers; set product stock in ready2order.
+- [Realtime Register MCP server](servers/realtime-register/) — Check domains, read domains and DNS zones, and update DNS zone records in Realtime Register.
+- [Rebrandly MCP server](servers/rebrandly/) — Read short links, domains and tags, and create or update short links in Rebrandly.
+- [Rebuy MCP server](servers/rebuy/) — Read recommended, top-selling, trending and collection products for a store in Rebuy.
+- [Recall.ai MCP server](servers/recall-ai/) — List bots, recordings and transcripts, and send or remove meeting bots in Recall.ai.
+- [Recharge MCP server](servers/recharge/) — Read subscriptions, customers, charges, orders; skip charges, cancel or activate subscriptions.
+- [Rechnio MCP server](servers/rechnio/) — List invoices, customers, bank transactions and receipts; create draft invoices in Rechnio.
+- [ReciPal MCP server](servers/recipal/) — Read recipes, nutrition and inventory, manage ingredients and costs, and render ReciPal labels.
+- [Reclaim.ai MCP server](servers/reclaimai/) — Read tasks, habits, events and scheduling links; create and update Reclaim tasks and habits.
+- [Recommand MCP server](servers/recommand/) — Read documents and the inbox, verify Peppol recipients and send invoices in Recommand.
+- [Recranet MCP server](servers/recranet/) — Read reservations, accommodations, unit availability, rates and guest records in Recranet.
+- [Recruit CRM MCP server](servers/recruit-crm/) — Search candidates, jobs, deals and tasks; add candidates, notes and tasks in Recruit CRM.
+- [Recruitee MCP server](servers/recruitee/) — Search Recruitee candidates, jobs, pipelines and interviews, and add notes, tags and tasks.
+- [Recruitis MCP server](servers/recruitis/) — Read candidates, positions, checklists, hiring NPS and offers in Recruitis.
+- [Recurly MCP server](servers/recurly/) — MCP server for Recurly — accounts, subscriptions, invoices, plans; cancel & pause subs.
+- [Recurpay MCP server](servers/recurpay/) — Read subscriptions, subscribers and orders; manage renewals, billing skips and payment links.
+- [Redmine MCP server](servers/redmine/) — List projects, issues and time entries; create and update issues, log time in Redmine.
+- [Redo MCP server](servers/redo/) — Read returns, orders, stock and invoices; comment on returns and set return status in Redo.
+- [reenio MCP server](servers/reenio/) — Read reservations, customers and payments; change states and blocked times in reenio.
+- [Referral Factory MCP server](servers/referral-factory/) — Read campaigns, referrers, leads and rewards; add referrers, qualify leads in Referral Factory.
+- [Referral Rock MCP server](servers/referral-rock/) — Read Referral Rock programs, members, referrals, rewards and payouts; add members and referrals.
+- [ReferralCandy MCP server](servers/referralcandy/) — Read campaigns and rewards; enroll advocates, record purchases, update rewards in ReferralCandy.
+- [ReferralHero MCP server](servers/referralhero/) — Read ReferralHero campaigns, subscribers, referrals and rewards; add subscribers and points.
+- [Referrals.com MCP server](servers/referrals-com/) — Read brands, campaigns and stats; create or update brands and campaigns in Referrals.com.
+- [Refersion MCP server](servers/refersion/) — Read affiliates, activity, links and conversions; resend affiliate welcome emails in Refersion.
+- [Refiner MCP server](servers/refiner/) — Read surveys, responses and reports; identify users, track events and tag responses in Refiner.
+- [Reftab MCP server](servers/reftab/) — Read assets, licenses, loans, locations and maintenance records in Reftab.
+- [Regi MCP server](servers/regi/) — List WhatsApp numbers and templates; send an approved template message in Regi.
+- [Regla MCP server](servers/regla-is/) — Read account keys, transactions, balances, customers, products and invoice headers in Regla.
+- [Regsta MCP server](servers/regsta/) — Read employees, time records and planned shifts in Regsta.
+- [Release Radar MCP server](servers/release-radar/) — Correlate GitHub releases with Sentry issues and PagerDuty incidents.
+- [Remote MCP server](servers/remote/) — Read employments, time off, timesheets, leave balances and public holidays in Remote.
+- [RemoteLock MCP server](servers/remotelock/) — Read RemoteLock devices and guests; manage door access and physically lock or unlock doors.
+- [Render MCP server](servers/render/) — Read services, deploys, logs and databases, and trigger deploys in Render.
+- [Rental Software MCP server](servers/rental-software/) — Check availability and prices; read leads and customers; create or update them in Rental Software.
+- [Rentec Direct MCP server](servers/rentec-direct/) — List properties, tenants, leases and work orders; create work orders in Rentec Direct.
+- [Rentlio MCP server](servers/rentlio/) — Read reservations, guests and folios; check in reservations and add notes in Rentlio.
+- [Rentman MCP server](servers/rentman/) — Read projects, equipment, crew and invoices, and create contacts and projects in Rentman.
+- [RentMy MCP server](servers/rentmy/) — Search rental products, check prices and build carts in RentMy.
+- [Rentvine MCP server](servers/rentvine/) — Read properties, leases, tenants, work orders, bills and ledger transactions in Rentvine.
+- [Reoon Email Verifier MCP server](servers/reoon-email-verifier/) — Read Reoon credits, quick-check emails, and run confirmed bulk verification jobs.
+- [RepairDesk MCP server](servers/repairdesk/) — Read tickets, customers, stock and invoices; add confirmed internal ticket notes.
+- [Repricer.com MCP server](servers/repricer-com/) — Request, download and schedule reports; export and import the repricer file in Repricer.com.
+- [Repuso MCP server](servers/repuso/) — Read reviews, rating history and AI summaries, and set review status in Repuso.
+- [RescueTime MCP server](servers/rescuetime/) — Read time per category, daily summaries, alerts, highlights and focus sessions in RescueTime.
+- [Resemble AI MCP server](servers/resemble-ai/) — Read voices, clips and deepfake checks; create projects and speech in Resemble AI.
+- [Resend MCP server](servers/resend/) — Read sent emails, domains, contacts and usage; send or schedule emails in Resend.
+- [Reservio MCP server](servers/reservio/) — Check open slots, list bookings, services and staff, book appointments and group events in Reservio.
+- [Resi MCP server](servers/resi/) — Read properties, units, leads and sync logs; update unit rent and availability in Resi.
+- [Resly MCP server](servers/resly/) — Read reservations, rooms and rates; set room status, send guest messages, change rates in Resly.
+- [resOS MCP server](servers/resos/) — Read bookings, guests and availability; create, update or cancel bookings in resOS.
+- [Resource Guru MCP server](servers/resource-guru/) — Read bookings, resources, projects and timesheets; create bookings in Resource Guru.
+- [respond.io MCP server](servers/respond-io/) — Read contacts, messages and channels; update contacts, tags and conversations in respond.io.
+- [RetailCloud MCP server](servers/retailcloud-pos/) — Read products, orders and purchase orders; update stock, costs, tracking in RetailCloud.
+- [Retainful MCP server](servers/retainful/) — List contacts and lists; create contacts, add them to lists and record events in Retainful.
+- [Retently MCP server](servers/retently/) — Read feedback, scores and campaigns; manage customers, suppressions and surveys in Retently.
+- [Return Prime MCP server](servers/return-prime/) — Read return and exchange requests, with status, order and customer, in Return Prime.
+- [ReturnGO MCP server](servers/returngo/) — Read return requests, refunds and shipments; set RMA status and add comments in ReturnGO.
+- [ReturnLogic MCP server](servers/returnlogic/) — Read returns, orders and products; flag returns and mark items received in ReturnLogic.
+- [Rev.ai MCP server](servers/rev-ai/) — Transcribe audio with Rev.ai: submit jobs by URL, read transcripts, summaries and captions.
+- [Revamp CRM MCP server](servers/revamp-crm/) — Read Revamp CRM contacts, deals, notes and orders; create and update contacts, deals and notes.
+- [REVIEWS.io MCP server](servers/reviews-io/) — Read REVIEWS.io product and company reviews, ratings, UGC, surveys; tag reviews; invite one buyer.
+- [Reviewshake MCP server](servers/reviewshake/) — Read reviews and widgets; subscribe or unsubscribe customers and manage widgets in Reviewshake.
+- [Reviso MCP server](servers/reviso/) — Read customers, invoices and ledger entries; create customers and draft invoices in Reviso.
+- [Rewardful MCP server](servers/rewardful/) — Browse affiliates, referrals, commissions and payouts, and set up campaigns and affiliates.
+- [Rex Software MCP server](servers/rex-software/) — Read contacts, listings, tenancies and tasks; create a person contact, note or reminder.
+- [Ringover MCP server](servers/ringover/) — List calls, transcripts and AI summaries, and create contacts in Ringover.
+- [Rinkel MCP server](servers/rinkel/) — Read Rinkel calls, voicemails, contacts and numbers; add call notes, edit contacts, block numbers.
+- [Rise.ai MCP server](servers/rise-ai/) — Read store credit wallets, transactions, gift cards and gift card orders in Rise.ai.
+- [Rivile GAMA MCP server](servers/rivile-gama/) — List product records and sales or purchase document headers; summarize activity in Rivile GAMA.
+- [Rivo MCP server](servers/rivo/) — Read customers, points, rewards and referrals; adjust points, rewards and favorites in Rivo.
+- [Roadmunk MCP server](servers/roadmunk/) — Read roadmaps, items and milestones; create and update items and milestones in Roadmunk.
+- [Robaws MCP server](servers/robaws/) — Read clients, offers, work orders and invoices; create clients and leads in Robaws.
+- [Robly MCP server](servers/robly/) — Find Robly contacts and lists; subscribe, update and move contacts between lists.
+- [Rock Gym Pro MCP server](servers/rock-gym-pro/) — Read customers, bookings, check-ins, invoices and sales in Rock Gym Pro.
+- [Rock RMS MCP server](servers/rock-rms/) — Look up people, groups, campuses and records by id in Rock RMS.
+- [Rollbar MCP server](servers/rollbar/) — Read error items, occurrences and deploys; update item status and assignee in Rollbar.
+- [ROLLER MCP server](servers/roller/) — Search bookings, check availability, and read guests, waivers and payments in ROLLER.
+- [RoofLink MCP server](servers/rooflink/) — Read jobs, customers, to-dos and work orders; create and complete to-dos in RoofLink.
+- [Rootly MCP server](servers/rootly/) — Read incidents, alerts and on-call; update incidents and acknowledge or resolve alerts in Rootly.
+- [Rossum MCP server](servers/rossum/) — Read queues, annotations, extracted data and blockers; start and confirm annotations in Rossum.
+- [Rosterfy MCP server](servers/rosterfy/) — Read people, events, training and rewards; assign and remove people on shifts in Rosterfy.
+- [RotaCloud MCP server](servers/rotacloud/) — Read RotaCloud shifts, attendance, leave, availability and payroll; create shifts and handle leave.
+- [Rotageek MCP server](servers/rotageek/) — Read staff, locations, shifts, gaps and leave; create leave requests in Rotageek.
+- [Rotessa MCP server](servers/rotessa/) — List customers and read customer details and transaction reports in Rotessa.
+- [Route4Me MCP server](servers/route4me/) — Read routes, vehicles and orders; optimize routes and create or update orders in Route4Me.
+- [Routific MCP server](servers/routific/) — Optimize vehicle routes and same-day pickups and deliveries, and read job results in Routific.
+- [Royal Mail MCP server](servers/royal-mail/) — Read Click & Drop orders and carriers in Royal Mail.
+- [RSS.com MCP server](servers/rss-com/) — Read podcasts and episodes; create and edit episodes, chapters and transcripts in RSS.com.
+- [Ruddr MCP server](servers/ruddr/) — Read projects, clients, members, time, allocations and expenses in Ruddr.
+- [Rule MCP server](servers/rule-io/) — Read subscribers, tags, templates and suppressions; create subscribers and add tags in Rule.
+- [Run my Accounts MCP server](servers/run-my-accounts/) — Read customers, invoices, vendor bills, trial balance and ledger transactions in Run my Accounts.
+- [RunCloud MCP server](servers/runcloud/) — Read RunCloud servers, web apps, databases and logs; deploy, restart services, renew SSL.
+- [Runn MCP server](servers/runn/) — Read people, projects and logged time, and create assignments or log time in Runn.
+- [Runpod MCP server](servers/runpod/) — Read Pods, endpoints, billing and GPU stock; start, stop or terminate Pods in Runpod.
+- [RxNorm MCP server](servers/rxnorm/) — Look up drug names, RxCUIs, ingredients and interactions in RxNorm.
+- [Rydoo MCP server](servers/rydoo/) — Read expenses, users, branches, groups, projects and trips in Rydoo.
+- [Safefood 360 MCP server](servers/safefood-360/) — Read Safefood 360 documents, complaints, suppliers, materials; create complaints, update documents.
+- [SafetyChain MCP server](servers/safetychain/) — Read SafetyChain food safety records, CAPAs, forms, suppliers, items, locations and equipment.
+- [SafetyCulture MCP server](servers/safetyculture/) — Read inspections, corrective actions, templates and groups in SafetyCulture.
+- [Sage Accounting MCP server](servers/sage-accounting/) — Read contacts, invoices, bills, ledger and bank accounts; create contacts in Sage Accounting.
+- [Sage Sales Management MCP server](servers/sage-sales-management/) — Read accounts, contacts, opportunities; create records and update deals in Sage Sales Management.
+- [Sakari MCP server](servers/sakari/) — Manage Sakari SMS contacts, conversations, templates and campaigns, and send texts.
+- [Saldeo MCP server](servers/saldeo/) — Read SaldeoSMART companies, contractors, documents, invoices, bank statements and employees.
+- [SalesAutopilot MCP server](servers/salesautopilot/) — List subscriber lists, look up contacts, and read campaign statistics in SalesAutopilot.
+- [SalesBinder MCP server](servers/salesbinder/) — Read SalesBinder customers, inventory, warehouse locations, invoices and sales orders.
+- [SalesDrive MCP server](servers/salesdrive/) — Read and update orders, add order notes, and find managers by phone in SalesDrive.
+- [Salesflare MCP server](servers/salesflare/) — Read accounts, contacts, deals and tasks; create and update them in Salesflare.
+- [Salesmate MCP server](servers/salesmate/) — Read contacts, companies, deals, notes and users; create contacts and add notes in Salesmate.
+- [Salesmsg MCP server](servers/salesmsg/) — Read contacts, conversations and messages, and update contact details in Salesmsg.
+- [SalesNOW MCP server](servers/salesnow/) — Read contacts, companies, deals, leads and tasks; create and update contacts and tasks in SalesNOW.
+- [SalesPlay POS MCP server](servers/salesplay-pos/) — Read products, stock, receipts and customers; set stock and create products in SalesPlay POS.
+- [SalesRabbit MCP server](servers/salesrabbit/) — Read leads, statuses, users and org units; create and update leads in SalesRabbit.
+- [Saloning MCP server](servers/saloning/) — Create and update appointment requests for a salon in Saloning.
+- [Salsa Engage MCP server](servers/salsa-engage/) — Search supporters, donations, emails and segments; create or update supporters in Salsa Engage.
+- [SamCart MCP server](servers/samcart/) — Read orders, customers and subscriptions; update order fields, cancel subscriptions in SamCart.
+- [Samita MCP server](servers/sami-wholesale-pricing-b2b/) — Read wholesale and volume pricing rules and their tiers in Samita.
+- [sanctions.io MCP server](servers/sanctions-io/) — Screen names against sanctions, PEP and watchlists; list screening sources in sanctions.io.
+- [Sapling HR MCP server](servers/sapling-hr/) — Search employee profiles, read profile fields and list HR tasks in Sapling HR.
+- [Sapo MCP server](servers/sapo/) — Read Sapo store products, orders, customers and stock levels; edit order notes and stock.
+- [Sarbacane MCP server](servers/sarbacane/) — Read Sarbacane campaigns, stats, lists and blacklists; manage contacts and draft email campaigns.
+- [SatisMeter MCP server](servers/satismeter/) — Read surveys, responses and statistics for NPS, CSAT and CES surveys in SatisMeter.
+- [SavvyCal MCP server](servers/savvycal/) — Read and create SavvyCal scheduling links and booked events.
+- [Scalapay MCP server](servers/scalapay/) — Read order and payout reconciliation records in Scalapay.
+- [Scalefusion MCP server](servers/scalefusion/) — Read managed devices and groups, and lock, unlock, reboot or move devices in Scalefusion.
+- [Scaleway MCP server](servers/scaleway/) — Read instances, volumes, clusters, databases and DNS; power instances on or off in Scaleway.
+- [Scalingo MCP server](servers/scalingo/) — Manage Scalingo PaaS apps, deployments, containers, logs and env vars from your AI assistant.
+- [Schedule it MCP server](servers/schedule-it/) — Read Schedule it events, resources, groups and labels; create and update events and resources.
+- [SchoolBusTrack MCP server](servers/schoolbustrack/) — Read pupils, routes, bus positions, trips, boarding lists and incidents in SchoolBusTrack.
+- [Scrada MCP server](servers/scrada/) — Read journals, cash books and Peppol documents; record payments in Scrada.
+- [ScrapeNinja MCP server](servers/scrapeninja/) — Retrieve or render public pages with ScrapeNinja, using explicit marketplace charge confirmation.
+- [ScrapeOwl MCP server](servers/scrapeowl/) — Check ScrapeOwl usage and retrieve, extract or render public pages with confirmed credit usage.
+- [ScrapingAnt MCP server](servers/scrapingant/) — Fetch web pages as HTML, Markdown or AI-extracted fields, and read credit usage in ScrapingAnt.
+- [ScrapingBee MCP server](servers/scrapingbee/) — Fetch and extract web pages, search Google and Amazon, read Walmart and YouTube data in ScrapingBee.
+- [Scrive MCP server](servers/scrive/) — Read document metadata and history, and summarize document statuses in Scrive.
+- [Seal Subscriptions MCP server](servers/seal-subscriptions/) — Manage Seal Subscriptions on Shopify: subscriptions, billing attempts, items, discounts, rules.
+- [Searchanise MCP server](servers/searchanise/) — Search products, categories and pages, get suggestions, and delete index items in Searchanise.
+- [Segment MCP server](servers/segment/) — Read sources, destinations, tracking plans and warehouses, and their connections in Segment.
+- [Sell.app MCP server](servers/sell-app/) — Read products, orders, disputes, license keys, coupons and store settings in Sell.app.
+- [Sellasist MCP server](servers/sellasist/) — Read Sellasist orders, products, stock, customers, invoices, returns; add order notes, set status.
+- [Sellfy MCP server](servers/sellfy/) — Validate, activate and revoke license keys sold with your products in Sellfy.
+- [Sellize MCP server](servers/sellize/) — Read orders, products and licence keys; add stock, create products and coupons in Sellize.
+- [Sello MCP server](servers/sello/) — Read orders, products, messages and sales stats; update orders and product stock in Sello.
+- [Sellsy MCP server](servers/sellsy/) — Search and read Sellsy companies, contacts, opportunities, invoices and tasks; create records.
+- [Selzy MCP server](servers/selzy/) — Read lists, contacts and campaigns; add or unsubscribe contacts in Selzy.
+- [Semaphore CI MCP server](servers/semaphore-ci/) — Read pipelines, job logs, agents and flaky tests; rebuild, stop or terminate runs in Semaphore CI.
+- [Sematext MCP server](servers/sematext/) — Read Synthetics monitors and Logs; start monitor runs and search logs in Sematext.
+- [Semble MCP server](servers/semble/) — Read Semble patients, bookings, invoices and products; create patients and tasks, label patients.
+- [Sendbird MCP server](servers/sendbird/) — MCP server for Sendbird — chat users, channels, members, and messages from your AI client.
+- [Sendcloud MCP server](servers/sendcloud/) — Read shipments, parcels, orders, returns and service points in Sendcloud.
+- [Sender.net MCP server](servers/sender-net/) — Manage subscribers and groups, read campaign stats and create draft campaigns in Sender.net.
+- [SendFox MCP server](servers/sendfox/) — Read contacts, lists and campaigns; add contacts, attach tags, draft and test campaigns in SendFox.
+- [SendGrid MCP server](servers/sendgrid/) — Send email and read templates, marketing contacts, lists, stats, bounces and unsubscribes.
+- [Sendlane MCP server](servers/sendlane/) — Manage Sendlane lists, contacts, tags and custom fields; read campaign and SMS reports.
+- [SendLayer MCP server](servers/sendlayer/) — Send emails, check delivery events and manage webhooks in SendLayer.
+- [SendPost MCP server](servers/sendpost/) — Inspect SendPost delivery statistics, sending IPs, message metadata, domains, and suppressions.
+- [SendPulse MCP server](servers/sendpulse/) — Read lists, campaigns and blacklist; create mailing lists and blacklist entries in SendPulse.
+- [Sendspark MCP server](servers/sendspark/) — Read campaigns, prospects and transcripts; create campaigns and add prospects in Sendspark.
+- [Senja MCP server](servers/senja/) — Read and approve testimonials, add tags, create testimonials and list links in Senja.
+- [Sensible MCP server](servers/sensible/) — Start document extractions from URLs and read the extracted fields in Sensible.
+- [Sensibo MCP server](servers/sensibo/) — Read room temperature, humidity and AC state; set AC power, mode, temperature and timers in Sensibo.
+- [Sensorist MCP server](servers/sensorist/) — Read gateways, sensor measurements and alarm history in Sensorist.
+- [Senta MCP server](servers/senta/) — Review Senta clients, contacts and jobs, and update client records or add notes.
+- [Sentry MCP server](servers/sentry/) — Read issues, events, releases and queries; resolve or assign issues in Sentry.
+- [Seobility MCP server](servers/seobility/) — Read audit problems, keyword rankings and backlinks, and run live SEO checks in Seobility.
+- [SerpApi MCP server](servers/serpapi/) — Run search queries; read results, locations, past searches and account quota in SerpApi.
+- [SERPHouse MCP server](servers/serphouse/) — Run Google, Bing and Yahoo searches and look up locations in SERPHouse.
+- [Service Fusion MCP server](servers/service-fusion/) — Read Service Fusion customers, jobs, estimates, invoices and schedule; create customers and jobs.
+- [ServiceBridge MCP server](servers/servicebridge/) — Read work orders, invoices and customers; add leads, tasks and notes in ServiceBridge.
+- [ServiceM8 MCP server](servers/servicem8/) — Read jobs, clients, staff and bookings; create jobs and update their status in ServiceM8.
+- [ServiceMinder MCP server](servers/serviceminder/) — Find contacts, read appointments and invoices; add contacts, notes and tasks in ServiceMinder.
+- [ServiceMonster MCP server](servers/servicemonster/) — Read ServiceMonster customers, jobs, orders and schedules, and add customer notes.
+- [ServiceTrade MCP server](servers/servicetrade/) — Read jobs, appointments, deficiencies, invoices and assets, and add comments in ServiceTrade.
+- [Sesame HR MCP server](servers/sesame-hr/) — Read employees, departments, work entries, absences and shifts in Sesame HR.
+- [Setora MCP server](servers/setora/) — Read locations, slots and bookings; create clients, book, move and cancel in Setora.
+- [sevdesk MCP server](servers/sevdesk/) — Look up contacts, invoices, vouchers, orders and bank transactions, create drafts and send invoices.
+- [seven.io MCP server](servers/seven-io/) — Send SMS, read message logs, contacts and pricing, and run phone number lookups in seven.io.
+- [Shift4Shop MCP server](servers/shift4shop/) — Read orders, payments, shipments, customers, products and stock in Shift4Shop.
+- [Shiftavo MCP server](servers/shiftavo/) — Read shifts, employees, timesheets, labor cost and shift swaps in Shiftavo.
+- [Shiftbase MCP server](servers/shiftbase/) — Read Shiftbase rosters, timesheets, absences and availability; schedule shifts and review absences.
+- [Shiftbrook MCP server](servers/shiftbrook/) — Read shifts, people, leave and timesheets; add people and approve leave in Shiftbrook.
+- [Ship24 MCP server](servers/ship24/) — Look up, start and update parcel trackers and read tracking results in Ship24.
+- [ShipBob MCP server](servers/shipbob/) — Read orders, shipments, tracking and stock; create or cancel orders in ShipBob.
+- [Shipcloud MCP server](servers/shipcloud/) — Track shipments and quote shipping; prepare shipments, buy labels and request carrier pickups.
+- [Shipday MCP server](servers/shipday/) — Read Shipday orders, carriers and delivery status; create orders and assign drivers.
+- [ShipHero MCP server](servers/shiphero/) — Read orders, stock, shipments, returns and warehouse locations in ShipHero.
+- [Shipmondo MCP server](servers/shipmondo/) — Read shipments, sales orders, carriers, balances and statistics in Shipmondo.
+- [ShipMonk MCP server](servers/shipmonk/) — Read orders, products, receivings and returns; create and submit orders in ShipMonk.
+- [ShippingEasy MCP server](servers/shippingeasy/) — List stores, search and get orders, update order status and cancel orders in ShippingEasy.
+- [Shippit MCP server](servers/shippit/) — Get Shippit quotes, track and manage orders; create, label, book and cancel shipments on approval.
+- [Shippo MCP server](servers/shippo/) — Compare shipping rates, buy labels, track parcels, validate addresses and request refunds in Shippo.
+- [ShippyPro MCP server](servers/shippypro/) — Quote carrier rates, buy and void labels, track parcels and read orders in ShippyPro.
+- [Shiprocket MCP server](servers/shiprocket/) — Read orders, shipments, couriers and tracking; create orders and book AWBs in Shiprocket.
+- [ShipsGo MCP server](servers/shipsgo/) — Track ocean containers and air cargo, read their routes, and manage shipments in ShipsGo.
+- [ShipSlip MCP server](servers/shipslip/) — Quote shipping insurance, buy policies, and file claims on insured shipments in ShipSlip.
+- [ShipStation MCP server](servers/shipstation/) — Read orders, shipments, rates and stores; create, hold and tag orders in ShipStation.
+- [Shirtigo MCP server](servers/shirtigo/) — Read orders, projects, products and designs; create designs and projects in Shirtigo.
+- [Shop Boss MCP server](servers/shop-boss/) — Read repair orders, appointments, customers, vehicles, parts and shop reference data.
+- [Shopify MCP server](servers/shopify/) — Read products, orders and stock levels; set inventory quantities in Shopify.
+- [SHOPLINE MCP server](servers/shopline/) — Read products, orders and customers in SHOPLINE.
+- [Shopmonkey MCP server](servers/shopmonkey/) — Look up shop customers, vehicles, work orders and parts, and create orders or book appointments.
+- [Shopper Approved MCP server](servers/shopper-approved/) — Read seller and product reviews and rating statistics in Shopper Approved.
+- [Shoprenter MCP server](servers/shoprenter/) — Read products, orders, customers and categories in Shoprenter.
+- [Shoprocket MCP server](servers/shoprocket/) — MCP server for Shoprocket — orders, products, customers, store stats and discount codes.
+- [Shoptet MCP server](servers/shoptet/) — Read orders, products, customers, stock and sales reports; change order status in Shoptet.
+- [ShopVOX MCP server](servers/shopvox/) — Read quotes, invoices and sales leads; write companies, contacts, leads and notes in ShopVOX.
+- [Shopware MCP server](servers/shopware/) — Search shop entities, read records and list recent orders in Shopware.
+- [ShopWired MCP server](servers/shopwired/) — Read orders, products, customers and stock; set stock and order status in ShopWired.
+- [Short.io MCP server](servers/short-io/) — Read domains and short links; create, update and archive short links in Short.io.
+- [Shortcut MCP server](servers/shortcut/) — Search stories; read epics, stories and comments; create and update stories in Shortcut.
+- [Shotstack MCP server](servers/shotstack/) — Render videos from timelines, manage templates, probe media and quote AI generation in Shotstack.
+- [Sienge MCP server](servers/sienge/) — Read customers, sales contracts, receivables, purchase orders and units; create customers in Sienge.
+- [Sierra Interactive MCP server](servers/sierra-interactive/) — Find leads, tasks and agents; add notes and tasks; report lead sources in Sierra Interactive.
+- [Signable MCP server](servers/signable/) — Read envelopes, contacts and templates, and send reminders or cancel envelopes in Signable.
+- [Signaturit MCP server](servers/signaturit/) — Track signature requests; send reminders, cancel requests and manage contacts in Signaturit.
+- [Signeasy MCP server](servers/signeasy/) — Read pending and signed envelopes and templates; send reminders and cancel requests in Signeasy.
+- [SIGNL4 MCP server](servers/signl4/) — Read SIGNL4 alerts, teams, users and duty schedules; raise, acknowledge, close and annotate alerts.
+- [signNow MCP server](servers/signnow/) — Read documents, signing history, filled fields and templates in signNow.
+- [Signority MCP server](servers/signority/) — List documents and folders; summarize document signing activity in Signority.
+- [SignRequest MCP server](servers/signrequest/) — Read documents, signature requests and templates; send, cancel and resend requests in SignRequest.
+- [SignWell MCP server](servers/signwell/) — Create drafts, send signature requests and reminders, and get links to signed PDFs in SignWell.
+- [Silae MCP server](servers/silae/) — List payroll dossiers and employees, and summarize headcount in Silae.
+- [Silvasoft MCP server](servers/silvasoft/) — Read invoices, orders, products and stock; add customers and suppliers in Silvasoft.
+- [Simple Analytics MCP server](servers/simple-analytics/) — Read Simple Analytics stats: pageviews, visitors, pages, referrers, events and data exports.
+- [Simple Inventory MCP server](servers/simple-inventory/) — Read items, stock, folders and events; change stock, items and event webhooks in Simple Inventory.
+- [SimpleAMS MCP server](servers/simpleams/) — Read clients, policies, leads and commissions; create and update records in SimpleAMS.
+- [Simplecast MCP server](servers/simplecast/) — Read podcasts, episodes, seasons and download and listener analytics in Simplecast.
+- [Simplero MCP server](servers/simplero/) — Read contacts, products, purchases and automations; add or remove tags in Simplero.
+- [Simplesat MCP server](servers/simplesat/) — Read surveys, responses and customers; create or update customers in Simplesat.
+- [SimpleTexting MCP server](servers/simpletexting/) — Send SMS/MMS, manage contacts, and read campaigns, messages and media on SimpleTexting.
+- [Simplicate MCP server](servers/simplicate/) — Read organizations, sales and invoices; create organizations, persons and notes in Simplicate.
+- [SimplyBook.me MCP server](servers/simplybook-me/) — List services, slots and bookings, and create or cancel bookings in SimplyBook.me.
+- [SimplyMeet.me MCP server](servers/simplymeet-me/) — Read event types, open slots and bookings; cancel booked events in SimplyMeet.me.
+- [SimplyRETS MCP server](servers/simplyrets/) — Search SimplyRETS MLS listings and open houses; read listing and market analytics.
+- [SingleOps MCP server](servers/singleops/) — Search clients, list operations and custom inputs; create leads in SingleOps.
+- [sipgate MCP server](servers/sipgate/) — Read account details, users, numbers, and call history in sipgate.
+- [Sitemate MCP server](servers/sitemate/) — Read assets, issues, work orders, inspections and schedules in Sitemate.
+- [Skedda MCP server](servers/skedda/) — List venue spaces and booking occurrences, and get one booking in Skedda.
+- [Skedway MCP server](servers/skedway/) — Check users into eligible desk and parking bookings, and read API health in Skedway.
+- [Skio MCP server](servers/skio/) — Read subscriptions, orders and customers; pause, resume, cancel or move next billing dates in Skio.
+- [Skroutz MCP server](servers/skroutz/) — Read orders and FBS orders; create FBS orders; validate and update inventory in Skroutz.
+- [SKU.io MCP server](servers/sku-io/) — Read products, stock, sales and purchase orders, suppliers and customers in SKU.io.
+- [SkuVault MCP server](servers/skuvault/) — MCP server for SkuVault — products, inventory, sales, purchase orders and stock adjustments.
+- [SkyPrep MCP server](servers/skyprep/) — Read users, courses and progress; enroll users in courses or user groups in SkyPrep.
+- [SleekFlow MCP server](servers/sleekflow/) — Read chats, contacts, teams and broadcasts; send messages and notes, and manage labels in SleekFlow.
+- [Sleekplan MCP server](servers/sleekplan/) — Read feedback posts, votes and changelog; create posts, comments, votes and drafts in Sleekplan.
+- [SleekTech MCP server](servers/sleektech/) — Read properties, tenancies, certificates and jobs; add notes and save maintenance jobs in SleekTech.
+- [SlickText MCP server](servers/slicktext/) — Read SlickText contacts, lists, campaigns, analytics and inbox; create and update contacts.
+- [Slite MCP server](servers/slite/) — Search and read notes and users, ask workspace questions, create and update notes in Slite.
+- [Sloneek MCP server](servers/sloneek/) — Read users, attendance summaries, absence options, countries, projects and documents in Sloneek.
+- [Slottable MCP server](servers/slottable/) — Read contacts, slot types, rosters, bookings and webhooks in Slottable.
+- [smallinvoice MCP server](servers/smallinvoice/) — Read smallinvoice contacts, invoices, offers, projects and hours; create contacts and invoices.
+- [Smaregi MCP server](servers/smaregi/) — Read Smaregi stores, products, customers, stock and transactions; manage customers, products, stock.
+- [SmartAccounts MCP server](servers/smartaccounts/) — Read SmartAccounts clients, vendors, invoices, payments, ledger, accounts; create and book records.
+- [SmartBill MCP server](servers/smartbill/) — Read SmartBill series, taxes, stock, clients and products; draft and issue invoices and estimates.
+- [SmartDoctor MCP server](servers/smartdoctor/) — Find open slots, book, move and cancel consultations, and read prices in SmartDoctor.
+- [SmartEmailing MCP server](servers/smartemailing/) — Read contact lists, contacts and e-mail results; create contact lists in SmartEmailing.
+- [SmartHR MCP server](servers/smarthr/) — MCP server for SmartHR — employees, departments, dependents and employee invitations.
+- [Smartlead MCP server](servers/smartlead/) — Read campaigns, leads and analytics; create draft campaigns and pause leads in Smartlead.
+- [SmartMoving MCP server](servers/smartmoving/) — Read leads, quotes, jobs and crew schedules; create leads, customers and follow-ups in SmartMoving.
+- [Smartplan MCP server](servers/smartplan/) — Read accounts, staff, shifts, worklogs and absence dates in Smartplan.
+- [SmartRecruiters MCP server](servers/smartrecruiters/) — Search jobs and candidates, read applications, and add candidate tags in SmartRecruiters.
+- [SmartrMail MCP server](servers/smartrmail/) — Read subscriber lists and one subscriber; create lists and update subscribers in SmartrMail.
+- [Smartrr MCP server](servers/smartrr/) — Manage Smartrr subscriptions on Shopify: customers, orders, bills; pause, resume, cancel.
+- [Smartsupp MCP server](servers/smartsupp/) — Read chats, contacts and stats; reply, add notes, assign, close and tag chats in Smartsupp.
+- [Smarty MCP server](servers/smarty/) — Verify US and international addresses, look up ZIP Codes and read property data in Smarty.
+- [Smile.io MCP server](servers/smile-io/) — Look up loyalty customers, points history, rewards and VIP tiers, and add points or activities.
+- [Smoobu MCP server](servers/smoobu/) — Check vacation-rental reservations, rates, availability and guest messages, and update bookings.
+- [Smoove MCP server](servers/smoove/) — Look up contacts, lists, unsubscribes and campaign stats; add contacts in Smoove.
+- [SMS Everyone MCP server](servers/sms-everyone/) — Send confirmed SMS, check credits, delivery and replies, and manage opt-outs with SMS Everyone.
+- [SMS.to MCP server](servers/sms-to/) — Read messages and campaigns, estimate SMS cost, and send SMS in SMS.to.
+- [SMSBlast MCP server](servers/smsblast/) — Read account balance and sender status; send SMS or MMS and opt contacts out in SMSBlast.
+- [SMSGlobal MCP server](servers/smsglobal/) — Read account details, contacts, groups, SMS history, numbers and opt-outs.
+- [SMSHosting MCP server](servers/smshosting/) — Send one SMS, search sent messages and summarize SMS activity in SMSHosting.
+- [smsmode MCP server](servers/smsmode/) — Read smsmode balance, messages, replies, campaigns and usage; send SMS to up to 10 numbers.
+- [Smstools MCP server](servers/smstools/) — Read SMS balance, sender IDs, sent messages and inbox replies; send SMS in Smstools.
+- [Snipcart MCP server](servers/snipcart/) — Read orders, products, customers, discount codes, abandoned carts and subscriptions in Snipcart.
+- [Snipe-IT MCP server](servers/snipe-it/) — Find assets, users and licenses, and check assets out or in in Snipe-IT.
+- [Snowflake MCP server](servers/snowflake/) — List databases and tables, describe columns and run SQL statements in Snowflake.
+- [Sociamonials MCP server](servers/sociamonials/) — Read posts, analytics and Social Inbox; create, schedule, edit and cancel posts in Sociamonials.
+- [Sociocs MCP server](servers/sociocs/) — List contacts and messages, send texts and delete scheduled messages in Sociocs.
+- [SoftOne MCP server](servers/softone/) — List business objects and search or read records in SoftOne.
+- [SolarPlus MCP server](servers/solarplus/) — Read contacts and contact fields, and create or update contacts in SolarPlus.
+- [solidtime MCP server](servers/solidtime/) — Start and stop timers, log time entries, and read projects, tasks and time entries in solidtime.
+- [Solo MCP server](servers/solo/) — Read invoices, offers, payment status and the product catalog in Solo.
+- [Solve360 MCP server](servers/solve-crm/) — Search contacts, companies and tickets; create and update records, add notes and tasks in Solve360.
+- [Sonix MCP server](servers/sonix/) — Upload media, read transcripts and captions, and start summaries in Sonix.
+- [Sorry MCP server](servers/sorry-app/) — Read status pages and incidents; make confirmed public changes and manage individual subscribers.
+- [Sorted MCP server](servers/sorted/) — Register, update and search shipments; read tracking events and states in Sorted.
+- [Sortly MCP server](servers/sortly/) — Search inventory items and folders, low-stock alerts, jobs and purchase orders, and update stock.
+- [SOS Inventory MCP server](servers/sos-inventory/) — Read SOS Inventory stock and orders; create customers, items and purchase or sales orders.
+- [Spacebring MCP server](servers/spacebring/) — Read members, bookings, invoices and tickets; comment on and set ticket status in Spacebring.
+- [Spaceship MCP server](servers/spaceship/) — Read domains, nameservers, DNS records, contacts and TLDs in Spaceship.
+- [SparkLayer MCP server](servers/sparklayer/) — Read customers, prices, stock and orders, and update customers and stock in SparkLayer.
+- [Spectora MCP server](servers/spectora/) — Read inspections, clients, agents and availability; create and update clients in Spectora.
+- [SpedirePRO MCP server](servers/spedire/) — Get quotes, track shipments, create labels and book pickups in SpedirePRO.
+- [Speechify MCP server](servers/speechify/) — List voices and models, check workspace limits, and create speech from text in Speechify.
+- [Speechmatics MCP server](servers/speechmatics/) — Transcribe audio and video with Speechmatics speech-to-text from Claude and any MCP client.
+- [Spektrix MCP server](servers/spektrix/) — Read events, performances, memberships and order changes in Spektrix.
+- [Spike.sh MCP server](servers/spikesh/) — Read Spike.sh incidents, on-call, escalations and services; acknowledge, resolve, set priority.
+- [SpinupWP MCP server](servers/spinupwp/) — Read SpinupWP servers, sites and events; purge caches, restart services, run git deploys.
+- [splose MCP server](servers/splose/) — Read splose patients, appointments, invoices, cases; book and cancel appointments, record payments.
+- [Splynx MCP server](servers/splynx/) — Read customers, invoices, payments and tickets; add customer notes in Splynx.
+- [Spoke Dispatch MCP server](servers/spoke-dispatch/) — Read Spoke Dispatch plans, stops, routes and drivers; create and optimize plans; send routes.
+- [Spoke Phone MCP server](servers/spoke-phone/) — Read Spoke calls, transcripts, directory and users; manage phonebook contacts and send SMS.
+- [SportsEngine MCP server](servers/sportsengine/) — Read teams, rosters, events and registrations, and update event details or scores in SportsEngine.
+- [Spotler CRM MCP server](servers/spotler-crm/) — Read records, data dictionaries and dropdown values; create and update records in Spotler CRM.
+- [Spreadconnect MCP server](servers/spod/) — Read orders, shipments, stock and articles; create, confirm and cancel orders in Spreadconnect.
+- [Spreaker MCP server](servers/spreaker/) — Read shows, episodes, statistics and comments; update episode details in Spreaker.
+- [SproutVideo MCP server](servers/sproutvideo/) — Read videos and playlists; update videos, create tags, playlists and folders in SproutVideo.
+- [Spruce Health MCP server](servers/spruce-health/) — Read Spruce Health contacts, conversations, messages, phone lines and team members (read-only).
+- [Spryng MCP server](servers/spryng/) — Check credits, read sent messages, send or cancel scheduled SMS in Spryng.
+- [SpyFu MCP server](servers/spyfu/) — Read domain stats, competitors, keywords, rankings and ad history in SpyFu.
+- [Squadcast MCP server](servers/squadcast/) — Read incidents, services, teams, on-call schedules; acknowledge, resolve and note incidents.
+- [Squarespace MCP server](servers/squarespace/) — Read orders, products, stock and discounts; add shipments and adjust stock in Squarespace.
+- [StaffSavvy MCP server](servers/staffsavvy/) — Read shifts, time entries, absences, staff accounts, venues and groups in StaffSavvy.
+- [Staffwise MCP server](servers/staffwise/) — Read the shift details of a job over a date range in Staffwise.
+- [Stallion Express MCP server](servers/stallion-express/) — Quote rates, buy labels, track parcels and manage orders in Stallion Express.
+- [Stamped MCP server](servers/stamped/) — Read Stamped Loyalty 2.0 customers, products, orders, rewards and activity.
+- [Starshipit MCP server](servers/starshipit/) — Read Starshipit orders, tracking, rates and manifests; create and update unshipped orders.
+- [Status.io MCP server](servers/status-io/) — Read Status.io components, incidents, maintenance; post incidents, schedule maintenance, set status.
+- [StatusCake MCP server](servers/statuscake/) — Review uptime, SSL, pagespeed and heartbeat checks, alerts and maintenance windows; create checks.
+- [StatusCast MCP server](servers/statuscast/) — Read page status, components, uptime, incidents and content templates in StatusCast.
+- [StatusGator MCP server](servers/statusgator/) — Read boards, monitors and incidents; create incidents and pause website monitors in StatusGator.
+- [StatusHub MCP server](servers/statushub/) — Read status pages, services, incidents and uptime; create draft incidents and updates in StatusHub.
+- [Statuspage MCP server](servers/statuspage/) — Read pages, components, incidents and maintenances; create and update incidents in Statuspage.
+- [StatusPage.me MCP server](servers/statuspage-me/) — Read status pages, incidents and monitors, and post incidents and maintenance in StatusPage.me.
+- [StatusPal MCP server](servers/statuspal/) — Read status-page status, services, incidents and metrics; create, update and publish incidents.
+- [Stay AI MCP server](servers/stay-ai/) — Read subscriptions, orders and billing attempts; end subscriptions, skip deliveries in Stay AI.
+- [Steady MCP server](servers/steady/) — Read publication income, plans and subscriptions; list newsletter subscribers in Steady.
+- [STEL Order MCP server](servers/stel-order/) — Read clients, invoices, orders and stock; create or update clients, add contacts in STEL Order.
+- [Stibee MCP server](servers/stibee/) — Read subscribers, emails and email stats, and add subscribers and group members in Stibee.
+- [Stiply MCP server](servers/stiply/) — Read sign requests and signers; send, remind, extend and cancel sign requests in Stiply.
+- [Storecove MCP server](servers/storecove/) — Check Peppol e-invoice receivers, read delivery evidence, and send invoices in Storecove.
+- [Storeden MCP server](servers/storeden/) — Read orders, products, customers and stock; update order status, tags and stock in Storeden.
+- [StoreFeeder MCP server](servers/storefeeder/) — Search products, stock and orders; adjust stock and add order notes in StoreFeeder.
+- [Storeganise MCP server](servers/storeganise/) — Read sites, storage units, customers and invoices in Storeganise.
+- [StoreRocket MCP server](servers/storerocket/) — Read StoreRocket projects and store-locator locations; create and update locations.
+- [Streak MCP server](servers/streak/) — Read pipelines, boxes and tasks; create boxes, comments and tasks in Streak.
+- [Stream MCP server](servers/stream/) — Query channels, search messages, and read threads, users and reactions in your Stream Chat app.
+- [Streamtime MCP server](servers/streamtime/) — Read jobs, quotes, invoices, time and reports; add job comments and set job status in Streamtime.
+- [Street.co.uk MCP server](servers/street-co-uk/) — Read Street.co.uk properties, applicants, viewings, tenancies, jobs; create enquiries, notes, tasks.
+- [Stripe MCP server](servers/stripe/) — Read customers, payments, subscriptions, invoices and payouts in Stripe.
+- [Stuart MCP server](servers/stuart/) — Quote, validate, book and track Stuart courier deliveries; cancel jobs and check zone coverage.
+- [Stytch MCP server](servers/stytch/) — Search users and B2B members, read sessions, and revoke a user session in Stytch.
+- [Submittable MCP server](servers/submittable/) — Read projects, forms, submissions, form entries, labels and team members in Submittable.
+- [SugarCRM MCP server](servers/sugarcrm/) — List, filter and count records, read dropdown values, and create or update records in SugarCRM.
+- [SugarWOD MCP server](servers/sugarwod/) — Read athletes, workouts, scores and movements; change an athlete's name or email in SugarWOD.
+- [SuiteCRM MCP server](servers/suitecrm/) — List modules, records and related records, and create, update or link records in SuiteCRM.
+- [SuiteDash MCP server](servers/suitedash/) — Read and update SuiteDash contacts, companies and projects; create leads and clients.
+- [SUMIT MCP server](servers/sumit/) — Read documents, customer debts, stock levels and VAT and exchange rates in SUMIT.
+- [Sumtracker MCP server](servers/sumtracker/) — Read products, stock levels, bundles, purchase orders, suppliers and warehouses in Sumtracker.
+- [SumUp MCP server](servers/sumup/) — Read payments, transactions, payouts, sales, receipts and card readers in SumUp.
+- [Supabase MCP server](servers/supabase/) — Check project health and advisors, run read-only SQL, manage Edge Function secrets in Supabase.
+- [Superchat MCP server](servers/superchat/) — Read conversations, messages, contacts, channels and templates in Superchat.
+- [SuperFaktura MCP server](servers/superfaktura/) — Read SuperFaktura invoices, clients, expenses, bank and stock; create clients, expenses and drafts.
+- [SuperOps MCP server](servers/superops/) — Read tickets, assets, alerts and invoices; create tickets, add notes, resolve alerts in SuperOps.
+- [SuperPhone MCP server](servers/superphone/) — MCP server for SuperPhone — contacts, conversations, tags and consent-based text messages.
+- [SuperSaaS MCP server](servers/supersaas/) — Read schedules, bookings and users, and create or move appointments in SuperSaaS.
+- [SupportBee MCP server](servers/supportbee/) — Read SupportBee tickets, replies and reports; reply, comment, label, assign and archive tickets.
+- [SureLC MCP server](servers/surelc/) — Read producers, firms, licenses, appointments, contracts and E&O policies in SureLC.
+- [Surfer SEO MCP server](servers/surfer-seo/) — Read SEO terms, scores and drafts; create and update Content Editors in Surfer SEO.
+- [SurrealDB MCP server](servers/surrealdb/) — Read records and schema, run SurrealQL, and create, update or delete records in SurrealDB.
+- [SurveySparrow MCP server](servers/surveysparrow/) — Read surveys, survey responses with answers, and contact properties in SurveySparrow.
+- [Survicate MCP server](servers/survicate/) — Read surveys, questions, responses and respondent attributes in Survicate.
+- [Svix MCP server](servers/svix/) — Send and debug webhooks — applications, endpoints, messages, delivery attempts and replays.
+- [Swell MCP server](servers/swell/) — Manage your Swell headless-commerce store — products, orders, customers, and subscriptions.
+- [Swoogo MCP server](servers/swoogo/) — Read events, registrants, sessions, speakers, sponsors and attendance in Swoogo.
+- [Swum MCP server](servers/swum/) — Read swim classes, open spots, rosters, attendance and private lessons in Swum.
+- [Sympla MCP server](servers/sympla/) — List events, orders, sessions and participants, and check in attendees in Sympla.
+- [Synchroteam MCP server](servers/synchroteam/) — Read Synchroteam jobs, customers, sites, equipment and parts; create, schedule and complete jobs.
+- [Synder MCP server](servers/synder/) — Preview CSV imports, read import results and save column mappings in Synder.
+- [Synthesia MCP server](servers/synthesia/) — List templates and videos, check render status, and create AI avatar videos in Synthesia.
+- [Systeme.io MCP server](servers/systeme-io/) — Read contacts, tags and sales funnels in Systeme.io.
+- [Systim MCP server](servers/systim/) — Read sales invoices, company records and accounting reports in Systim
+- [Számlázz.hu MCP server](servers/szamlazz-hu/) — Read Számlázz.hu invoices, PDFs, receipts, taxpayers; issue, reverse and pay invoices and receipts.
+- [Taggun MCP server](servers/taggun/) — Scan receipts with Taggun OCR from a URL or file and read receipt-validation campaigns.
+- [Tailscale MCP server](servers/tailscale/) — Read devices, users, keys, ACLs and DNS for a tailnet; manage devices, routes and auth keys.
+- [Taleez MCP server](servers/taleez/) — Read Taleez recruiting data; create or update candidates and add them to pools or jobs.
+- [Talenox MCP server](servers/talenox/) — Review employees, payroll and leave, and approve or reject Talenox leave applications.
+- [Talenta MCP server](servers/talenta/) — MCP server for Talenta — read employee, attendance, leave, payroll and recruitment data.
+- [TalentHR MCP server](servers/talenthr/) — Read employees, leave, recruiting and reports; book or decide leave and add applicant notes.
+- [TalentLMS MCP server](servers/talentlms/) — Read TalentLMS users, courses, groups, branches and progress; create learners and enroll users.
+- [TalentLyft MCP server](servers/talentlyft/) — Read jobs, candidates and applications; add candidate notes and move applications in TalentLyft.
+- [Talero MCP server](servers/talero/) — Read invoices, customers, expenses and reports; create customers and invoice drafts in Talero.
+- [Talexio MCP server](servers/talexio/) — Read employees, approved pay lines, approved time off and shift templates in Talexio.
+- [Tally MCP server](servers/tally-so/) — Read forms, responses and analytics; create forms and publish drafts in Tally.
+- [Tamigo MCP server](servers/tamigo/) — Read Tamigo departments, employees, shifts, absences and opening hours; register attendance.
+- [Tapfiliate MCP server](servers/tapfiliate/) — Read affiliates, conversions and commissions; create affiliates; approve commissions in Tapfiliate.
+- [TapGoods MCP server](servers/tapgoods/) — List rentals, products, inventory and locations, and find stock availability in TapGoods.
+- [Tatango MCP server](servers/tatango/) — Read lists, subscribers, opt-outs and messages; add subscribers and send SMS in Tatango.
+- [Tavus MCP server](servers/tavus/) — Generate videos and lipsyncs, create conversations; read replicas and videos in Tavus.
+- [Tavzio MCP server](servers/tavzio/) — Read orders and other records, and set order status in Tavzio.
+- [Taxmo MCP server](servers/taxmo/) — Read VAT filings, invoices and bookkeeping entries; add time entries and hours in Taxmo.
+- [Teach 'n Go MCP server](servers/teach-n-go/) — Read students, classes, attendance and grades; update students and add notes in Teach 'n Go.
+- [Teachable MCP server](servers/teachable/) — List courses, students and sales, enroll users and read webhooks in Teachable.
+- [Teachworks MCP server](servers/teachworks/) — Read Teachworks students, families, tutors, lessons, invoices and payments; book lessons.
+- [Teamdeck MCP server](servers/teamdeck/) — Read projects, bookings, time and vacations; create bookings, time entries and projects in Teamdeck.
+- [TeamGantt MCP server](servers/teamgantt/) — Read projects, schedules, tasks, timesheets and workload; create tasks and comments in TeamGantt.
+- [Teamgate MCP server](servers/teamgate/) — Manage Teamgate CRM leads, people, companies, deals, activities and notes.
+- [Teamleader Focus MCP server](servers/teamleader-focus/) — Read Teamleader Focus contacts, companies, deals, invoices, projects; create deals, tasks.
+- [TeamSnap MCP server](servers/teamsnap/) — Read teams, rosters, events and locations; create team events in TeamSnap.
+- [Teamtailor MCP server](servers/teamtailor/) — Read jobs and candidates; create and update candidates, add applications and notes in Teamtailor.
+- [TeamUp MCP server](servers/goteamup/) — Check classes, attendance, customers, memberships and invoices in TeamUp and register customers.
+- [Teamup Calendar MCP server](servers/teamup-calendar/) — Read and search Teamup Calendar events and sub-calendars; create, update, delete and undo events.
+- [Teamwork.com MCP server](servers/teamwork/) — Read projects, tasks, people and time; create and complete tasks and log time in Teamwork.com.
+- [tefacturo MCP server](servers/tefacturo/) — Read SUNAT status, XML, PDF and CDR; emit invoices, receipts, notes and voids in tefacturo.
+- [Telegram MCP server](servers/telegram/) — Read chats and members; send, edit and delete messages with a bot in Telegram.
+- [Telzio MCP server](servers/telzio/) — Read calls, queues and users; hang up or transfer live calls and send SMS in Telzio.
+- [Temp Stick MCP server](servers/temp-stick/) — Read temperature and humidity sensors, their readings and alert notifications in Temp Stick.
+- [TempClock MCP server](servers/tempclock/) — Read workers, sites, time entries and bookings; see who is on site now in TempClock.
+- [Tempika MCP server](servers/tempika/) — List employees and time entries, and get workday totals in Tempika.
+- [Templated MCP server](servers/templated/) — Create images, PDFs and videos from templates, and list layers and renders in Templated.
+- [Tenant Inc MCP server](servers/tenant-inc/) — Read properties, units, leases, ledgers, move-outs and management reports in Tenant Inc.
+- [TenantCloud MCP server](servers/tenantcloud/) — Read properties, payments, balances and maintenance, and create or update tasks in TenantCloud.
+- [Termii MCP server](servers/termii/) — Send SMS, check wallet balance, DND status, sender IDs and message history in Termii.
+- [Testlify MCP server](servers/testlify/) — Read workspace profile, assessments and assessment candidates in Testlify.
+- [Text Request MCP server](servers/text-request/) — Read inboxes, messages, contacts, groups, tags and scheduled messages.
+- [Text-Em-All MCP server](servers/text-em-all/) — Send and track Text-Em-All broadcasts, texts and contact lists.
+- [Textline MCP server](servers/textline/) — Read Textline conversations, contacts and reports; send a text, add notes, resolve or transfer.
+- [Textmagic MCP server](servers/textmagic/) — Check credits and prices, read messages and contacts, and send SMS in Textmagic.
+- [TextUs MCP server](servers/textus/) — Read texts, contacts, campaigns and opt-outs; send SMS, add contacts and notes in TextUs.
+- [Thanks.io MCP server](servers/thanks-io/) — Read mailing lists and orders, estimate costs; send postcards and cancel orders in Thanks.io.
+- [Tharstern MCP server](servers/tharstern/) — Read jobs, estimates, orders, invoices, stock and prices in Tharstern.
+- [TheBusinessApp MCP server](servers/thebusinessapp/) — Read customers, jobs, quotes, invoices and stock; create drafts and update jobs in TheBusinessApp.
+- [theMarketer MCP server](servers/themarketer/) — Check subscriber status and read reports; add or remove subscribers and tags in theMarketer.
+- [ThePay MCP server](servers/thepay/) — Read payments, refunds, balances, account transactions and outgoing payments in ThePay.
+- [Thinkific MCP server](servers/thinkific/) — Read courses, enrollments, learners and orders; enroll learners and create users in Thinkific.
+- [ThinkReservations MCP server](servers/thinkreservations/) — Read rooms, rates, inventory, reservations and price quotes in ThinkReservations.
+- [Thought Industries MCP server](servers/thought-industries/) — Read learners, courses, scores and clients; manage users and enroll them in Thought Industries.
+- [ThriveCart MCP server](servers/thrivecart/) — Read products, offers and customers; pause, resume or cancel subscriptions in ThriveCart.
+- [Ticimax MCP server](servers/ticimax/) — Read orders, products, stock and members; update order status and invoice numbers in Ticimax.
+- [Tick MCP server](servers/tick/) — Read Tick clients, projects, tasks, users and time entries; log and edit time entries.
+- [Ticket Tailor MCP server](servers/ticket-tailor/) — Read events, orders, tickets, check-ins, discounts and vouchers in Ticket Tailor.
+- [Ticketsauce MCP server](servers/ticketsauce/) — Read Ticketsauce events, orders and ticket check-in IDs (read-only).
+- [TicketSpice MCP server](servers/ticketspice/) — Read TicketSpice forms, orders, tickets, customers, coupons; create or delete coupons.
+- [Tidely MCP server](servers/tidely/) — Read cash flow forecasts, invoices and bank transactions; add invoices and bank entries in Tidely.
+- [TidyCal MCP server](servers/tidycal/) — Read bookings and slots; switch booking types, cancel bookings and edit contacts in TidyCal.
+- [Tillhub MCP server](servers/tillhub/) — Read Tillhub products, stock, transactions, customers and retail reports from your AI assistant.
+- [Tiltify MCP server](servers/tiltify/) — Read campaigns, donations and top donor and fundraiser leaderboards in Tiltify.
+- [Time Doctor MCP server](servers/time-doctor/) — Read users, projects, tracked time, activity timelines and work schedules in Time Doctor.
+- [Timebutler MCP server](servers/timebutler/) — Read absences, time entries and balances; run the time clock and request absences in Timebutler.
+- [TimeCamp MCP server](servers/timecamp/) — Read tasks and time entries; create, edit and delete entries, and run timers in TimeCamp.
+- [TimeClock 365 MCP server](servers/timeclock-365/) — Read clock-ins, lunch breaks and timesheets; create employee groups and users in TimeClock 365.
+- [Timeero MCP server](servers/timeero/) — Read timesheets, schedules and jobs; clock users in or out and approve timesheets in Timeero.
+- [TimeHunter MCP server](servers/timehunter/) — Read employee status, attendance, work reports and schedules in TimeHunter.
+- [Timely MCP server](servers/timely/) — Read people, projects, time entries and report totals; log and edit time in Timely.
+- [Timeneye MCP server](servers/timeneye/) — Read time entries, projects, clients and time-off; log time on a project in Timeneye.
+- [Timesheets.com MCP server](servers/timesheets-com/) — Read users, clock status, items and reports, and create users or assign items in Timesheets.com.
+- [TimeStation MCP server](servers/timestation/) — Read employees, shifts and reports, and create employees or close shifts in TimeStation.
+- [Timetaag MCP server](servers/timetaag/) — Read employees, leave, attendance, punches, shifts and holidays in Timetaag.
+- [TimetableOS MCP server](servers/timetableos/) — Read members, memberships, sessions and bookings; book members and capture leads in TimetableOS.
+- [TimeTac MCP server](servers/timetac/) — Read hours, absences and projects; start timers, add entries, approve leave in TimeTac.
+- [TimeTap MCP server](servers/timetap/) — Review business details, scheduling staff, locations, services and appointment schedules.
+- [Timetastic MCP server](servers/timetastic/) — Read who is off, leave requests and allowances; request, approve or decline leave in Timetastic.
+- [TimeTrex MCP server](servers/timetrex/) — Read employees, time punches, branches and departments in TimeTrex.
+- [Timicx MCP server](servers/timicx/) — Read, book, change and delete time entries and run live timers in Timicx.
+- [timr MCP server](servers/timr/) — Read employees, tasks, working times and holidays; create and update time entries in timr.
+- [Tinybird MCP server](servers/tinybird/) — Run endpoints and read-only SQL, and append events to Data Sources in Tinybird.
+- [TinyPNG MCP server](servers/tinypng/) — Compress, resize and convert images with TinyPNG by URL, and check this month's compression count.
+- [TinyURL MCP server](servers/tinyurl/) — Create and manage TinyURL short links: aliases, destinations, tags, archive, click analytics.
+- [tipee MCP server](servers/tipee/) — Read employees, teams, absences, schedules, time clock entries, projects and activities in tipee.
+- [Tito MCP server](servers/tito/) — Look up events, releases, tickets, registrations and discount codes, and edit tickets and codes.
+- [Tixly MCP server](servers/tixly/) — Read events, customer records, tickets and sales in Tixly.
+- [TMetric MCP server](servers/tmetric/) — Read time entries, projects and reports; create time entries, clients and projects in TMetric.
+- [TOConline MCP server](servers/toconline/) — Read TOConline customers, suppliers, products, sales documents, receipts and purchases.
+- [Together AI MCP server](servers/together-ai/) — Run Together AI chat, embeddings and images; manage fine-tunes, batches and endpoints.
+- [Toggl Track MCP server](servers/toggl-track/) — Read workspaces, projects and time entries; start, stop and add time entries in Toggl Track.
+- [Tokeet MCP server](servers/tokeet/) — Read Tokeet rentals, rates, guests, tasks and expenses; add guests, notes and tasks.
+- [Tokko Broker MCP server](servers/tokko-broker/) — List properties, developments and CRM contacts of an agency in Tokko Broker.
+- [Tolgee MCP server](servers/tolgee/) — Read projects, keys, translations and tasks; set translations and review states in Tolgee.
+- [Tolt MCP server](servers/tolt/) — Read affiliate commissions, payouts and reports; approve affiliates and commissions in Tolt.
+- [TomTicket MCP server](servers/tomticket/) — Read tickets, customers and knowledge base; open, reply to and close tickets in TomTicket.
+- [Tookan MCP server](servers/tookan/) — Read Tookan tasks, agents, teams and customers; create delivery tasks and assign agents.
+- [TotemClock MCP server](servers/totemclock/) — Read employees, punches, timecards and timesheets; record punches in TotemClock.
+- [TourCMS MCP server](servers/tourcms/) — Read tours, departures, availability, bookings and payments; add booking notes in TourCMS.
+- [Tpay MCP server](servers/tpay/) — Read transactions and refunds, list payment channels, summarize totals in Tpay.
+- [Track-POD MCP server](servers/track-pod/) — Read Track-POD orders, routes, drivers, vehicles and proof of delivery; create orders.
+- [TrackingMore MCP server](servers/trackingmore/) — Track parcels with TrackingMore: detect couriers, create and read trackings, delivery status.
+- [Traffit MCP server](servers/traffit/) — Read candidates, jobs, stages and clients; add notes to candidates in Traffit.
+- [Trainual MCP server](servers/trainual/) — Read users, subjects, completions and content; change users and responsibilities in Trainual.
+- [Transdirect MCP server](servers/transdirect/) — Get courier quotes, book and pay for shipments, track parcels and cancel bookings in Transdirect.
+- [Transifex MCP server](servers/transifex/) — Read projects, resources, strings, progress and tasks; create projects in Transifex.
+- [TransIP MCP server](servers/transip/) — Read domains, DNS records, VPS servers, SSH keys, SSL certificates and invoices in TransIP.
+- [TreePlotter MCP server](servers/treeplotter/) — Read assets, work orders and service requests; add and change assets and work orders in TreePlotter.
+- [TrekkSoft MCP server](servers/trekksoft/) — Read activities, bookings, guests and open departures in TrekkSoft.
+- [Trello MCP server](servers/trello/) — Read boards, lists, cards and notifications; create and update cards, add comments in Trello.
+- [Trendyol Marketplace MCP server](servers/trendyol-marketplace/) — List and look up order packages, and count packages by status in Trendyol Marketplace.
+- [Trengo MCP server](servers/trengo/) — Work tickets and messages, look up contacts and teams, pull reports, and reply, assign or close.
+- [Trestle MCP server](servers/trestle/) — Validate phone numbers, line types and TCPA litigator risk in Trestle.
+- [Trigger.dev MCP server](servers/trigger-dev/) — Debug background jobs — runs, traces, spans, schedules, queues and deployments.
+- [Tripleseat MCP server](servers/tripleseat/) — Search events, bookings, leads, accounts and contacts; create leads and add notes in Tripleseat.
+- [TrueContext MCP server](servers/truecontext/) — Read FormSpaces, forms, submissions and data sources, and fetch data sources in TrueContext.
+- [Truein MCP server](servers/truein/) — Read staff, punches, timesheets, leave and schedules; record punches and leave in Truein.
+- [Trumpia MCP server](servers/trumpia/) — Read Trumpia lists, subscribers, keywords and reports; add contacts and send SMS or email campaigns.
+- [Trustmary MCP server](servers/trustmary/) — Read surveys, responses and webhooks; create or update contacts and import answers in Trustmary.
+- [TS Facturas MCP server](servers/ts-facturas/) — Read invoices, contacts, expenses and payments; create contacts and payments in TS Facturas.
+- [Tshirtgang MCP server](servers/tshirtgang/) — Read blank products, production times and orders; create products and orders in Tshirtgang.
+- [TTLock MCP server](servers/ttlock/) — Read smart locks, gateways, lock details and access records in TTLock.
+- [Turso MCP server](servers/turso/) — Read databases and usage, run read-only SQL, and create databases and tokens in Turso.
+- [Twenty MCP server](servers/twenty/) — Read people, companies, opportunities, notes and tasks; create and update records in Twenty CRM.
+- [Twice Commerce MCP server](servers/twice-commerce/) — Read orders, customers, catalog, stock and availability; add order comments in Twice Commerce.
+- [Twilio MCP server](servers/twilio/) — Read messages, calls, numbers and usage; send SMS and end calls in Twilio.
+- [Typeform MCP server](servers/typeform/) — Read forms, responses, themes and webhooks; create forms and set webhooks in Typeform.
+- [Typefully MCP server](servers/typefully/) — Create, edit and delete drafts and create tags; read queues and review comments in Typefully.
+- [Typesense MCP server](servers/typesense/) — Search collections, read and write documents, and inspect synonyms and aliases in Typesense.
+- [Typless MCP server](servers/typless/) — Extract fields from business documents and read extraction results in Typless.
+- [Ubidots MCP server](servers/ubidots/) — Read devices, variables, last values and time-series statistics in Ubidots.
+- [Ukrposhta MCP server](servers/ukrposhta/) — Check postal routes, read clients and shipment status, create shipments in Ukrposhta.
+- [Umami MCP server](servers/umami/) — Read website stats, pageviews, visitors, ranked metrics and events in Umami.
+- [UnderChat MCP server](servers/underchat/) — List WhatsApp chats, contacts and sectors; send, transfer and label chats in UnderChat.
+- [Universe MCP server](servers/universe/) — Read events, ticket types, orders, attendees and daily ticket sales in Universe.
+- [Unkey MCP server](servers/unkey/) — Manage API keys, identities, permissions, rate-limit overrides and verification analytics.
+- [Unleashed Software MCP server](servers/unleashed-software/) — Check products, stock on hand, customers, orders, invoices and quotes, and create records.
+- [Unstructured MCP server](servers/unstructured/) — Parse documents to Markdown, extract JSON fields and manage uploads and jobs in Unstructured.
+- [Unzer MCP server](servers/unzer/) — Read payment and customer records, and summarize known payments in Unzer.
+- [UpCloud MCP server](servers/upcloud/) — Inspect servers, storage, networks, databases and billing, and start, stop or back up servers.
+- [updown.io MCP server](servers/updown-io/) — Check updown.io uptime checks, downtimes, response metrics and status pages, and create checks.
+- [Upflow MCP server](servers/upflow/) — Read customers, invoices, payments, refunds and collection actions in Upflow.
+- [Upgates MCP server](servers/upgates/) — Read orders, products, prices, customers and warehouses in Upgates.
+- [UpKeep MCP server](servers/upkeep/) — Read UpKeep work orders, assets, parts and meters; create requests and work orders.
+- [Uploadcare MCP server](servers/uploadcare/) — Manage Uploadcare files, groups and webhooks; upload and store files.
+- [UPOS Cloud POS MCP server](servers/upos-cloud-pos/) — Read customers, loyalty, menu, tax and sales reports; create or update customers in UPOS Cloud POS.
+- [Upper Route Planner MCP server](servers/upper-route-planner/) — Read Upper drivers and stops; create and optimize routes, assign drivers, share routes to the app.
+- [Upsales MCP server](servers/upsales/) — Read companies, contacts, orders and activities; create companies and activities in Upsales.
+- [Upstash MCP server](servers/upstash/) — Read Redis databases, usage and backups; rename databases and manage backups in Upstash.
+- [Uptime.com MCP server](servers/uptime-com/) — Read checks, outages and alerts; pause and resume checks in Uptime.com.
+- [UptimeRobot MCP server](servers/uptimerobot/) — Read monitors, uptime and incidents, and pause or start monitors in UptimeRobot.
+- [Urbanise Strata MCP server](servers/urbanise-strata/) — Read plans, lots, levy ledgers, receivables and committees in Urbanise Strata.
+- [Urlbox MCP server](servers/urlbox/) — Render web pages to screenshots, PDFs and Markdown, and check async renders in Urlbox.
+- [urlscan.io MCP server](servers/urlscan/) — Submit URL scans, search past scans, and read scan verdicts and infrastructure in urlscan.io.
+- [Uscreen MCP server](servers/uscreen/) — Read customers, invoices and video views; update customers and revoke accesses in Uscreen.
+- [UseResponse MCP server](servers/useresponse/) — Read tickets, topics, comments and users, and create tickets or comments in UseResponse.
+- [Userlike MCP server](servers/userlike/) — Read conversations, contacts and operators, and add notes or set operators away in Userlike.
+- [Usermaven MCP server](servers/usermaven/) — Look up analytics events by attribute; correct event attributes and list workspaces in Usermaven.
+- [UserVoice MCP server](servers/uservoice/) — Search UserVoice ideas, feedback and users; post ideas, comments, notes and status updates.
+- [Uspacy MCP server](servers/uspacy/) — Read CRM records, funnels, tasks and users; create and update CRM records and tasks in Uspacy.
+- [Vatstack MCP server](servers/vatstack/) — Validate VAT numbers, look up VAT rates and review past checks and plan hits in Vatstack.
+- [Vchasno MCP server](servers/vchasno/) — List incoming and outgoing document statuses in Vchasno.
+- [vCita MCP server](servers/vcita/) — Read clients, appointments, invoices and payments; create or update clients in vCita.
+- [Veeqo MCP server](servers/veeqo/) — Read Veeqo orders, products, stock, warehouses, customers and POs; add notes, tag, set stock.
+- [Vendty MCP server](servers/vendty/) — Read sales, products, customers, purchases and restaurant tables in Vendty.
+- [Veracross MCP server](servers/veracross/) — Read students, classes, grades, assignments, attendance and households in Veracross.
+- [VeriClock MCP server](servers/vericlock/) — Read timesheets, employees and payroll; create clock events and payroll items in VeriClock.
+- [Vero MCP server](servers/vero/) — Create and update customer profiles, track events, edit tags and unsubscribe in Vero.
+- [Veyra MCP server](servers/veyra/) — Read budget and payments; create and cancel agent payments within the limits set in Veyra.
+- [Viafirma MCP server](servers/viafirma/) — List templates and requests, read signed document links, and send signature requests in Viafirma.
+- [Vidyard MCP server](servers/vidyard/) — Read players, videos, tags and encoding status; rename players and create tags in Vidyard.
+- [Vindi MCP server](servers/vindi/) — Read subscriptions, bills and charges; create customers and cancel subscriptions in Vindi.
+- [Vinoshipper MCP server](servers/vinoshipper/) — Read orders, products, stock, customers and payouts; add notes and set stock in Vinoshipper.
+- [Vinsight MCP server](servers/vinsight/) — Read contacts, stock items and sales orders; create sales orders in Vinsight.
+- [vintrace MCP server](servers/vintrace/) — Read vintrace vessels, batches, work orders, lab results, stock; assign work orders, add notes.
+- [Viral Loops MCP server](servers/viral-loops/) — Read campaign stats, participants, referrals, ranks and rewards in Viral Loops.
+- [ViralSweep MCP server](servers/viralsweep/) — Read ViralSweep brands, promotions, entrant summaries and existing winners.
+- [Virtuous MCP server](servers/virtuous-crm/) — Search donors and contacts, giving history, notes and projects, and log notes, tags and gifts.
+- [Vision Helpdesk MCP server](servers/vision-helpdesk/) — Triage Vision Helpdesk tickets, read conversations, find clients and manage internal handoffs.
+- [Vision6 MCP server](servers/vision6/) — Read Vision6 lists, contacts, messages and reports; update contacts; send transactional email/SMS.
+- [Visualping MCP server](servers/visualping/) — Read page monitors, labels and recent checks; create monitors, pause or resume them in Visualping.
+- [Vital MCP server](servers/vital/) — Read wearables and lab health data — sleep, activity, workouts, timeseries, lab tests and orders.
+- [Viva.com MCP server](servers/viva-com/) — Get transactions, search wallet activity, list merchant wallets, create payment orders in Viva.com.
+- [Voodoo SMS MCP server](servers/voodoo-sms/) — Read Voodoo SMS credits, reports, inbox and lists; send one SMS; manage the opt-out blacklist.
+- [VosFactures MCP server](servers/vosfactures/) — Read invoices, clients, products, stock and payments; create or update clients in VosFactures.
+- [Voyage AI MCP server](servers/voyage-ai/) — Create text embeddings and rerank documents; read and cancel Batch API jobs in Voyage AI.
+- [Vporiadku MCP server](servers/vporiadku/) — Read invoices, clients and payments; create, issue and send invoices in Vporiadku.
+- [VTENEXT MCP server](servers/vtenext/) — Query, search, create and update CRM records and list modules in VTENEXT.
+- [Vtiger MCP server](servers/vtiger/) — Search, read, create and update Vtiger CRM leads, contacts, deals, cases and more; tag records.
+- [Vultr MCP server](servers/vultr/) — List instances, bills, DNS records, firewall rules and Kubernetes clusters in Vultr.
+- [Vyfakturuj MCP server](servers/vyfakturuj/) — Read and create Vyfakturuj invoices and contacts: search, number series, payment methods, tags.
+- [Wachete MCP server](servers/wachete/) — Read check history and notifications, and create, move or delete wachets in Wachete.
+- [Wafeq MCP server](servers/wafeq/) — Read invoices, bills, contacts and ledger lines; create draft invoices and contacts in Wafeq.
+- [Wagepoint MCP server](servers/wagepoint/) — Read people, time entries and time off; create, approve or reject time entries in Wagepoint.
+- [Waitwhile MCP server](servers/waitwhile/) — Read Waitwhile visits, bookings, customers, services and analytics; add, update and cancel visits.
+- [WaiverFile MCP server](servers/waiverfile/) — Read WaiverFile waivers, events, forms and SMS opt-ins; create and update events, invite managers.
+- [WakaTime MCP server](servers/wakatime/) — Read your WakaTime coding time: summaries, stats, projects, goals, commits and leaderboards.
+- [Wallee MCP server](servers/wallee/) — Search transactions, refunds and payment links; summarize payment activity in Wallee.
+- [Walletap MCP server](servers/walletap/) — Read templates and passes; issue, update, stamp or notify wallet passes in Walletap.
+- [Wasi MCP server](servers/wasi/) — Search properties, clients and tasks; create and update clients and agenda tasks in Wasi.
+- [WATI MCP server](servers/wati/) — Read channels, contacts and conversations, and send WhatsApp text messages in WATI.
+- [Wayfront MCP server](servers/wayfront/) — Read orders, tickets, invoices and clients; post messages, create tasks and tickets in Wayfront.
+- [Weatherbit MCP server](servers/weatherbit/) — Read Weatherbit forecasts, weather history, air quality, agriculture, energy, and API usage.
+- [WeatherLink MCP server](servers/weatherlink/) — List stations and sensors, read current conditions, history and evapotranspiration in WeatherLink.
+- [Weaviate MCP server](servers/weaviate/) — Search collections, read and count objects, and create, update or delete objects in Weaviate.
+- [Web3Forms MCP server](servers/web3forms/) — List forms and read submissions; create submissions in Web3Forms.
+- [WebClock MCP server](servers/webclock/) — Read employees, time clock, timesheets, time off, schedules and payroll data in WebClock.
+- [webCRM MCP server](servers/webcrm/) — Search persons; read organisations and opportunities; create activities and notes in webCRM.
+- [Webfleet MCP server](servers/webfleet/) — Read vehicle positions, trips, events, drivers and orders; create addresses in Webfleet.
+- [webinar.net MCP server](servers/webinar-net/) — Read webinars, schedules, registrants and attendees; register and update people in webinar.net.
+- [WebinarGeek MCP server](servers/webinargeek/) — Read webinars, broadcasts, registrants, payments, chats and questions in WebinarGeek.
+- [WebinarKit MCP server](servers/webinarkit/) — Read webinars, their dates, series, meetings and white-label sub-accounts in WebinarKit.
+- [Weblate MCP server](servers/weblate/) — Read Weblate projects, strings, stats and changes; translate, suggest, comment and autotranslate.
+- [Webshipper MCP server](servers/webshipper/) — Read orders, shipments and tracking events; create orders and rate quotes in Webshipper.
+- [Weekdone MCP server](servers/weekdone/) — Read weekly reports, teams, objectives and KPIs; add report items and comments in Weekdone.
+- [Weel MCP server](servers/weels/) — Read users, transactions, budgets, balances, custom fields and tax rates in Weel.
+- [WeFact MCP server](servers/wefact/) — Look up customers, invoices, products and subscriptions in WeFact.
+- [WeFile MCP server](servers/wefile/) — Create and save CT600 filings, generate documents, submit to HMRC and check status in WeFile.
+- [Wellknown MCP server](servers/wellknown/) — Read venue, treatments, open times and bookings; set hours and blocked times in Wellknown.
+- [WhatConverts MCP server](servers/whatconverts/) — Read WhatConverts leads, calls, forms, accounts and profiles; add leads and update lead value.
+- [Wheelhouse MCP server](servers/wheelhouse/) — Read listings, price recommendations, reservations and KPIs; set custom rates in Wheelhouse.
+- [When I Work MCP server](servers/when-i-work/) — Check shifts, time clock entries, time-off requests, swaps and availability, and manage shifts.
+- [White Label Loyalty MCP server](servers/white-label-loyalty/) — Read rewards and customer wallets, and buy rewards for a customer in White Label Loyalty.
+- [WHOOP MCP server](servers/whoop/) — Read WHOOP recovery, sleep, cycles, workouts and body measurements.
+- [Whop MCP server](servers/whop/) — Read accounts, products, members, memberships, payments, invoices and reviews in Whop.
+- [WhosOnLocation MCP server](servers/whosonlocation/) — Read staff, visitor and contractor sign-ins; pre-register or cancel visits in WhosOnLocation.
+- [Wialon MCP server](servers/wialon/) — Read units, unit groups, resources, last locations and messages in Wialon.
+- [Wild Apricot MCP server](servers/wild-apricot/) — Look up members, events, registrations, invoices and payments, and add contacts or check in guests.
+- [Willo MCP server](servers/willo/) — Read interview, participant and department metadata in Willo.
+- [Wincher MCP server](servers/wincher/) — Read Wincher keyword rankings, SERPs, competitors and history; add keywords, groups and notes.
+- [Wint MCP server](servers/wint-se/) — List invoices, customers, vouchers and accounts, and get the financial report in Wint.
+- [Wise MCP server](servers/wise-tutoring/) — Read students, teachers, parents, tags and reports of one institute in Wise.
+- [WisePops MCP server](servers/wisepops/) — Read pop-up results and the contacts they collected in WisePops.
+- [Wistia MCP server](servers/wistia/) — Read media, stats and captions; update, move, archive and tag media in Wistia.
+- [Wiza MCP server](servers/wiza/) — Find work emails and phones, enrich companies and search prospects in Wiza.
+- [WizCloud MCP server](servers/wizcloud/) — Run saved reports, read documents; create temporary invoices and journal batches in WizCloud.
+- [WiziShop MCP server](servers/wizishop/) — Read products, orders, customers and categories in WiziShop.
+- [Wobaka MCP server](servers/wobaka/) — Read contacts, tasks and pipelines; create contacts, tasks, notes and opportunities in Wobaka.
+- [Wodify MCP server](servers/wodify/) — Read clients, leads, classes and memberships, and add leads and client tags in Wodify.
+- [Woffu MCP server](servers/woffu/) — Read users, employment contracts, departments and offices in Woffu.
+- [WooCommerce MCP server](servers/woocommerce/) — Read orders, products and sales reports; change prices, stock and order status in WooCommerce.
+- [Woodpecker MCP server](servers/woodpecker/) — Read campaigns, prospects, replies and reports; pause campaigns and add prospects in Woodpecker.
+- [WordPress MCP server](servers/wordpress/) — Read posts, pages and comments; create drafts, update posts and moderate comments in WordPress.
+- [Workable MCP server](servers/workable/) — Read jobs, candidates and interviews; comment on and move candidates in Workable.
+- [Workbooks MCP server](servers/workbooks-crm/) — Search people, organisations, tasks and activities; read record types in Workbooks.
+- [Workfeed MCP server](servers/workfeed/) — Review staffing, availability and leave; create or update shifts with confirmation.
+- [WorkflowMAX MCP server](servers/workflowmax/) — Read jobs, clients, quotes, timesheets and staff; add job notes in WorkflowMAX.
+- [WorkGuru MCP server](servers/workguru/) — Read clients, projects, invoices, leads, timesheets and products in WorkGuru.
+- [Workiz MCP server](servers/workiz/) — Manage Workiz jobs and leads: create, update, assign team members and convert leads to jobs.
+- [WorkOS MCP server](servers/workos/) — Read SSO, directory users and invitations; sync directories and revoke invitations in WorkOS.
+- [WorkSchedule.Net MCP server](servers/workschedule-net/) — Read users, categories and time blocks, and create or update shifts in WorkSchedule.Net.
+- [Workyard MCP server](servers/workyard/) — Read Workyard employees, projects, time cards and geofences; approve time cards and add notes.
+- [Wrapp MCP server](servers/wrapp/) — Read invoices, PDFs and myDATA status; save and delete draft invoices in Wrapp.
+- [WuBook MCP server](servers/wubook/) — Read WuBook ZaK rooms, availability and reservations; manage inventory and guest check-in.
+- [Wufoo MCP server](servers/wufoo/) — Read forms, fields, entries, reports and comments by field title, and submit entries.
+- [X (Twitter) MCP server](servers/twitter-x/) — Look up users, search and read posts, and publish or delete your own posts in X.
+- [Xanatek Connect MCP server](servers/xanatek-connect/) — Read customers, policies and tasks; create or complete tasks and add notes in Xanatek Connect.
+- [Xentral MCP server](servers/xentral/) — Read invoices, sales orders, customers, products and product stock in Xentral.
+- [Xodo Sign MCP server](servers/eversign/) — List and read documents and templates; send reminders, cancel or trash documents in Xodo Sign.
+- [Xubio MCP server](servers/xubio/) — Read sales and purchase vouchers, stock, customers and accounts in Xubio.
+- [yAppointment MCP server](servers/yappointment/) — Read bookings and customers; find open slots; create, change or cancel bookings in yAppointment.
+- [Yoco MCP server](servers/yoco/) — Read payments, orders, refunds and payouts; create or delete payment links in Yoco.
+- [YoPlanning MCP server](servers/yoplanning/) — Read orders, payments, clients and sessions; add clients and block staff time in YoPlanning.
+- [YouCanBook.me MCP server](servers/youcanbookme/) — Manage YouCanBook.me bookings, booking pages, appointment types, team members and locations.
+- [Yousign MCP server](servers/yousign/) — Read signature requests and signers; create and activate requests, and send reminders in Yousign.
+- [YouTube Data MCP server](servers/youtube-data/) — Search videos; read channels, playlists, comments and popular videos in YouTube.
+- [Yuki MCP server](servers/yuki/) — Read Yuki administrations, open invoices, ledger balances, contacts and documents.
+- [Zadarma MCP server](servers/zadarma/) — Read balance, tariffs, SIP and PBX status and call logs; send SMS in Zadarma.
+- [Zammad MCP server](servers/zammad/) — Search and read Zammad tickets, customers and organizations; add notes, replies and ticket updates.
+- [ZapAssina MCP server](servers/zapassina/) — Send documents for e-signature, track signers, and organize folders in ZapAssina.
+- [Zaui MCP server](servers/zaui/) — Read activities, availability, product stock, bookings and manifests in Zaui.
+- [Zeevou MCP server](servers/zeevou/) — Read properties, units, bookings, guests, rate plans, tasks and reviews in Zeevou.
+- [Zeffy MCP server](servers/zeffy/) — Read payments, donor contacts, campaigns and users; create and update contacts in Zeffy.
+- [ZekerFlex MCP server](servers/zekerflex/) — Read open shifts, approved timesheets and invoices in ZekerFlex.
+- [Zenamu MCP server](servers/zenamu/) — List classes, workshops and clients; grant passes or credits to clients in Zenamu.
+- [Zenbooker MCP server](servers/zenbooker/) — Read Zenbooker jobs, customers, invoices and timeslots; add customers and job notes.
+- [Zendesk MCP server](servers/zendesk/) — Read tickets, users, orgs, macros and satisfaction ratings; create, update and comment on tickets.
+- [Zenduty MCP server](servers/zenduty/) — Read on-call schedules and incidents; create and update incidents and notes in Zenduty.
+- [Zenfulfillment MCP server](servers/zenfulfillment/) — Read Zenfulfillment orders and stock; import or cancel orders and mark returns done.
+- [ZenHR MCP server](servers/zenhr/) — Read branches, employees, time off and attendance records in ZenHR.
+- [Zenkit MCP server](servers/zenkit/) — Read workspaces, lists, fields, members, activity and entries, and search them in Zenkit.
+- [Zenserp MCP server](servers/zenserp/) — Search Google, images, news, maps, shopping, YouTube, jobs, hotels, flights and trends with Zenserp.
+- [Zenventory MCP server](servers/zenventory/) — Look up items, stock, orders and transfers; create items and orders in Zenventory.
+- [Zero Plus One MCP server](servers/zero-plus-one/) — Read invoices, quotes, contacts, financial reports and bank reconciliation in Zero Plus One.
+- [Zettle MCP server](servers/zettle/) — Read sales, products, stock, balance and payouts; create products in Zettle.
+- [Ziflow MCP server](servers/ziflow/) — Search and read proofs, comments and activity, and add or resolve comments in Ziflow.
+- [Zigaflow MCP server](servers/zigaflow/) — Read clients, quotes, jobs, invoices, products, stock, suppliers and tickets in Zigaflow.
+- [Zoho Bookings MCP server](servers/zoho-bookings/) — Read services, staff and open slots; book, reschedule or cancel appointments in Zoho Bookings.
+- [Zoho Desk MCP server](servers/zoho-desk/) — Search tickets, read contacts and accounts; create and update tickets and add comments in Zoho Desk.
+- [Zoho Inventory MCP server](servers/zoho-inventory/) — Read items, orders, invoices and bills; create contacts and sales orders in Zoho Inventory.
+- [Zoho Invoice MCP server](servers/zoho-invoice/) — Read invoices, customers and items; draft, mark sent, void and email invoices in Zoho Invoice.
+- [Zoko MCP server](servers/zoko/) — Read customers, tags, agents, templates and message history; send WhatsApp messages in Zoko.
+- [Zomentum MCP server](servers/zomentum/) — Read opportunities, contacts, documents and tasks, and add tasks or comments in Zomentum.
+- [Zonka Feedback MCP server](servers/zonka-feedback/) — Read surveys, responses, contacts, devices and tasks; create survey links in Zonka Feedback.
+- [ZORT MCP server](servers/zort/) — Read products, stock, orders and contacts; increase or decrease stock in ZORT.
+- [Zulu MCP server](servers/zulu/) — Read invoices, payments and customers; create drafts and record payments in Zulu.
+- [Zuper MCP server](servers/zuper/) — Read jobs, customers, invoices and assets; create and update jobs and customers in Zuper.
+- [Zylvie MCP server](servers/zylvie/) — Review Zylvie coupons, sales transactions and subscriptions.
